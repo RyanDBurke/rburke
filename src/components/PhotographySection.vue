@@ -2,6 +2,8 @@
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
 import PhotoCarousel from './PhotoCarousel.vue'
+import PhotoGrid from './PhotoGrid.vue'
+import type { Back } from './PhotoCard.vue'
 
 // Every image in src/assets/photography. Drop a photo in that folder to add it; list it in
 // `backs` below to give it a title and a place in the order.
@@ -12,11 +14,10 @@ const files = import.meta.glob<string>('../assets/photography/*.{jpg,jpeg,png,we
 // Every photo is shown as a 4:5 portrait, except these, which are shown as 5:4 landscapes.
 const landscape = new Set(['la-romana', 'west-village-2'])
 
-// The carousel's photos, IN DISPLAY ORDER, with the back of each one (shown when it's tapped):
+// The photos, IN DISPLAY ORDER, with the back of each one (shown when it's tapped):
 // a title, then "Shot on <camera> with <film>". `article` is the optional "a" before the camera.
 // Keyed by file name (without the extension). A photo in the folder but missing here goes at
-// the end of the row and shows just its file name.
-type Back = { title: string; camera: string; film: string; article?: string }
+// the end and shows just its file name.
 const backs: Record<string, Back> = {
   'la-romana': { title: 'La Romana', article: 'a', camera: 'Nikon L35AF', film: 'Portra 400' },
   'west-village-2': { title: 'West Village', camera: 'Fuji X100VI', film: 'Portra 400 Emulation' },
@@ -65,13 +66,14 @@ const photos = Object.keys(files).sort().sort((a, b) => rank(a) - rank(b)).map(p
   <!-- The heading sits above the photos; the nav link lands on it. -->
   <div id="photography">
   <ScrollingHeading :words="['FILM']" />
-  <!-- Like Experience and Bean, the photos stick while this container scrolls past. -->
   <Watermark word="FILM">
   <div class="photography-scroll">
   <section aria-label="Film photography">
-    <!-- A drifting, draggable row of photos, at every screen size. -->
-    <!-- The carousel grows its own photos on scroll, so its window stays full width. -->
-    <PhotoCarousel :photos="photos" />
+    <!-- Phones: a drifting, draggable row. It grows its own photos on scroll, so its window
+         stays full width. -->
+    <PhotoCarousel class="phone-only" :photos="photos" />
+    <!-- Tablets and up: two columns, each landscape on a row of its own. -->
+    <PhotoGrid class="desktop-only" :photos="photos" />
   </section>
   </div>
   </Watermark>
@@ -83,19 +85,37 @@ section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  /* Keeps the photos clear of the floating nav; the row runs edge to edge. */
+  /* Keeps the photos clear of the floating nav. */
   padding: 5rem 0;
-  /* Sticks for a screen's height, like the other sections. */
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
-  /* The global `main > section` rule no longer reaches this section now that it sits under
-     its heading, so it keeps the page from widening sideways itself. */
-  overflow-x: clip;
 }
 
-.photography-scroll {
-  height: 150vh;
+.phone-only {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .phone-only {
+    display: block;
+  }
+
+  section .desktop-only {
+    display: none;
+  }
+
+  /* Like Experience and Bean, the carousel sticks while this container scrolls past. */
+  .photography-scroll {
+    height: 150vh;
+  }
+
+  section {
+    /* The row runs edge to edge and sticks for a screen's height, like the other sections. */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
+    /* The global `main > section` rule no longer reaches this section now that it sits under
+       its heading, so it keeps the page from widening sideways itself. */
+    overflow-x: clip;
+  }
 }
 </style>
