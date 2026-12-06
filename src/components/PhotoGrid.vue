@@ -2,18 +2,37 @@
 import { computed, ref } from 'vue'
 import PhotoCard, { type Photo } from './PhotoCard.vue'
 
-// Three masonry columns of photos: each keeps its own shape (4:5, or 5:4 for landscapes), so
-// the columns stagger. Photos are dealt across the columns in turn, so the list order reads
-// left to right along the top. (Real columns rather than CSS `columns`, whose 3D rendering
-// bugs would break the flip.)
+// The photos in list order, as a stack of blocks: each landscape (5:4) gets a full-width row
+// of its own, and each run of portraits between them sits in two columns, dealt across in
+// turn so the order reads left to right. (Real columns rather than CSS `columns`, whose 3D
+// rendering bugs would break the flip.)
 // Tapping a photo flips it over to show its title and caption; tapping again flips it back.
 const props = defineProps<{ photos: Photo[] }>()
-const COLUMNS = 3
+const COLUMNS = 2
 
-const columns = computed(() =>
-  Array.from({ length: COLUMNS }, (_, c) =>
-    props.photos.map((photo, i) => ({ photo, i })).filter(({ i }) => i % COLUMNS === c)),
-)
+type Item = { photo: Photo; i: number }
+type Block = { wide: Item } | { columns: Item[][] }
+
+const blocks = computed(() => {
+  const out: Block[] = []
+  let run: Item[] = []
+  const flush = () => {
+    if (!run.length) return
+    const items = run
+    out.push({ columns: Array.from({ length: COLUMNS }, (_, c) => items.filter((_, k) => k % COLUMNS === c)) })
+    run = []
+  }
+  props.photos.forEach((photo, i) => {
+    if (photo.landscape) {
+      flush()
+      out.push({ wide: { photo, i } })
+    } else {
+      run.push({ photo, i })
+    }
+  })
+  flush()
+  return out
+})
 
 const flipped = ref<number>() // index of the photo showing its caption, if any
 function toggle(index: number) {
@@ -23,25 +42,41 @@ function toggle(index: number) {
 
 <template>
   <div class="grid">
-    <div v-for="(column, c) in columns" :key="c" class="column">
+    <template v-for="(block, b) in blocks" :key="b">
       <PhotoCard
-        v-for="{ photo, i } in column"
-        :key="photo.src"
-        :photo="photo"
-        :flipped="flipped === i"
-        @click="toggle(i)"
+        v-if="'wide' in block"
+        :photo="block.wide.photo"
+        :flipped="flipped === block.wide.i"
+        @click="toggle(block.wide.i)"
       />
-    </div>
+      <div v-else class="columns">
+        <div v-for="(column, c) in block.columns" :key="c" class="column">
+          <PhotoCard
+            v-for="{ photo, i } in column"
+            :key="photo.src"
+            :photo="photo"
+            :flipped="flipped === i"
+            @click="toggle(i)"
+          />
+        </div>
+      </div>
+    </template>
   </div>
 </template>
 
 <style scoped>
 .grid {
   display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 70vw;
+  margin: 0 auto;
+}
+
+.columns {
+  display: flex;
   align-items: flex-start;
   gap: 2rem;
-  width: 80vw;
-  margin: 0 auto;
 }
 
 .column {
@@ -52,7 +87,7 @@ function toggle(index: number) {
   gap: 2rem;
 }
 
-.column .photo {
+.grid .photo {
   display: block;
   width: 100%;
   cursor: pointer;

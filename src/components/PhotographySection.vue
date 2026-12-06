@@ -72,7 +72,7 @@ const photos = Object.keys(files).sort().sort((a, b) => rank(a) - rank(b)).map(p
     <!-- Phones: a drifting, draggable row. It grows its own photos on scroll, so its window
          stays full width. -->
     <PhotoCarousel class="phone-only" :photos="photos" />
-    <!-- Tablets and up: three staggered columns of every photo. -->
+    <!-- Tablets and up: two columns, each landscape on a row of its own. -->
     <PhotoGrid class="desktop-only" :photos="photos" />
   </section>
   </div>
