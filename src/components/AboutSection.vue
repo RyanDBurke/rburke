@@ -61,7 +61,7 @@ onUnmounted(() => {
             height="977"></a><span class="muted">, a </span><span class="accent">senior software engineer</span><span class="muted"> living on the east coast.</span>{{ ' ' }}
           <br class="mobile-break"><br class="mobile-break"><span class="lead"><span class="blue">Professionally</span>,</span> <span class="muted">I architect thoughtfully-designed</span> <span class="accent">software systems</span><span class="muted">.</span>{{ ' ' }}
           <br class="mobile-break"><br class="mobile-break"><span class="lead">For fun,</span> <span class="muted">I play basketball, take film pics, mess around with
-            <span class="blue">oil pastels</span>, golf, and chill out with my dog</span> <span
+            <img class="inline-pic" src="/images/flower.png" alt="" width="989" height="894"> <span class="blue">oil pastels</span>, golf, and chill out with my dog</span> <span
             class="bean-tip" :class="{ show: bubbleShown }" tabindex="0" role="button" aria-label="Bean, my dog"
             @click="popBubble" @keydown.enter.prevent="popBubble" @keydown.space.prevent="popBubble"><img class="inline-pic"
             src="/images/bean.png" alt="" width="758" height="720"><span class="bubble" aria-hidden="true"><span

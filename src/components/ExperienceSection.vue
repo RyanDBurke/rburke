@@ -10,7 +10,7 @@ const jobs = [
   {
     title: 'Senior Software Engineer',
     at: 'at DealerOn',
-    description: `Full-stack engineer with <span class="blue">six years</span> of experience architecting
+    description: `Full-stack engineer with <span class="blue">six years</span><img class="inline-pic" src="/images/flower2.png" alt="" width="597" height="890"> of experience architecting
       <span class="red">scalable</span> distributed systems and <span class="blue">cloud-native</span> applications for the automotive industry.
       Proven track record of <span class="red">leading</span> architectural initiatives, improving system
       reliability, and mentoring engineers.`,
@@ -57,9 +57,11 @@ onUnmounted(() => {
       <!-- The title, summary, and tech line fade in in order. -->
       <div v-scroll-scale class="jobs">
         <h3 class="fade" style="--i: 0">
+          <img class="title-star" src="/images/star.png" alt="" width="797" height="633" />
           {{ job.title }}
           <a v-if="job.link" class="company" :href="job.link" target="_blank" rel="noopener noreferrer">{{ job.at }}</a>
           <span v-else class="company">{{ job.at }}</span>
+          <img class="title-star flipped" src="/images/star.png" alt="" width="797" height="633" />
         </h3>
         <!-- eslint-disable-next-line vue/no-v-html -- static, hand-written markup above -->
         <p class="fade description" style="--i: 1" v-html="job.description"></p>
@@ -109,6 +111,28 @@ h3 {
   /* Keep titles readable on shorter screens. */
   font-size: min(max(1.25rem, 2.4vw), 3.6dvh);
   line-height: 1.2;
+}
+
+/* The small stars drawn on either side of each title. */
+.title-star {
+  height: 0.9em;
+  width: auto;
+  margin-right: 0.3em;
+  vertical-align: -0.1em;
+}
+
+/* The star after the title is mirrored, so the two face each other. */
+.title-star.flipped {
+  margin: 0 0 0 0.3em;
+  transform: scaleX(-1);
+}
+
+/* A small picture sitting in a description line, sized to the letters. */
+.description :deep(.inline-pic) {
+  height: 1.2em;
+  width: auto;
+  margin: 0 0.1em 0 0.15em;
+  vertical-align: -0.2em;
 }
 
 .company {

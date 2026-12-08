@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 
-// `red` and `blue` pick out words to show in the site's red or blue.
-const roles: { text: string; red?: string; blue?: string }[] = [
+// `red` and `blue` pick out words to show in the site's red or blue;
+// `picture` puts a small image right after the word given in `after`.
+const roles: { text: string; red?: string; blue?: string; picture?: { after: string; src: string } }[] = [
   { text: 'Software Engineer' },
   { text: 'Film Photographer', blue: 'Film' },
   { text: 'Oil Pastel Art Painter', red: 'Art Painter' },
-  { text: 'Basketball Junkie', blue: 'Basketball' },
+  { text: 'Basketball Junkie', blue: 'Basketball', picture: { after: 'Junkie', src: '/images/bball.png' } },
   { text: 'Twenty-Two Handicap Golfer', red: 'Golfer' },
   { text: 'Frank Ocean Listener', red: 'Listener', blue: 'Ocean' },
   { text: 'Diddy Kong Main', red: 'Kong' },
@@ -68,7 +69,10 @@ onUnmounted(() => {
             :class="{ shown: i < shown }"
             :style="{ '--opacity': roleOpacity(i) }"
           >
-            <span v-for="(piece, j) in pieces(role)" :key="j" :class="piece.color">{{ piece.text }}</span>
+            <template v-for="(piece, j) in pieces(role)" :key="j">
+              <span :class="piece.color">{{ piece.text }}</span>
+              <img v-if="role.picture?.after === piece.text.trim()" class="picture" :src="role.picture.src" alt="" width="535" height="523" />
+            </template>
           </li>
         </ul>
       </div>
@@ -118,6 +122,14 @@ h1 {
 
 .roles li.shown {
   opacity: var(--opacity);
+}
+
+/* A small picture sitting in the line of text, sized to the letters. */
+.picture {
+  height: 1em;
+  width: auto;
+  margin: 0 0.15em;
+  vertical-align: -0.12em;
 }
 
 /* Same rust and ochre as the rest of the site. */
