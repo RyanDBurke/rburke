@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 
-const sections = [
-  { id: 'intro', label: 'home', act: 'PROLOGUE' },
-  { id: 'about', label: 'about', act: 'ACT I' },
-  { id: 'experience', label: 'experience', act: 'ACT II' },
-  { id: 'bean', label: 'bean', act: 'ACT III' },
-  { id: 'photography', label: 'film', act: 'ACT IV' },
-  { id: 'golf', label: 'golf', act: 'ACT V' },
-  { id: 'contact', label: 'contact', act: 'EPILOGUE' },
+// `starAfter` splits a label with a small star after that part.
+const sections: { id: string; label: string; act: string; starAfter?: string }[] = [
+  { id: 'intro', label: 'HOME', act: 'PROLOGUE' },
+  { id: 'about', label: 'ABOUT', act: 'ACT I' },
+  { id: 'experience', label: 'EXPERIENCE', act: 'ACT II' },
+  { id: 'bean', label: 'BEAN', act: 'ACT III' },
+  { id: 'photography', label: 'FILM', act: 'ACT IV' },
+  { id: 'golf', label: 'GOLF', act: 'ACT V' },
+  { id: 'contact', label: 'LINKEDIN', act: 'EPILOGUE', starAfter: 'LINKED' },
 ]
 
 const open = ref(false)
@@ -52,7 +53,8 @@ onMounted(() => {
       <li v-for="section in sections" :key="section.id">
         <a :href="`#${section.id}`" @click="open = false">
           <span class="act">{{ section.act }}</span>
-          <span class="label">{{ section.label }}</span>
+          <span v-if="section.starAfter" class="label">{{ section.starAfter }}<img class="label-star" src="/images/star.png" alt="" width="797" height="633">{{ section.label.slice(section.starAfter.length) }}</span>
+          <span v-else class="label">{{ section.label }}</span>
         </a>
       </li>
     </ul>
@@ -187,6 +189,14 @@ a {
 .label {
   opacity: 0.6;
   transition: opacity 0.2s ease;
+}
+
+/* The small star inside a label, sized to the letters. */
+.label-star {
+  height: 0.4em;
+  width: auto;
+  margin: 0 0.1em;
+  vertical-align: 0.15em;
 }
 
 .menu a:hover .label,
