@@ -58,9 +58,11 @@ onUnmounted(() => {
       <div v-scroll-scale class="jobs">
         <h3 class="fade" style="--i: 0">
           <img class="title-star" src="/images/star.png" alt="" width="797" height="633" />
-          {{ job.title }}
-          <a v-if="job.link" class="company" :href="job.link" target="_blank" rel="noopener noreferrer">{{ job.at }}</a>
-          <span v-else class="company">{{ job.at }}</span>
+          <span class="title-text">
+            {{ job.title }}
+            <a v-if="job.link" class="company" :href="job.link" target="_blank" rel="noopener noreferrer">{{ job.at }}</a>
+            <span v-else class="company">{{ job.at }}</span>
+          </span>
           <img class="title-star flipped" src="/images/star.png" alt="" width="797" height="633" />
         </h3>
         <!-- eslint-disable-next-line vue/no-v-html -- static, hand-written markup above -->
@@ -238,6 +240,14 @@ a.company {
   .jobs {width:100%}
   h3 {
     font-size: min(7vw, 3.5dvh);
+    /* Stars sit on either side of the two-line title, centered on its full height. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .title-star {
+    flex: none;
   }
 
   .meta {
