@@ -12,24 +12,25 @@ Ryan is a senior software engineer living on the US east coast who architects th
 
 ### Professional summary
 
-Senior Software Engineer with nearly six years of experience designing scalable distributed systems and cloud-native applications. At DealerOn, Ryan helps build a greenfield website editor and rendering platform, co-led the split of the company's largest monolith into six independently owned services, and led the migration of its mission-critical Leads platform to three deployable services. Ryan focuses on reliable architecture, clear service contracts, and mentoring engineers.
+Senior Software Engineer with 6 years building and modernizing high-traffic distributed .NET systems on Azure. Drove two monolith-to-microservices migrations for a platform serving 8,000+ dealerships, 900K+ requests/day and 500K+ leads/day, and raised uptime from 97.6% to 99.9% using event-driven messaging and resilience patterns. Member of the company's architecture group; mentors engineers and turns business requirements into technical plans. Based in Maryland (DC metro), open to hybrid or remote.
 
-### Senior Software Engineer at DealerOn (Oct 2025 – Present)
+### Senior Full Stack Software Engineer at DealerOn (Feb 2026 – Present)
 
-Tech: .NET, C#, TypeScript, Vue.js, Azure, SQL, RabbitMQ, Redis, Claude, .NET Aspire, Docker, Microservices, Distributed Systems, REST APIs, Resilience Patterns
+Tech: C#, .NET, TypeScript, Vue.js, Razor, RabbitMQ, Azure Service Bus, MassTransit, Azure, SQL, Redis, Docker, .NET Aspire, Playwright, Claude Code, Microservices, Event-Driven Architecture
 
-Full-stack engineer with six years of experience architecting scalable distributed systems and cloud-native applications for the automotive industry. Proven track record of leading architectural initiatives, improving system reliability, and mentoring engineers.
+- Led migration of the mission-critical Leads platform (500K+ leads/day) from a monolith to three independently deployable microservices using incremental cutover, isolated databases and durable RabbitMQ/Azure Service Bus messaging, with zero downtime and no data loss.
+- Engineer on a 5-person team building a greenfield, widget-based drag-and-drop page editor and rendering platform, launched to 8,000+ dealerships, which lets non-technical dealer staff build and publish their own sites.
+- One of 12 engineers on the company's architecture group, setting department-wide standards for security, testing and technology adoption; helped lead the move of end-to-end testing from Rainforest QA to Playwright.
+- Go-to technical mentor across teams through design discussions and code reviews; scopes cross-team initiatives by turning business requirements into technical plans and estimates.
 
-- Develop a greenfield drag-and-drop page editor and rendering platform that lets automotive dealerships build, customize, and publish websites, working across frontend, backend, and cross-service integrations.
-- Design versioned API and data contracts for an extensible widget architecture, allowing other teams to integrate independently developed components through shared NuGet packages while preserving backward compatibility.
-- Improve frontend performance and reliability with non-blocking CSS, client-side caching, Grafana dashboards, and automated alerts.
+### Full Stack Software Engineer at DealerOn (Feb 2021 – Feb 2026)
 
-### Software Engineer at DealerOn (Feb 2021 – Oct 2025)
+Tech: C#, ASP.NET Core, SQL, Entity Framework Core, Dapper, RabbitMQ, Azure, IIS, Grafana, REST API Design, Distributed Systems, Resilience Patterns, CI/CD
 
-- Co-led the decomposition of the company's largest monolith into six independently owned services, defining service boundaries, data migration strategies, and CI/CD workflows while coordinating work across engineering teams.
-- Led the Leads platform migration to three independently deployable microservices using incremental migration, isolated databases, and durable RabbitMQ messaging.
-- Improved platform uptime to 99.7% and reduced severity incidents by 30% through service isolation, fault-tolerant messaging, retry policies, and graceful degradation.
-- Served as a technical subject matter expert for architecture decisions, design reviews, technical roadmaps, and code reviews, while mentoring fellow engineers.
+- Co-led decomposition of the company's largest legacy monolith (8,000+ dealers, 900K+ requests/day) into six independently owned services, defining service boundaries, data migration strategy and CI/CD workflows across 7 engineering teams.
+- Improved platform uptime from 97.6% to 99.9% and cut severity incidents by 30% through service isolation, fault-tolerant messaging, retry policies and graceful degradation.
+- Designed REST APIs, data contracts, shared internal libraries and test suites used across teams.
+- Improved frontend performance with non-blocking CSS and client-side caching; built Grafana dashboards and automated alerts to catch issues before customers did.
 
 ### SARS-CoV-2 Genome Variant (project on GitHub)
 
@@ -39,15 +40,25 @@ A Windows desktop app and command-line tool that aligns sequencing reads to the 
 
 - [Repository](https://github.com/RyanDBurke/coronavirus-genome-variant)
 
+### Education
+
+B.S. Computer Science, University of Maryland, College Park (December 2020)
+
+- The Scholar Program
+- UMD Filmmakers
+- Code: Black
+
 ### Technical skills
 
-- Languages: C#, SQL, TypeScript
-- Frameworks: .NET, .NET Aspire, Vue.js
-- Cloud & infrastructure: Microsoft Azure, Docker, Redis, FusionCache
-- Messaging: RabbitMQ, MassTransit
-- Architecture & practices: Microservices, distributed systems, REST APIs, SQL Server, database design, CI/CD, resilience patterns
+- Languages: C#, SQL, TypeScript, JavaScript
+- Frameworks: ASP.NET Core, Razor, .NET Aspire, Entity Framework Core, Dapper, Vue.js
+- Cloud & infrastructure: Microsoft Azure (Virtual Machines, App Configuration, Application Insights), IIS, Docker, Redis
+- Messaging: RabbitMQ, MassTransit, Azure Service Bus
+- Tooling: Grafana, Playwright, Claude Code, GitHub Copilot
+- Practices: Microservices, event-driven architecture, distributed systems, resilience patterns, REST API design, CI/CD
 
 - [Experience](https://rburke.dev/#experience)
+- [Resume (PDF)](https://rburke.dev/RyanBurkeResume.pdf)
 
 ## Bean
 
@@ -57,7 +68,7 @@ Bean is Ryan's dog, a gray-and-tan French bulldog. This section shows only an in
 
 ## Film
 
-Ryan shoots film. The site shows Ryan's film photos in two columns, with each wide photo on a row of its own (on phones, a row that drifts sideways and can be dragged to browse), including portraits, a couple's shoot, an engagement shoot on the Brooklyn Bridge and in the rain in the West Village, a paddleboarder at sunset, a summer evening at a park pond, and travel shots from Arizona, France, Madrid, Sevilla, the Greek island of Paros, and a sunset swim in La Romana. Tapping a photo flips it over to show its title and the camera and film it was shot on (for example a Bronica SQ-A with Portra 800, a Fuji GA645zi, a Nikon L35AF, or an Olympus XA).
+Ryan shoots film. The site shows Ryan's film photos in two columns (the first eight, with a button to see them all), with each wide photo on a row of its own (on phones, a row that drifts sideways and can be dragged to browse), including portraits, a couple's shoot, an engagement shoot on the Brooklyn Bridge and in the rain in the West Village, a paddleboarder at sunset, a summer evening at a park pond, and travel shots from Arizona, France, Madrid, Sevilla, the Greek island of Paros, and a sunset swim in La Romana. Tapping a photo flips it over to show its title and the camera and film it was shot on (for example a Bronica SQ-A with Portra 800, a Fuji GA645zi, a Nikon L35AF, or an Olympus XA).
 
 - [Film](https://rburke.dev/#photography)
 
@@ -74,3 +85,4 @@ The Notes moderation page and API are private operational endpoints, not public 
 - [Website](https://rburke.dev)
 - [GitHub](https://github.com/RyanDBurke)
 - [LinkedIn](https://www.linkedin.com/in/ryanburke77/)
+- [Resume (PDF)](https://rburke.dev/RyanBurkeResume.pdf)

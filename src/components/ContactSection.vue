@@ -1,45 +1,53 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import ScrollCue from './ScrollCue.vue'
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
 import { vReveal } from '../reveal'
-import { vScrollScale } from '../scrollScale'
 
-// `slot` picks the fan position: 1 left, 2 center, 3 right.
-const links: { href: string, icon: string, label: string, slot: number, download?: string }[] = [
-  { href: 'mailto:ryanburketv@gmail.com', icon: '/icons/email.png', label: 'Email Ryan', slot: 1 },
-  // Resume hidden for now; uncomment to bring it back.
-  // { href: '/RyanBurkeResume.pdf', icon: '/icons/resume.png', label: 'Download Ryan\'s resume', download: 'RyanBurkeResume.pdf', slot: 2 },
-  { href: 'https://www.linkedin.com/in/ryanburke77/', icon: '/icons/linkedin.png', label: 'Ryan on LinkedIn', slot: 3 },
+// `slot` picks the fan position, left to right. `label` names each icon for screen readers,
+// and `tip` is the tooltip shown on hover (the email one shows the address itself).
+const links: { href: string, icon: string, label: string, tip: string, slot: number, download?: string }[] = [
+  { href: 'mailto:ryanburketv@gmail.com', icon: '/icons/email.webp', label: 'Email Ryan', tip: 'ryanburketv@gmail.com', slot: 1 },
+  { href: '/RyanBurkeResume.pdf', icon: '/icons/resume.webp', label: 'Download Ryan\'s resume', tip: 'Résumé (PDF)', download: 'RyanBurkeResume.pdf', slot: 2 },
+  { href: 'https://github.com/RyanDBurke', icon: '/icons/github.svg', label: 'Ryan on GitHub', tip: 'GitHub', slot: 3 },
+  { href: 'https://www.linkedin.com/in/ryanburke77/', icon: '/icons/linkedin.webp', label: 'Ryan on LinkedIn', tip: 'LinkedIn', slot: 4 },
 ]
 
-// Hover opens the folder on desktop; tapping toggles it on touch screens, which can't hover.
+// Hover opens the folder on desktop; the button toggles it for taps and the keyboard.
 const open = ref(false)
+const toggle = ref<HTMLButtonElement>()
+
+// Escape closes the folder and puts focus back on its button.
+async function close() {
+  if (!open.value) return
+  open.value = false
+  await nextTick()
+  toggle.value?.focus()
+}
 </script>
 
 <template>
   <!-- The heading sits above the contact folder; the nav link lands on it. -->
   <div id="contact">
-  <ScrollingHeading :words="['CONTACT']" />
-  <!-- Like the other sections, the folder sticks while this container scrolls past. -->
+  <ScrollingHeading heading="Contact" :words="['CONTACT']" />
   <Watermark word="CONTACT">
-  <div class="contact-scroll">
   <section aria-label="Contact">
-    <!-- The folder grows as it scrolls up; the wrapper keeps that apart from the reveal's transform. -->
-    <div v-scroll-scale>
-    <div
-      v-reveal
-      class="folder-scene"
-      :class="{ open }"
-      role="button"
-      tabindex="0"
-      aria-label="Open contact folder"
-      :aria-pressed="open"
-      @click="open = !open"
-      @keydown.enter.self.prevent="open = !open"
-      @keydown.space.self.prevent="open = !open"
-    >
+    <!-- The "Say hi" heading sits above the folder. -->
+    <div class="contact-body">
+    <p class="invite">Say hi</p>
+    <div v-reveal class="folder-scene" :class="{ open }" @keydown.esc="close">
+      <!-- The folder itself is the button; it sits behind the icons, so they stay clickable. -->
+      <button
+        ref="toggle"
+        type="button"
+        class="toggle"
+        aria-label="Contact folder"
+        aria-controls="contact-links"
+        :aria-expanded="open"
+        @click="open = !open"
+      ></button>
+
       <!-- Back of the folder, with its tab. -->
       <svg class="folder-base" viewBox="0 0 48 40" aria-hidden="true">
         <path
@@ -49,20 +57,20 @@ const open = ref(false)
       </svg>
 
       <!-- Contact icons tucked inside, which fan out when the folder opens. -->
-      <div class="files">
+      <div id="contact-links" class="files">
         <a
           v-for="link in links"
           :key="link.href"
           :class="`file file-${link.slot}`"
           :href="link.href"
           :aria-label="link.label"
+          :title="link.tip"
           :tabindex="open ? 0 : -1"
           :target="link.href.startsWith('http') ? '_blank' : undefined"
           :download="link.download"
           rel="noopener noreferrer"
-          @click.stop
         >
-          <img :src="link.icon" alt="" draggable="false">
+          <img :src="link.icon" alt="" loading="lazy" decoding="async" draggable="false">
         </a>
       </div>
 
@@ -89,37 +97,45 @@ const open = ref(false)
 
     <ScrollCue target="intro" label="back to top ↑" :marquee="false" />
   </section>
-  </div>
   </Watermark>
   </div>
 </template>
 
 <style scoped>
-/* Laid out like the other sections: a centered, full-screen panel that sticks while its
-   taller container scrolls past. Sticky positioning also anchors the "back to top" cue. */
+/* The last section: the folder centered in most of a screen, so the page ends on it. The
+   relative positioning anchors the "back to top" cue to the bottom. */
 section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   /* Keeps the folder clear of the floating nav and the "back to top" cue. */
   padding: 5rem 1rem;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
+  position: relative;
+  min-height: 80vh;
+  min-height: 80svh;
   /* The global `main > section` rule no longer reaches this section now that it sits under
      its heading, so it keeps the page from widening sideways itself. */
   overflow-x: clip;
-}
-
-.contact-scroll {
-  height: 150vh;
 }
 
 @media (max-width: 767px) {
   section {
     padding: 4.5rem 1rem 1rem;
   }
+}
+
+.contact-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* A plain invitation above the folder, so it's clear what the folder holds. */
+.invite {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 /* Sizes are in em so the whole folder scales with this one font size. */
@@ -129,27 +145,44 @@ section {
   height: 10.5em;
   /* Room above for the icons to fan out into. */
   margin-top: 6em;
-  font-size: clamp(14px, 1.6vw, 20px);
+  /* The open fan spans about 24em, so narrow phones shrink it (the 3.7vw) to stay on screen. */
+  font-size: min(max(14px, 1.6vw), 20px, 3.7vw);
   perspective: 100em;
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .folder-base,
 .folder-front,
-.files {
+.files,
+.toggle {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+/* The drawings let clicks through to the button underneath, and the icons sit above it. */
+.folder-base,
+.folder-front,
+.files {
+  pointer-events: none;
+}
+
 .folder-base {
   z-index: 1;
 }
 
-.files {
+/* An invisible button the size of the folder. */
+.toggle {
   z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.files {
+  z-index: 3;
 }
 
 .file {
@@ -157,8 +190,8 @@ section {
   /* Centered, so the icons spread out evenly on both sides. */
   left: 50%;
   top: 1em;
-  width: 6em;
-  height: 6em;
+  width: 5.2em;
+  height: 5.2em;
   transform-origin: bottom center;
   filter: drop-shadow(0 0.5em 1em rgba(0, 0, 0, 0.25));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -172,39 +205,39 @@ section {
   width: 100%;
   height: 100%;
 }
-/* Closed: icons tucked in the folder, slightly fanned. */
+/* Closed: icons tucked in the folder, slightly fanned. Each icon's open position is kept in
+   --open, so the click-to-open and hover rules below can share it. */
 .file-1 {
-  transform: translateX(calc(-50% - 1em)) translateY(-0.6em) rotate(-6deg) scale(0.95);
+  transform: translateX(calc(-50% - 1.8em)) translateY(-0.4em) rotate(-8deg) scale(0.95);
+  --open: translateX(calc(-50% - 8.2em)) translateY(-4em) rotate(-14deg) scale(1.05);
   z-index: 3;
 }
 
 .file-2 {
-  transform: translateX(-50%) translateY(-0.8em) scale(0.95);
+  transform: translateX(calc(-50% - 0.6em)) translateY(-0.8em) rotate(-3deg) scale(0.95);
+  --open: translateX(calc(-50% - 2.75em)) translateY(-5.4em) rotate(-4deg) scale(1.05);
   z-index: 4;
-  transition-delay: 0.04s;
+  transition-delay: 0.03s;
 }
 
 .file-3 {
-  transform: translateX(calc(-50% + 1em)) translateY(-0.4em) rotate(6deg) scale(0.95);
+  transform: translateX(calc(-50% + 0.6em)) translateY(-0.8em) rotate(3deg) scale(0.95);
+  --open: translateX(calc(-50% + 2.75em)) translateY(-5.4em) rotate(4deg) scale(1.05);
   z-index: 5;
-  transition-delay: 0.08s;
+  transition-delay: 0.06s;
+}
+
+.file-4 {
+  transform: translateX(calc(-50% + 1.8em)) translateY(-0.4em) rotate(8deg) scale(0.95);
+  --open: translateX(calc(-50% + 8.2em)) translateY(-4em) rotate(14deg) scale(1.05);
+  z-index: 6;
+  transition-delay: 0.09s;
 }
 
 /* Open: icons rise out and fan apart. Their bottoms stay over the folder so the hover isn't lost on the way up. */
 .folder-scene.open .file {
   pointer-events: auto;
-}
-
-.folder-scene.open .file-1 {
-  transform: translateX(calc(-50% - 5em)) translateY(-4.6em) rotate(-12deg) scale(1.05);
-}
-
-.folder-scene.open .file-2 {
-  transform: translateX(-50%) translateY(-5.6em) scale(1.05);
-}
-
-.folder-scene.open .file-3 {
-  transform: translateX(calc(-50% + 5em)) translateY(-4.6em) rotate(12deg) scale(1.05);
+  transform: var(--open);
 }
 
 /* The flap starts slightly open and tips further forward when the folder opens. */
@@ -223,18 +256,7 @@ section {
 @media (hover: hover) {
   .folder-scene:hover .file {
     pointer-events: auto;
-  }
-
-  .folder-scene:hover .file-1 {
-    transform: translateX(calc(-50% - 5em)) translateY(-4.6em) rotate(-12deg) scale(1.05);
-  }
-
-  .folder-scene:hover .file-2 {
-    transform: translateX(-50%) translateY(-5.6em) scale(1.05);
-  }
-
-  .folder-scene:hover .file-3 {
-    transform: translateX(calc(-50% + 5em)) translateY(-4.6em) rotate(12deg) scale(1.05);
+    transform: var(--open);
   }
 
   .folder-scene:hover .folder-front {
@@ -250,7 +272,7 @@ section {
   }
 }
 
-.folder-scene:focus-visible,
+.toggle:focus-visible,
 .file:focus-visible {
   outline: 2px solid rgb(var(--cream-rgb) / 0.6);
   outline-offset: 0.5em;

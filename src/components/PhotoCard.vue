@@ -2,16 +2,33 @@
 // One film photo that flips over when tapped to show its title, camera and film.
 // The parent decides its size (a height in the carousel, a width in the grid) and which photo
 // is flipped; the card keeps its own shape: 4:5 portrait, or 5:4 when `landscape`.
-export type Back = { title: string; camera: string; film: string; article?: string }
-export type Photo = { src: string; alt: string; back: Back; landscape?: boolean }
+import { computed, ref, watch } from 'vue'
 
-defineProps<{
+export type Back = { title: string; camera: string; film: string; article?: string }
+// `src` is the full-size WebP, `srcset` the same photo in several widths, and `thumb` a tiny
+// copy for the blurred back.
+export type Photo = { src: string; srcset?: string; thumb?: string; alt: string; back: Back; landscape?: boolean }
+
+const props = withDefaults(defineProps<{
   photo: Photo
   flipped: boolean
   // A decorative copy (the carousel's loop): hidden from screen readers and skipped by Tab.
   hidden?: boolean
-}>()
+  // False holds the image back until the parent says it's close to being seen. Both the
+  // carousel and the grid use it, since Chrome's own lazy loading fetched every photo on load.
+  load?: boolean
+}>(), { load: true })
 defineEmits<{ click: [] }>()
+
+// How wide the photo is drawn, so the browser picks the right width from `srcset`.
+// Phones crop landscapes into a 4:5 card of the same height, so they're drawn wider there.
+const sizes = computed(() => props.photo.landscape
+  ? '(max-width: 767px) 134vw, 70vw'
+  : '(max-width: 767px) 85vw, 35vw')
+
+// The blurred back isn't fetched until the card is first flipped.
+const backShown = ref(props.flipped)
+watch(() => props.flipped, isFlipped => { if (isFlipped) backShown.value = true })
 </script>
 
 <template>
@@ -25,11 +42,23 @@ defineEmits<{ click: [] }>()
   >
     <span class="card">
       <span class="face front">
-        <img :src="photo.src" :alt="hidden ? '' : photo.alt" loading="lazy" draggable="false">
+        <!-- loading and sizes come before the sources: Vue sets attributes in this order, and
+             an image whose src is set before them may download at once, at the wrong size. -->
+        <img
+          loading="lazy"
+          decoding="async"
+          :sizes="sizes"
+          :alt="hidden ? '' : photo.alt"
+          draggable="false"
+          :srcset="load ? photo.srcset : undefined"
+          :src="load ? photo.src : undefined"
+        >
+        <!-- A small hint, on hover or focus, that the photo turns over. -->
+        <span class="flip-hint" aria-hidden="true">↻</span>
       </span>
       <!-- The back shows the same photo, blurred and darkened, behind the title and caption. -->
       <span class="face back">
-        <img :src="photo.src" alt="" loading="lazy" draggable="false">
+        <img v-if="backShown" :src="photo.thumb ?? photo.src" alt="" decoding="async" draggable="false">
         <span class="caption">
           <span class="caption-title">{{ photo.back.title }}</span>
           <template v-if="photo.back.camera">
@@ -109,6 +138,11 @@ defineEmits<{ click: [] }>()
   container-type: size;
 }
 
+/* Dark behind the caption until the blurred copy arrives. */
+.back {
+  background: var(--page-background);
+}
+
 .back img {
   position: absolute;
   inset: 0;
@@ -137,8 +171,52 @@ defineEmits<{ click: [] }>()
   text-wrap: balance;
 }
 
-/* No spin: the caption just swaps in. */
+/* A round badge in the corner that fades in on hover or keyboard focus, so it's clear the
+   photo can be turned over. Hidden while flipped. */
+.flip-hint {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  color: var(--cream);
+  background: rgb(0 0 0 / 0.45);
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.photo:focus-visible .flip-hint {
+  opacity: 1;
+}
+
+/* Desktop: the card lifts slightly and shows the badge on hover. */
+@media (hover: hover) {
+  .photo {
+    transition: transform 0.25s ease;
+  }
+
+  .photo:hover {
+    transform: translateY(-4px);
+  }
+
+  .photo:hover .flip-hint {
+    opacity: 1;
+  }
+}
+
+.photo.flipped .flip-hint {
+  opacity: 0;
+}
+
+/* No spin or lift: the caption just swaps in. */
 @media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
+  .card, .photo, .flip-hint { transition: none; }
+  .photo:hover { transform: none; }
 }
 </style>

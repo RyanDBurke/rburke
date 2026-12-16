@@ -7,7 +7,7 @@ const roles: { text: string; red?: string; blue?: string; picture?: { after: str
   { text: 'Software Engineer' },
   { text: 'Film Photographer', blue: 'Film' },
   { text: 'Oil Pastel Art Painter', red: 'Art Painter' },
-  { text: 'Basketball Junkie', blue: 'Basketball', picture: { after: 'Junkie', src: '/images/bball.png' } },
+  { text: 'Basketball Junkie', blue: 'Basketball', picture: { after: 'Junkie', src: '/images/bball.webp' } },
   { text: 'Twenty-Two Handicap Golfer', red: 'Golfer' },
   { text: 'Frank Ocean Listener', red: 'Listener', blue: 'Ocean' },
   { text: 'Diddy Kong Main', red: 'Kong' },
@@ -26,11 +26,19 @@ function pieces(role: (typeof roles)[number]) {
     .map(text => ({ text, color: colors[text] ?? '' }))
 }
 
+// Quick links under the name, so the resume and profiles are one click from the first screen.
+const links = [
+  { href: '/RyanBurkeResume.pdf', text: 'résumé', download: 'RyanBurkeResume.pdf' },
+  { href: 'https://github.com/RyanDBurke', text: 'github' },
+  { href: 'https://www.linkedin.com/in/ryanburke77/', text: 'linkedin' },
+  { href: 'mailto:ryanburketv@gmail.com', text: 'email' },
+]
+
 // How far (in svh) the page scrolls per descriptor while the intro stays pinned.
 const scrollPerRole = 12
 
-// Each descriptor is a little fainter than the one above it.
-const roleOpacity = (i: number) => 0.9 - (i * 0.75) / (roles.length - 1)
+// Each descriptor is a little fainter than the one above it, down to 0.4 so the last stays readable.
+const roleOpacity = (i: number) => 0.9 - (i * 0.5) / (roles.length - 1)
 
 // The first descriptor shows on load; scrolling through the pinned intro reveals the rest,
 // and scrolling back up hides them again.
@@ -62,6 +70,16 @@ onUnmounted(() => {
     <div class="stage">
       <div>
         <h1>Ryan Burke</h1>
+        <ul class="links" aria-label="Resume and profiles">
+          <li v-for="link in links" :key="link.href">
+            <a
+              :href="link.href"
+              :target="link.href.startsWith('http') ? '_blank' : undefined"
+              :download="link.download"
+              rel="noopener noreferrer"
+            >{{ link.text }}</a>
+          </li>
+        </ul>
         <ul class="roles">
           <li
             v-for="(role, i) in roles"
@@ -71,7 +89,7 @@ onUnmounted(() => {
           >
             <template v-for="(piece, j) in pieces(role)" :key="j">
               <span :class="piece.color">{{ piece.text }}</span>
-              <img v-if="role.picture?.after === piece.text.trim()" class="picture" :src="role.picture.src" alt="" width="535" height="523" />
+              <img v-if="role.picture?.after === piece.text.trim()" class="picture" :src="role.picture.src" alt="" decoding="async" width="98" height="96" />
             </template>
           </li>
         </ul>
@@ -101,8 +119,45 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+/* A quiet row of links between the name and the descriptors. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  animation: fade-in 1.2s ease 0.8s backwards;
+}
+
+/* The hand-drawn star from the doodles sits between each link. */
+.links li + li::before {
+  content: '';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.75em; /* star.webp is 151x120 */
+  margin: 0 0.6em;
+  vertical-align: -0.05em;
+  background: url('/images/star.webp') center / contain no-repeat;
+}
+
+.links a {
+  color: inherit;
+  opacity: 0.7;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--cream-rgb) / 0.3);
+  text-underline-offset: 0.2em;
+  transition: opacity 0.2s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  opacity: 1;
+}
+
 .roles {
-  margin: 0.75rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
   font-size: clamp(1.125rem, 3vw, 1.75rem);
@@ -113,6 +168,8 @@ h1 {
 @media (max-width: 767px) {
   h1 { font-size: 14vw; }
   .roles { font-size: 1.375rem; }
+  /* Taller tap targets for fingers, without moving the text. */
+  .links a { display: inline-block; padding: 0.6em 0; margin: -0.6em 0; }
 }
 
 .roles li {
@@ -152,6 +209,6 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .roles li { transition: none; }
-  .roles li:first-child { animation: none; }
+  .roles li:first-child, .links { animation: none; }
 }
 </style>

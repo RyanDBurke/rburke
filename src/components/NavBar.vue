@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 // `starAfter` splits a label with a small star after that part.
 const sections: { id: string; label: string; act: string; starAfter?: string }[] = [
@@ -9,16 +9,69 @@ const sections: { id: string; label: string; act: string; starAfter?: string }[]
   { id: 'bean', label: 'BEAN', act: 'ACT III' },
   { id: 'photography', label: 'FILM', act: 'ACT IV' },
   { id: 'golf', label: 'GOLF', act: 'ACT V' },
-  { id: 'contact', label: 'LINKEDIN', act: 'EPILOGUE', starAfter: 'LINKED' },
+  { id: 'contact', label: 'CONTACT', act: 'EPILOGUE', starAfter: 'CON' },
 ]
 
 const open = ref(false)
+const menuButton = ref<HTMLButtonElement>()
+const navBar = ref<HTMLElement>()
+const menu = ref<HTMLElement>()
+
+// The section on screen: the last one whose top has passed the upper third of the screen.
+// The menu marks it so you can see where you are.
+const current = ref('intro')
+let frame: number | undefined
+
+function updateCurrent() {
+  frame = undefined
+  const line = window.innerHeight / 3
+  let id = sections[0].id
+  for (const section of sections) {
+    const el = document.getElementById(section.id)
+    if (el && el.getBoundingClientRect().top <= line) id = section.id
+  }
+  current.value = id
+}
+
+function scheduleUpdate() {
+  if (frame === undefined) frame = requestAnimationFrame(updateCurrent)
+}
+
+// Escape closes the open menu and puts focus back on the menu button.
+function onKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || !open.value) return
+  open.value = false
+  nextTick(() => menuButton.value?.focus())
+}
+
+// While the menu is open, the page behind it holds still and can't be reached with Tab or a
+// screen reader; only the nav bar, the menu and the theme picker (drawn above the menu) can.
+// Runs right away (sync), so a menu link's jump happens after the page is unlocked.
+watch(open, isOpen => {
+  if (isOpen) updateCurrent()
+  document.documentElement.classList.toggle('menu-open', isOpen)
+  for (const el of document.querySelectorAll<HTMLElement>('#app > *')) {
+    if (el !== navBar.value && el !== menu.value && !el.classList.contains('theme-picker')) el.inert = isOpen
+  }
+}, { flush: 'sync' })
 
 // Only Chromium can warp what's behind the nav with an SVG filter; Safari and Firefox
 // would draw nothing, so they keep the plain frosted glass.
 const warp = ref(false)
 onMounted(() => {
   warp.value = 'userAgentData' in navigator
+  updateCurrent()
+  window.addEventListener('scroll', scheduleUpdate, { passive: true })
+  window.addEventListener('resize', scheduleUpdate)
+  window.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', scheduleUpdate)
+  window.removeEventListener('resize', scheduleUpdate)
+  window.removeEventListener('keydown', onKeydown)
+  if (frame !== undefined) cancelAnimationFrame(frame)
+  open.value = false
 })
 </script>
 
@@ -31,9 +84,10 @@ onMounted(() => {
     </filter>
   </svg>
 
-  <nav :class="{ open, warp }">
+  <nav ref="navBar" :class="{ open, warp }">
     <a class="logo" href="#intro" @click="open = false">RB</a>
     <button
+      ref="menuButton"
       class="menu-button"
       :class="{ open }"
       :aria-expanded="open"
@@ -48,12 +102,17 @@ onMounted(() => {
   </nav>
 
   <!-- Kept outside <nav>: its transform would trap a fixed-position child inside it. -->
-  <div id="nav-menu" class="menu" :class="{ open }">
+  <div id="nav-menu" ref="menu" class="menu" :class="{ open }">
     <ul>
       <li v-for="section in sections" :key="section.id">
-        <a :href="`#${section.id}`" @click="open = false">
+        <a
+          :href="`#${section.id}`"
+          :class="{ current: current === section.id }"
+          :aria-current="current === section.id ? 'location' : undefined"
+          @click="open = false"
+        >
           <span class="act">{{ section.act }}</span>
-          <span v-if="section.starAfter" class="label">{{ section.starAfter }}<img class="label-star" src="/images/star.png" alt="" width="797" height="633">{{ section.label.slice(section.starAfter.length) }}</span>
+          <span v-if="section.starAfter" class="label">{{ section.starAfter }}<img class="label-star" src="/images/star.webp" alt="" loading="lazy" decoding="async" width="151" height="120">{{ section.label.slice(section.starAfter.length) }}</span>
           <span v-else class="label">{{ section.label }}</span>
         </a>
       </li>
@@ -202,6 +261,27 @@ a {
 .menu a:hover .label,
 .menu a:focus-visible .label {
   opacity: 1;
+}
+
+/* The section you're in: full brightness, with its act number in the site's red. */
+.menu a.current .label {
+  opacity: 1;
+}
+
+.menu a.current .act {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* Phones: the all-caps labels are wide, so they size to the screen to keep EXPERIENCE whole. */
+@media (max-width: 767px) {
+  .menu {
+    padding: 0 7vw;
+  }
+
+  .menu a {
+    font-size: 7.4vw;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

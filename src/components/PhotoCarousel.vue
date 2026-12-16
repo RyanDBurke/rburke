@@ -1,23 +1,26 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { vScrollScale } from '../scrollScale'
 import PhotoCard, { type Photo } from './PhotoCard.vue'
 
 // A row of photos that drifts right to left on its own. Dragging takes over; letting go
-// hands it back to the drift. The row is drawn three times, so it loops without a seam and,
-// even while the photos are shrunk (see the scaler below), there are photos on both sides.
+// hands it back to the drift. The row is drawn three times, so it loops without a seam and
+// there are always photos on both sides.
 // It starts with the first photo centered.
-// Tapping a photo flips it over to show its title and caption; tapping again flips it back.
-defineProps<{ photos: Photo[] }>()
+// Tapping a photo flips it over to show its title and caption; tapping again flips it back,
+// and the row holds still while a caption is showing so it doesn't drift away mid-read.
+// Photos load only as they come close to the window (see markNear), not all at once.
+const props = defineProps<{ photos: Photo[] }>()
 
 const SPEED = 40 // pixels per second
 const DRAG_THRESHOLD = 6 // pixels a press must move before it counts as a drag, not a tap
 const carousel = ref<HTMLElement>()
-const scaler = ref<HTMLElement>()
 const group = ref<HTMLElement[]>([])
 const offset = ref(0) // where the row sits, within one copy's width
 const dragging = ref(false)
 const flipped = ref<number>() // index of the photo showing its caption, if any
+// Which photos may load their image: the ones on screen and one more on each side, added as
+// the row moves. Every copy of a photo shares its file, so one index covers all three copies.
+const loaded = ref<boolean[]>(props.photos.map(() => false))
 let pressed = false, startX = 0
 let loopWidth = 0, lastX = 0, lastTime = 0, frame = 0, visible = false
 let resize: ResizeObserver | undefined, seen: IntersectionObserver | undefined
@@ -27,13 +30,33 @@ const reducedMotion = typeof window !== 'undefined' ? window.matchMedia('(prefer
 function move(by: number) {
   if (!loopWidth) return
   offset.value = (((offset.value + by) % loopWidth) + loopWidth) % loopWidth
+  if (visible) markNear()
+}
+
+// Marks the photos in the carousel's window, plus one on each side, as ready to load.
+function markNear() {
+  const cards = group.value[0]?.children
+  if (!cards?.length || !carousel.value || !loopWidth) return
+  // Distance from one card's left edge to the next (card width plus the gap).
+  const step = cards.length > 1 ? (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft : loopWidth
+  if (step <= 0) return
+  // Where the window's left edge falls within one copy of the row.
+  const start = (((2 * loopWidth - offset.value) % loopWidth) + loopWidth) % loopWidth
+  const count = props.photos.length
+  const first = Math.floor(start / step) - 1
+  const last = Math.ceil((start + carousel.value.offsetWidth) / step) + 1
+  for (let k = first; k <= last; k++) {
+    const i = ((k % count) + count) % count
+    if (!loaded.value[i]) loaded.value[i] = true
+  }
 }
 
 function tick(now: number) {
   const seconds = Math.min((now - lastTime) / 1000, 0.05)
   lastTime = now
   // Negative: the row slides left, so photos enter from the right in list order.
-  if (!dragging.value && !reducedMotion?.matches) move(-SPEED * seconds)
+  // It holds still while dragged, while a caption is showing, or for reduced motion.
+  if (!dragging.value && flipped.value === undefined && !reducedMotion?.matches) move(-SPEED * seconds)
   frame = requestAnimationFrame(tick)
 }
 
@@ -61,10 +84,7 @@ function onPointerMove(event: PointerEvent) {
     dragging.value = true
     carousel.value?.setPointerCapture(event.pointerId)
   }
-  // While the row is shrunk, divide by its scale so the photos stay under the finger.
-  const el = scaler.value
-  const scale = el && el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1
-  move((event.clientX - lastX) / (scale || 1))
+  move(event.clientX - lastX)
   lastX = event.clientX
 }
 
@@ -90,7 +110,12 @@ onMounted(() => {
     move(0)
   })
   if (group.value[0]) resize.observe(group.value[0])
-  seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateLoop() })
+  // Starts a little before the carousel scrolls into view, so the first photos are ready.
+  seen = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) markNear()
+    updateLoop()
+  }, { rootMargin: '400px 0px' })
   seen.observe(carousel.value!)
 })
 
@@ -118,10 +143,6 @@ onUnmounted(() => {
   >
     <!-- The row is shifted two copies to the left; the offset wraps within one copy's width, so
          there's always at least one full copy on each side of what's on screen. -->
-    <!-- The photos grow from small to full size as the carousel scrolls to the middle of the
-         screen. Only this inner row scales, so the carousel's window always spans the full width
-         and shows more photos while they're small. -->
-    <div ref="scaler" v-scroll-scale class="scaler">
     <div class="track" :style="{ transform: `translateX(${offset - 2 * loopWidth}px)` }">
       <div
         v-for="copy in 3"
@@ -138,10 +159,10 @@ onUnmounted(() => {
           :photo="photo"
           :flipped="flipped === i"
           :hidden="copy !== 1"
+          :load="loaded[i]"
           @click="toggle(i)"
         />
       </div>
-    </div>
     </div>
   </div>
 </template>

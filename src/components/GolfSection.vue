@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
-import { vScrollScale } from '../scrollScale'
 
 // A round's hole-by-hole card: par and Ryan's score for holes 1-18.
 type Card = { pars: number[]; scores: number[] }
@@ -10,9 +9,9 @@ type Round = { score: number; date: string; course: string; card?: Card }
 // Laytonsville Golf Course, par 71 (36 out, 35 in), from its published scorecard.
 const laytonsvillePars = [4, 4, 3, 5, 3, 5, 4, 4, 4, 4, 4, 3, 4, 4, 4, 3, 4, 5]
 
-// Each personal best, best score first. The first one is the current best; the rest are
-// struck through. Add a new round to the top of the list when the record falls. A round
-// with a `card` shows its scorecard under it.
+// Each personal best, best score first. The first one is the current best and headlines the
+// section; all of them show in the progression line under it. Add a new round to the top of
+// the list when the record falls. The current best's `card` shows as its scorecard.
 const rounds: Round[] = [
   {
     score: 93, date: 'July 15, 2026', course: 'Laytonsville',
@@ -24,6 +23,13 @@ const rounds: Round[] = [
   { score: 111, date: 'October 26, 2025', course: 'Fairway Hills' },
   { score: 119, date: 'August 29, 2025', course: 'Needwood' },
 ]
+
+const best = rounds[0]
+// The progression line under the scorecard reads oldest to newest, ending on the current best.
+const trend = [...rounds].reverse()
+
+// "August 29, 2025" -> "Aug 2025"
+const shortDate = (date: string) => `${date.slice(0, 3)} ${date.slice(-4)}`
 
 const sum = (list: number[]) => list.reduce((a, b) => a + b, 0)
 
@@ -58,23 +64,19 @@ function mark(score: number, par: number) {
 <template>
   <!-- The heading sits above the rounds; the nav link lands on it. -->
   <div id="golf">
-  <ScrollingHeading :words="['GOLF']" />
-  <!-- Like the other sections, the list sticks while this container scrolls past. -->
+  <ScrollingHeading heading="Golf" :words="['GOLF']" />
   <Watermark word="GOLF">
-  <div class="golf-scroll">
     <section aria-label="Golf">
-      <ol v-scroll-scale class="rounds">
-        <li v-for="(round, i) in rounds" :key="round.date" :class="{ best: i === 0 }">
-          <!-- <s> marks a record that no longer stands. -->
-          <component :is="i === 0 ? 'span' : 's'">
-            <!-- Only the current best gets Ryan's picture and the golf icon. -->
-            shot my <img v-if="i === 0" class="inline-pic" src="/images/me.png" alt="" width="773" height="977"> personal best <span class="score">{{ round.score }}</span>
-            on {{ round.date }} at <img v-if="i === 0" class="inline-pic" src="/images/golf-icon.png" alt="" width="256" height="248"> <span class="course">{{ round.course }}</span>
-          </component>
-          <!-- The round's scorecard, front nine and back nine. -->
-          <div v-if="round.card" class="scorecard">
-            <table v-for="nine in nines(round.card)" :key="nine.label">
-              <caption class="visually-hidden">{{ round.course }}, {{ round.date }}: {{ nine.label === 'Out' ? 'front' : 'back' }} nine</caption>
+      <div class="rounds">
+        <!-- The current best, with Ryan's picture and the golf icon. -->
+        <p class="best">
+          shot my <img class="inline-pic" src="/images/me.webp" alt="" loading="lazy" decoding="async" width="127" height="160"> personal best <span class="score">{{ best.score }}</span>
+          on {{ best.date }} at <img class="inline-pic" src="/images/golf-flag.svg" alt="" loading="lazy" decoding="async" width="600" height="560"> <span class="course">{{ best.course }}</span>
+        </p>
+        <!-- The round's scorecard, front nine and back nine. -->
+        <div v-if="best.card" class="scorecard">
+            <table v-for="nine in nines(best.card)" :key="nine.label">
+              <caption class="visually-hidden">{{ best.course }}, {{ best.date }}: {{ nine.label === 'Out' ? 'front' : 'back' }} nine</caption>
               <tbody>
                 <tr class="hole-row">
                   <th scope="row">Hole</th>
@@ -98,31 +100,27 @@ function mark(score: number, par: number) {
                 </tr>
               </tbody>
             </table>
-          </div>
-        </li>
-      </ol>
+        </div>
+        <!-- Every personal best, oldest first, each one breaking the last. -->
+        <ol class="trend" aria-label="Personal bests, oldest first">
+          <li v-for="round in trend" :key="round.date" :class="{ current: round === best }">
+            <span class="trend-score">{{ round.score }}</span>
+            <span class="trend-meta">{{ shortDate(round.date) }}<br>{{ round.course }}</span>
+          </li>
+        </ol>
+      </div>
     </section>
-  </div>
   </Watermark>
   </div>
 </template>
 
 <style scoped>
-.golf-scroll {
-  height: 150vh;
-}
-
-/* Like the other sections: centered in a full-screen panel that sticks while its taller
-   container scrolls past. */
+/* Centered, scrolling with the page. */
 section {
   display: grid;
   place-items: center;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
   overflow-x: clip;
-  padding: 5rem 1rem;
+  padding: 4rem 1rem 6rem;
 }
 
 .rounds {
@@ -132,7 +130,7 @@ section {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: min(max(1.1rem, 2.2vw), 4dvh);
+  font-size: min(max(1.1rem, 2.2vw), 4svh);
   line-height: 1.3;
   text-align: center;
 }
@@ -145,19 +143,62 @@ section {
   vertical-align: -0.2em;
 }
 
-/* Past records: struck through and faded, so the current best stands out. */
-.rounds s {
-  opacity: 0.6;
-  text-decoration-thickness: 0.08em;
-  /* A see-through strike line, so the old scores stay easy to read. */
-  text-decoration-color: rgb(var(--cream-rgb) / 0.4);
-}
-
 /* The current best: bigger, with the score in the site's red. */
 .best {
-  margin-bottom: 0.4em;
+  margin: 0;
   font-size: 1.35em;
   font-weight: 700;
+}
+
+/* Every personal best in a row, oldest to newest, with an arrow between each. The scores
+   brighten toward the current best on the right. */
+.trend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.4em 0;
+  margin: 1.4em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trend li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 0 1.1em;
+  opacity: 0.7;
+}
+
+.trend li + li::before {
+  content: '→';
+  position: absolute;
+  left: -0.45em;
+  top: 0.1em;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.trend li.current {
+  opacity: 1;
+}
+
+.trend-score {
+  font-size: 1.2em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend li.current .trend-score {
+  color: var(--accent);
+}
+
+.trend-meta {
+  font-size: 0.6em;
+  line-height: 1.35;
+  opacity: 0.85;
 }
 
 .best .score {
@@ -175,7 +216,7 @@ section {
   justify-content: center;
   gap: 0.8em 1.2em;
   margin-top: 0.7em;
-  font-size: 0.45em; /* relative to the best line's large text */
+  font-size: 0.6em; /* the same size it had when it sat inside the larger best line */
   font-weight: 400;
 }
 
@@ -247,23 +288,34 @@ section {
   outline-offset: 2px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 @media (max-width: 767px) {
   section {
-    padding: 4.5rem 1rem 1rem;
+    padding: 3rem 1rem 4rem;
   }
 
   .rounds {
     width: 100%;
-    font-size: min(5vw, 2.6dvh);
+    font-size: min(5vw, 2.6svh);
+  }
+
+  /* Phones: two rows of three, so neither row starts with a stray arrow. */
+  .trend {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+  }
+
+  .trend li:nth-child(3n + 1)::before {
+    display: none;
+  }
+
+  /* A bit larger than on desktop, so the small print stays readable on a phone. */
+  .trend-meta {
+    font-size: 0.65em;
+  }
+
+  .scorecard {
+    font-size: 0.66em;
   }
 }
 </style>

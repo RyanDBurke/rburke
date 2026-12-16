@@ -1,6 +1,6 @@
 import {
   AmbientLight, Box3, DirectionalLight, Mesh, PerspectiveCamera, PlaneGeometry,
-  Scene, ShadowMaterial, SRGBColorSpace, PCFSoftShadowMap, Vector3, WebGLRenderer,
+  Scene, ShadowMaterial, SRGBColorSpace, PCFShadowMap, Vector3, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createBean } from './createBean'
@@ -12,7 +12,7 @@ export function setupBeanScene(host: HTMLElement) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5))
   renderer.outputColorSpace=SRGBColorSpace
   renderer.shadowMap.enabled=true
-  renderer.shadowMap.type=PCFSoftShadowMap
+  renderer.shadowMap.type=PCFShadowMap // three.js dropped PCFSoftShadowMap and used this anyway, with a console warning
   renderer.domElement.setAttribute('aria-label','Interactive 3D voxel model of Bean, a gray and tan French bulldog')
   renderer.domElement.setAttribute('role','img')
   renderer.domElement.tabIndex=0
@@ -64,8 +64,8 @@ export function setupBeanScene(host: HTMLElement) {
     camera.position.copy(target).add(dir.clone().multiplyScalar(distance))
     controls.target.copy(target); controls.update()
   }
-  // clientWidth/Height ignore CSS transforms, so the grow-on-scroll scale doesn't shrink the
-  // drawing buffer (getBoundingClientRect would, leaving Bean blurry at full size).
+  // Size the drawing buffer from clientWidth/Height, the layout size, which CSS transforms
+  // (like the reveal fade's nudge) don't affect.
   const resize=new ResizeObserver(()=>{
     const width=host.clientWidth, height=host.clientHeight
     if(!width || !height)return

@@ -52,6 +52,18 @@ main > section {
   overflow-x: clip;
 }
 
+/* Read by screen readers, but not drawn. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Content that fades in as it scrolls into view (see reveal.ts). */
 .reveal {
   opacity: 0;
@@ -73,4 +85,14 @@ main > section {
    so nav jumps stop 4rem short to keep the floating nav off them. About keeps its own gap. */
 #experience, #bean, #photography, #golf, #contact {
   scroll-margin-top: 4rem;
+}
+
+/* The open nav menu covers the page, so the page behind it doesn't scroll (see NavBar.vue).
+   The scrollbar's space stays reserved, so nothing shifts sideways when it hides. */
+html {
+  scrollbar-gutter: stable;
+}
+
+html.menu-open {
+  overflow: hidden;
 }

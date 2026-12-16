@@ -9,22 +9,32 @@
     // Apply the saved theme before the page paints, so it doesn't flash the default first.
     try { if (localStorage.getItem('theme') === 'original') { document.documentElement.dataset.theme = 'original'; document.querySelector('meta[name="theme-color"]').content = '#0C0C0C' } } catch {}
   </script>
-  <meta name="description" content="Personal site of Ryan Burke.">
+  <meta name="description" content="Ryan Burke is a senior full stack software engineer in the DC metro area who builds high-traffic distributed .NET systems on Azure. Also a film photographer, oil pastel painter and golfer.">
   <meta property="og:title" content="Ryan Burke">
-  <meta property="og:description" content="Personal site of Ryan Burke.">
+  <meta property="og:description" content="Ryan Burke is a senior full stack software engineer in the DC metro area who builds high-traffic distributed .NET systems on Azure. Also a film photographer, oil pastel painter and golfer.">
   <meta property="og:url" content="https://rburke.dev/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rburke.dev/images/bean-og.png">
   <meta property="og:image:width" content="758">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://rburke.dev/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ryan Burke",
+      "url": "https://rburke.dev/",
+      "jobTitle": "Senior Full Stack Software Engineer",
+      "worksFor": { "@type": "Organization", "name": "DealerOn" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Maryland, College Park" },
+      "sameAs": ["https://github.com/RyanDBurke", "https://www.linkedin.com/in/ryanburke77/"]
+    }
+  </script>
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oi&family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
   <div id="app"></div>

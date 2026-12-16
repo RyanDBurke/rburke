@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560">
+  <!-- Hand-drawn golf doodle, in the style of flower.png / flower2.png: flat fills, chunky
+       rounded strokes, slightly wobbly shapes, and darker strokes for shading. -->
+
+  <!-- The green: a lumpy oval. -->
+  <path d="M70 430 C 60 370, 170 340, 290 342 C 420 340, 548 366, 540 428 C 534 486, 420 512, 300 510 C 170 512, 78 488, 70 430 Z"
+        fill="#5aa64a"/>
+  <!-- Darker shading strokes along the bottom of the green. -->
+  <path d="M110 456 C 170 486, 260 494, 330 490" fill="none" stroke="#3f8136" stroke-width="18" stroke-linecap="round"/>
+  <path d="M392 482 C 440 474, 486 458, 506 436" fill="none" stroke="#3f8136" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- The cup. -->
+  <path d="M232 410 C 230 392, 300 388, 312 404 C 322 420, 250 428, 232 410 Z" fill="#1f2a1c"/>
+
+  <!-- The pin, leaning a little, like it was drawn freehand. -->
+  <path d="M272 404 C 268 300, 262 190, 258 62" fill="none" stroke="#f3ead8" stroke-width="20" stroke-linecap="round"/>
+  <path d="M280 398 C 277 300, 272 200, 268 80" fill="none" stroke="#cbbfa6" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- The flag, flapping to the right. -->
+  <path d="M262 64 C 330 70, 400 92, 446 120 C 402 146, 334 168, 266 178 Z"
+        fill="#e0453a" stroke="#e0453a" stroke-width="22" stroke-linejoin="round"/>
+  <!-- Darker shading strokes across the flag. -->
+  <path d="M292 104 C 330 110, 370 118, 400 124" fill="none" stroke="#b5302a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M290 150 C 320 148, 352 140, 378 132" fill="none" stroke="#b5302a" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- The ball, just short of the cup. -->
+  <circle cx="392" cy="392" r="34" fill="#fbf7ee"/>
+  <path d="M370 404 C 382 418, 404 420, 418 408" fill="none" stroke="#d9d0bd" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="382" cy="384" r="4.5" fill="#d9d0bd"/>
+  <circle cx="398" cy="380" r="4.5" fill="#d9d0bd"/>
+  <circle cx="404" cy="394" r="4.5" fill="#d9d0bd"/>
+</svg>
