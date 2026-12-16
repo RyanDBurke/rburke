@@ -22,7 +22,7 @@ import Watermark from './Watermark.vue'
 
 <style scoped>
 .bean-scroll {
-  height: 150vh;
+  height: 125vh;
 }
 
 section {

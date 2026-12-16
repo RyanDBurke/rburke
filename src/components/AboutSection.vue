@@ -83,7 +83,7 @@ onUnmounted(() => {
 }
 
 .about-scroll {
-  height: 150vh;
+  height: 125vh;
 }
 
 /* Like the other sections: the paragraph is centered in a full-screen panel that sticks

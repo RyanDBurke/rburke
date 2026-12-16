@@ -26,6 +26,14 @@ function pieces(role: (typeof roles)[number]) {
     .map(text => ({ text, color: colors[text] ?? '' }))
 }
 
+// Quick links under the name, so the resume and profiles are one click from the first screen.
+const links = [
+  { href: '/RyanBurkeResume.pdf', text: 'résumé', download: 'RyanBurkeResume.pdf' },
+  { href: 'https://github.com/RyanDBurke', text: 'github' },
+  { href: 'https://www.linkedin.com/in/ryanburke77/', text: 'linkedin' },
+  { href: 'mailto:ryanburketv@gmail.com', text: 'email' },
+]
+
 // How far (in svh) the page scrolls per descriptor while the intro stays pinned.
 const scrollPerRole = 12
 
@@ -62,6 +70,16 @@ onUnmounted(() => {
     <div class="stage">
       <div>
         <h1>Ryan Burke</h1>
+        <ul class="links" aria-label="Resume and profiles">
+          <li v-for="link in links" :key="link.href">
+            <a
+              :href="link.href"
+              :target="link.href.startsWith('http') ? '_blank' : undefined"
+              :download="link.download"
+              rel="noopener noreferrer"
+            >{{ link.text }}</a>
+          </li>
+        </ul>
         <ul class="roles">
           <li
             v-for="(role, i) in roles"
@@ -101,8 +119,42 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+/* A quiet row of links between the name and the descriptors, separated by the site's // mark. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  animation: fade-in 1.2s ease 0.8s backwards;
+}
+
+.links li + li::before {
+  content: '//';
+  margin: 0 0.7em;
+  color: var(--accent);
+  font-family: 'Oi', cursive;
+  font-size: 0.75em;
+}
+
+.links a {
+  color: inherit;
+  opacity: 0.7;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--cream-rgb) / 0.3);
+  text-underline-offset: 0.2em;
+  transition: opacity 0.2s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  opacity: 1;
+}
+
 .roles {
-  margin: 0.75rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
   font-size: clamp(1.125rem, 3vw, 1.75rem);
@@ -152,6 +204,6 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .roles li { transition: none; }
-  .roles li:first-child { animation: none; }
+  .roles li:first-child, .links { animation: none; }
 }
 </style>

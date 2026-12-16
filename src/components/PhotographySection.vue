@@ -55,7 +55,7 @@ const photos = Object.keys(files).sort().sort((a, b) => rank(a) - rank(b)).map(p
   const name = file.replace(/[-_]+/g, ' ')
   return {
     src: files[path],
-    alt: `Film photo: ${name}`,
+    alt: (backs[file] ?? { title: name }).title,
     landscape: landscape.has(file),
     back: backs[file] ?? { title: name, camera: '', film: '' },
   }

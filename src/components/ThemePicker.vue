@@ -27,7 +27,9 @@ onMounted(() => apply(document.documentElement.dataset.theme ?? 'warm'))
 </script>
 
 <template>
-  <div class="theme-picker" role="group" aria-label="Color theme">
+  <div class="theme-picker" role="group" aria-labelledby="theme-picker-label">
+    <!-- A visible label, so the circles read as a theme switch rather than decoration. -->
+    <span id="theme-picker-label" class="label">theme</span>
     <button
       v-for="theme in themes"
       :key="theme.id"
@@ -54,8 +56,23 @@ onMounted(() => apply(document.documentElement.dataset.theme ?? 'warm'))
     right: 1.5rem;
     z-index: 11;
     display: flex;
+    align-items: center;
     gap: 0.6rem;
   }
+}
+
+.label {
+  margin-right: 0.2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.theme-picker:hover .label,
+.theme-picker:focus-within .label {
+  opacity: 0.9;
 }
 
 button {

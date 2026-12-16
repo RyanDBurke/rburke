@@ -6,12 +6,12 @@ import Watermark from './Watermark.vue'
 import { vReveal } from '../reveal'
 import { vScrollScale } from '../scrollScale'
 
-// `slot` picks the fan position: 1 left, 2 center, 3 right.
+// `slot` picks the fan position, left to right. `label` names each icon for screen readers.
 const links: { href: string, icon: string, label: string, slot: number, download?: string }[] = [
   { href: 'mailto:ryanburketv@gmail.com', icon: '/icons/email.png', label: 'Email Ryan', slot: 1 },
-  // Resume hidden for now; uncomment to bring it back.
-  // { href: '/RyanBurkeResume.pdf', icon: '/icons/resume.png', label: 'Download Ryan\'s resume', download: 'RyanBurkeResume.pdf', slot: 2 },
-  { href: 'https://www.linkedin.com/in/ryanburke77/', icon: '/icons/linkedin.png', label: 'Ryan on LinkedIn', slot: 3 },
+  { href: '/RyanBurkeResume.pdf', icon: '/icons/resume.png', label: 'Download Ryan\'s resume', download: 'RyanBurkeResume.pdf', slot: 2 },
+  { href: 'https://github.com/RyanDBurke', icon: '/icons/github.svg', label: 'Ryan on GitHub', slot: 3 },
+  { href: 'https://www.linkedin.com/in/ryanburke77/', icon: '/icons/linkedin.png', label: 'Ryan on LinkedIn', slot: 4 },
 ]
 
 // Hover opens the folder on desktop; tapping toggles it on touch screens, which can't hover.
@@ -27,7 +27,8 @@ const open = ref(false)
   <div class="contact-scroll">
   <section aria-label="Contact">
     <!-- The folder grows as it scrolls up; the wrapper keeps that apart from the reveal's transform. -->
-    <div v-scroll-scale>
+    <div v-scroll-scale class="contact-body">
+    <p class="invite">Say hi</p>
     <div
       v-reveal
       class="folder-scene"
@@ -113,13 +114,27 @@ section {
 }
 
 .contact-scroll {
-  height: 150vh;
+  height: 125vh;
 }
 
 @media (max-width: 767px) {
   section {
     padding: 4.5rem 1rem 1rem;
   }
+}
+
+.contact-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* A plain invitation above the folder, so it's clear what the folder holds. */
+.invite {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 /* Sizes are in em so the whole folder scales with this one font size. */
@@ -157,8 +172,8 @@ section {
   /* Centered, so the icons spread out evenly on both sides. */
   left: 50%;
   top: 1em;
-  width: 6em;
-  height: 6em;
+  width: 5.2em;
+  height: 5.2em;
   transform-origin: bottom center;
   filter: drop-shadow(0 0.5em 1em rgba(0, 0, 0, 0.25));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -172,39 +187,39 @@ section {
   width: 100%;
   height: 100%;
 }
-/* Closed: icons tucked in the folder, slightly fanned. */
+/* Closed: icons tucked in the folder, slightly fanned. Each icon's open position is kept in
+   --open, so the click-to-open and hover rules below can share it. */
 .file-1 {
-  transform: translateX(calc(-50% - 1em)) translateY(-0.6em) rotate(-6deg) scale(0.95);
+  transform: translateX(calc(-50% - 1.8em)) translateY(-0.4em) rotate(-8deg) scale(0.95);
+  --open: translateX(calc(-50% - 8.2em)) translateY(-4em) rotate(-14deg) scale(1.05);
   z-index: 3;
 }
 
 .file-2 {
-  transform: translateX(-50%) translateY(-0.8em) scale(0.95);
+  transform: translateX(calc(-50% - 0.6em)) translateY(-0.8em) rotate(-3deg) scale(0.95);
+  --open: translateX(calc(-50% - 2.75em)) translateY(-5.4em) rotate(-4deg) scale(1.05);
   z-index: 4;
-  transition-delay: 0.04s;
+  transition-delay: 0.03s;
 }
 
 .file-3 {
-  transform: translateX(calc(-50% + 1em)) translateY(-0.4em) rotate(6deg) scale(0.95);
+  transform: translateX(calc(-50% + 0.6em)) translateY(-0.8em) rotate(3deg) scale(0.95);
+  --open: translateX(calc(-50% + 2.75em)) translateY(-5.4em) rotate(4deg) scale(1.05);
   z-index: 5;
-  transition-delay: 0.08s;
+  transition-delay: 0.06s;
+}
+
+.file-4 {
+  transform: translateX(calc(-50% + 1.8em)) translateY(-0.4em) rotate(8deg) scale(0.95);
+  --open: translateX(calc(-50% + 8.2em)) translateY(-4em) rotate(14deg) scale(1.05);
+  z-index: 6;
+  transition-delay: 0.09s;
 }
 
 /* Open: icons rise out and fan apart. Their bottoms stay over the folder so the hover isn't lost on the way up. */
 .folder-scene.open .file {
   pointer-events: auto;
-}
-
-.folder-scene.open .file-1 {
-  transform: translateX(calc(-50% - 5em)) translateY(-4.6em) rotate(-12deg) scale(1.05);
-}
-
-.folder-scene.open .file-2 {
-  transform: translateX(-50%) translateY(-5.6em) scale(1.05);
-}
-
-.folder-scene.open .file-3 {
-  transform: translateX(calc(-50% + 5em)) translateY(-4.6em) rotate(12deg) scale(1.05);
+  transform: var(--open);
 }
 
 /* The flap starts slightly open and tips further forward when the folder opens. */
@@ -223,18 +238,7 @@ section {
 @media (hover: hover) {
   .folder-scene:hover .file {
     pointer-events: auto;
-  }
-
-  .folder-scene:hover .file-1 {
-    transform: translateX(calc(-50% - 5em)) translateY(-4.6em) rotate(-12deg) scale(1.05);
-  }
-
-  .folder-scene:hover .file-2 {
-    transform: translateX(-50%) translateY(-5.6em) scale(1.05);
-  }
-
-  .folder-scene:hover .file-3 {
-    transform: translateX(calc(-50% + 5em)) translateY(-4.6em) rotate(12deg) scale(1.05);
+    transform: var(--open);
   }
 
   .folder-scene:hover .folder-front {
