@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { vScrollScale } from '../scrollScale'
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
 
-// Each entry gets its own sticky panel, in this order, taken from Ryan's resume
+// Each entry gets its own panel, in this order, taken from Ryan's resume
 // (public/RyanBurkeResume.pdf). Bullets are trusted, hand-written HTML so phrases can be
 // colored with the .red and .blue classes.
 type Job = {
@@ -94,13 +93,12 @@ onUnmounted(() => {
 
 <template>
   <div id="experience">
-  <!-- The heading scrolls away normally; each entry's panel below then sticks on its own. -->
+  <!-- The heading, then one panel per entry. -->
   <ScrollingHeading :words="['EXPERIENCE']" />
   <Watermark word="EXPERIENCE">
-  <div v-for="(job, i) in jobs" :key="job.title" class="experience-scroll">
-    <section ref="sections" class="panel" :aria-label="job.title" :class="{ visible: visible[i] }">
+    <section v-for="(job, i) in jobs" :key="job.title" ref="sections" class="panel" :aria-label="job.title" :class="{ visible: visible[i] }">
       <!-- The title, dates, bullets, and tech line fade in in order. -->
-      <div v-scroll-scale class="jobs">
+      <div class="jobs">
         <h3 class="fade" style="--i: 0">
           <img class="title-star" src="/images/star.png" alt="" width="797" height="633" />
           <span class="title-text">
@@ -129,27 +127,18 @@ onUnmounted(() => {
         </div>
       </div>
     </section>
-  </div>
   </Watermark>
   </div>
 </template>
 
 <style scoped>
-.experience-scroll {
-  height: 125vh;
-}
-
+/* Entries stack one after another and scroll with the page. */
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
   overflow-x: clip;
-  padding: 5rem 1rem;
+  padding: 3.5rem 1rem;
 }
 
 .jobs {
@@ -203,8 +192,7 @@ h3 {
   opacity: 0.6;
 }
 
-/* Bullets read left to right in a centered column, smaller than the About paragraph so four
-   of them fit on one pinned screen. */
+/* Bullets read left to right in a centered column, a little smaller than the About paragraph. */
 .description {
   width: 100%;
   max-width: 58rem;
@@ -321,7 +309,7 @@ a.company {
 }
 
 @media (max-width: 767px) {
-  .panel {padding:4.5rem 1rem 1rem}
+  .panel {padding: 2.5rem 1rem}
   .jobs {width:100%}
   h3 {
     font-size: min(7vw, 3.5dvh);
@@ -362,21 +350,6 @@ a.company {
 @media (max-width: 767px) and (max-height: 760px) {
   .description {
     margin-top: 0.75rem;
-    font-size: min(4vw, 2.1dvh);
-    line-height: 1.4;
-  }
-
-  .description li + li {
-    margin-top: 0.45em;
-  }
-
-  .description.single {
-    font-size: min(6vw, 2.8dvh);
-  }
-
-  /* Four bullets and a two-line title only just fit, so the title steps down too. */
-  h3 {
-    font-size: min(6.5vw, 3.2dvh);
   }
 }
 

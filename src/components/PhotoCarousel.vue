@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import { vScrollScale } from '../scrollScale'
 import PhotoCard, { type Photo } from './PhotoCard.vue'
 
 // A row of photos that drifts right to left on its own. Dragging takes over; letting go
-// hands it back to the drift. The row is drawn three times, so it loops without a seam and,
-// even while the photos are shrunk (see the scaler below), there are photos on both sides.
+// hands it back to the drift. The row is drawn three times, so it loops without a seam and
+// there are always photos on both sides.
 // It starts with the first photo centered.
 // Tapping a photo flips it over to show its title and caption; tapping again flips it back.
 defineProps<{ photos: Photo[] }>()
@@ -13,7 +12,6 @@ defineProps<{ photos: Photo[] }>()
 const SPEED = 40 // pixels per second
 const DRAG_THRESHOLD = 6 // pixels a press must move before it counts as a drag, not a tap
 const carousel = ref<HTMLElement>()
-const scaler = ref<HTMLElement>()
 const group = ref<HTMLElement[]>([])
 const offset = ref(0) // where the row sits, within one copy's width
 const dragging = ref(false)
@@ -61,10 +59,7 @@ function onPointerMove(event: PointerEvent) {
     dragging.value = true
     carousel.value?.setPointerCapture(event.pointerId)
   }
-  // While the row is shrunk, divide by its scale so the photos stay under the finger.
-  const el = scaler.value
-  const scale = el && el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1
-  move((event.clientX - lastX) / (scale || 1))
+  move(event.clientX - lastX)
   lastX = event.clientX
 }
 
@@ -118,10 +113,6 @@ onUnmounted(() => {
   >
     <!-- The row is shifted two copies to the left; the offset wraps within one copy's width, so
          there's always at least one full copy on each side of what's on screen. -->
-    <!-- The photos grow from small to full size as the carousel scrolls to the middle of the
-         screen. Only this inner row scales, so the carousel's window always spans the full width
-         and shows more photos while they're small. -->
-    <div ref="scaler" v-scroll-scale class="scaler">
     <div class="track" :style="{ transform: `translateX(${offset - 2 * loopWidth}px)` }">
       <div
         v-for="copy in 3"
@@ -141,7 +132,6 @@ onUnmounted(() => {
           @click="toggle(i)"
         />
       </div>
-    </div>
     </div>
   </div>
 </template>

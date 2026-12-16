@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { vReveal } from '../reveal'
-import { vScrollScale } from '../scrollScale'
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
 
 // Bean's speech bubble pops up for a moment: once on its own when the About panel first
-// sticks, then again each time someone clicks or taps Bean.
+// reaches the middle of the screen, then again each time someone clicks or taps Bean.
 const BUBBLE_MS = 3000
 const panel = ref<HTMLElement>()
 const bubbleShown = ref(false)
@@ -19,17 +18,17 @@ function popBubble() {
   hideTimer = setTimeout(() => { bubbleShown.value = false }, BUBBLE_MS)
 }
 
-// The panel has stuck once its top reaches the top of the screen.
-function checkStuck() {
+// The panel is in place once its middle reaches the middle of the screen.
+function checkInPlace() {
   frame = undefined
-  const top = panel.value?.getBoundingClientRect().top
-  if (top === undefined || top > 0) return
+  const bounds = panel.value?.getBoundingClientRect()
+  if (!bounds || bounds.top + bounds.height / 2 > window.innerHeight / 2) return
   window.removeEventListener('scroll', scheduleCheck)
   popBubble()
 }
 
 function scheduleCheck() {
-  if (frame === undefined) frame = requestAnimationFrame(checkStuck)
+  if (frame === undefined) frame = requestAnimationFrame(checkInPlace)
 }
 
 onMounted(() => {
@@ -49,12 +48,10 @@ onUnmounted(() => {
   <div id="about">
   <ScrollingHeading class="after-intro" :words="['ABOUT']" />
   <Watermark word="ABOUT">
-  <div class="about-scroll">
     <section ref="panel" aria-label="About">
       <div v-reveal>
-        <!-- The paragraph grows to full size as it scrolls up to the middle of the screen.
-             Bean's pixel speech bubble pops up when the panel first sticks, and on a click. -->
-        <p v-scroll-scale>
+        <!-- Bean's pixel speech bubble pops up when the panel reaches mid-screen, and on a click. -->
+        <p>
           <!-- Keep explicit spaces where the source line breaks between sentences. -->
           <span class="lead">I'm Ryan</span> <a href="https://www.linkedin.com/in/ryanburke77/" target="_blank"
             rel="noopener noreferrer"><img class="inline-pic" src="/images/me.png" alt="Ryan on LinkedIn" width="773"
@@ -70,7 +67,6 @@ onUnmounted(() => {
         </p>
       </div>
     </section>
-  </div>
   </Watermark>
   </div>
 </template>
@@ -82,21 +78,12 @@ onUnmounted(() => {
   padding-top: 5rem;
 }
 
-.about-scroll {
-  height: 125vh;
-}
-
-/* Like the other sections: the paragraph is centered in a full-screen panel that sticks
-   while its taller container scrolls past. */
+/* The paragraph, centered, scrolling with the page like the sections after it. */
 section {
   display: grid;
   place-items: center;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
   overflow-x: clip;
-  padding: 5rem 1rem;
+  padding: 4rem 1rem 6rem;
 }
 
 p {

@@ -64,8 +64,8 @@ export function setupBeanScene(host: HTMLElement) {
     camera.position.copy(target).add(dir.clone().multiplyScalar(distance))
     controls.target.copy(target); controls.update()
   }
-  // clientWidth/Height ignore CSS transforms, so the grow-on-scroll scale doesn't shrink the
-  // drawing buffer (getBoundingClientRect would, leaving Bean blurry at full size).
+  // Size the drawing buffer from clientWidth/Height, the layout size, which CSS transforms
+  // (like the reveal fade's nudge) don't affect.
   const resize=new ResizeObserver(()=>{
     const width=host.clientWidth, height=host.clientHeight
     if(!width || !height)return

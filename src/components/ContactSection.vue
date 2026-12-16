@@ -4,7 +4,6 @@ import ScrollCue from './ScrollCue.vue'
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
 import { vReveal } from '../reveal'
-import { vScrollScale } from '../scrollScale'
 
 // `slot` picks the fan position, left to right. `label` names each icon for screen readers.
 const links: { href: string, icon: string, label: string, slot: number, download?: string }[] = [
@@ -22,12 +21,10 @@ const open = ref(false)
   <!-- The heading sits above the contact folder; the nav link lands on it. -->
   <div id="contact">
   <ScrollingHeading :words="['CONTACT']" />
-  <!-- Like the other sections, the folder sticks while this container scrolls past. -->
   <Watermark word="CONTACT">
-  <div class="contact-scroll">
   <section aria-label="Contact">
-    <!-- The folder grows as it scrolls up; the wrapper keeps that apart from the reveal's transform. -->
-    <div v-scroll-scale class="contact-body">
+    <!-- The "Say hi" heading sits above the folder. -->
+    <div class="contact-body">
     <p class="invite">Say hi</p>
     <div
       v-reveal
@@ -90,31 +87,25 @@ const open = ref(false)
 
     <ScrollCue target="intro" label="back to top ↑" :marquee="false" />
   </section>
-  </div>
   </Watermark>
   </div>
 </template>
 
 <style scoped>
-/* Laid out like the other sections: a centered, full-screen panel that sticks while its
-   taller container scrolls past. Sticky positioning also anchors the "back to top" cue. */
+/* The last section: the folder centered in most of a screen, so the page ends on it. The
+   relative positioning anchors the "back to top" cue to the bottom. */
 section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   /* Keeps the folder clear of the floating nav and the "back to top" cue. */
   padding: 5rem 1rem;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
+  position: relative;
+  min-height: 80vh;
+  min-height: 80svh;
   /* The global `main > section` rule no longer reaches this section now that it sits under
      its heading, so it keeps the page from widening sideways itself. */
   overflow-x: clip;
-}
-
-.contact-scroll {
-  height: 125vh;
 }
 
 @media (max-width: 767px) {

@@ -67,15 +67,12 @@ const photos = Object.keys(files).sort().sort((a, b) => rank(a) - rank(b)).map(p
   <div id="photography">
   <ScrollingHeading :words="['FILM']" />
   <Watermark word="FILM">
-  <div class="photography-scroll">
   <section aria-label="Film photography">
-    <!-- Phones: a drifting, draggable row. It grows its own photos on scroll, so its window
-         stays full width. -->
+    <!-- Phones: a drifting, draggable row. -->
     <PhotoCarousel class="phone-only" :photos="photos" />
     <!-- Tablets and up: two columns, each landscape on a row of its own. -->
     <PhotoGrid class="desktop-only" :photos="photos" />
   </section>
-  </div>
   </Watermark>
   </div>
 </template>
@@ -102,20 +99,12 @@ section {
     display: none;
   }
 
-  /* Like Experience and Bean, the carousel sticks while this container scrolls past. */
-  .photography-scroll {
-    height: 150vh;
-  }
-
   section {
-    /* The row runs edge to edge and sticks for a screen's height, like the other sections. */
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
-    /* The global `main > section` rule no longer reaches this section now that it sits under
-       its heading, so it keeps the page from widening sideways itself. */
+    /* The row runs edge to edge. The global `main > section` rule no longer reaches this
+       section now that it sits under its heading, so it keeps the page from widening
+       sideways itself. */
     overflow-x: clip;
+    padding: 3rem 0 5rem;
   }
 }
 </style>

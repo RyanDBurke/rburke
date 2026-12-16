@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { vScrollScale } from '../scrollScale'
 import BeanViewer from './BeanViewer.vue'
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
@@ -9,25 +8,17 @@ import Watermark from './Watermark.vue'
   <!-- The heading (Bean's picture) sits above the 3D Bean; the nav link lands on it. -->
   <div id="bean">
   <ScrollingHeading image="/images/bean.png" />
-  <!-- Like Experience, the section sticks while its scroll container passes. -->
   <Watermark word="BEAN">
-  <div class="bean-scroll">
     <section aria-label="Bean">
-      <BeanViewer v-scroll-scale />
+      <BeanViewer />
     </section>
-  </div>
   </Watermark>
   </div>
 </template>
 
 <style scoped>
-.bean-scroll {
-  height: 125vh;
-}
-
+/* The 3D viewer fills this panel, so it keeps a screen-sized height (it just doesn't pin). */
 section {
-  position: sticky;
-  top: 0;
   height: 100vh;
   height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
   /* The top padding clears the floating nav. */

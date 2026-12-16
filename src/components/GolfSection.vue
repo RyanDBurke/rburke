@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
-import { vScrollScale } from '../scrollScale'
 
 // A round's hole-by-hole card: par and Ryan's score for holes 1-18.
 type Card = { pars: number[]; scores: number[] }
@@ -66,11 +65,9 @@ function mark(score: number, par: number) {
   <!-- The heading sits above the rounds; the nav link lands on it. -->
   <div id="golf">
   <ScrollingHeading :words="['GOLF']" />
-  <!-- Like the other sections, the list sticks while this container scrolls past. -->
   <Watermark word="GOLF">
-  <div class="golf-scroll">
     <section aria-label="Golf">
-      <div v-scroll-scale class="rounds">
+      <div class="rounds">
         <!-- The current best, with Ryan's picture and the golf icon. -->
         <p class="best">
           shot my <img class="inline-pic" src="/images/me.png" alt="" width="773" height="977"> personal best <span class="score">{{ best.score }}</span>
@@ -113,27 +110,17 @@ function mark(score: number, par: number) {
         </ol>
       </div>
     </section>
-  </div>
   </Watermark>
   </div>
 </template>
 
 <style scoped>
-.golf-scroll {
-  height: 125vh;
-}
-
-/* Like the other sections: centered in a full-screen panel that sticks while its taller
-   container scrolls past. */
+/* Centered, scrolling with the page. */
 section {
   display: grid;
   place-items: center;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh; /* the visible screen with the phone toolbar showing, like the intro */
   overflow-x: clip;
-  padding: 5rem 1rem;
+  padding: 4rem 1rem 6rem;
 }
 
 .rounds {
@@ -312,7 +299,7 @@ section {
 
 @media (max-width: 767px) {
   section {
-    padding: 4.5rem 1rem 1rem;
+    padding: 3rem 1rem 4rem;
   }
 
   .rounds {
