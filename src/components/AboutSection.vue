@@ -46,7 +46,7 @@ onUnmounted(() => {
 <template>
   <!-- The heading sits above the paragraph; the nav link lands on it. -->
   <div id="about">
-  <ScrollingHeading class="after-intro" :words="['ABOUT']" />
+  <ScrollingHeading class="after-intro" heading="About" :words="['ABOUT']" />
   <Watermark word="ABOUT">
     <section ref="panel" aria-label="About">
       <div v-reveal>
@@ -54,16 +54,16 @@ onUnmounted(() => {
         <p>
           <!-- Keep explicit spaces where the source line breaks between sentences. -->
           <span class="lead">I'm Ryan</span> <a href="https://www.linkedin.com/in/ryanburke77/" target="_blank"
-            rel="noopener noreferrer"><img class="inline-pic" src="/images/me.png" alt="Ryan on LinkedIn" width="773"
-            height="977"></a><span class="muted">, a </span><span class="accent">senior software engineer</span><span class="muted"> living on the east coast.</span>{{ ' ' }}
+            rel="noopener noreferrer"><img class="inline-pic" src="/images/me.webp" alt="Ryan on LinkedIn" loading="lazy" decoding="async" width="127"
+            height="160"></a><span class="muted">, a </span><span class="accent">senior software engineer</span><span class="muted"> living on the east coast.</span>{{ ' ' }}
           <br class="mobile-break"><br class="mobile-break"><span class="lead"><span class="blue">Professionally</span>,</span> <span class="muted">I architect thoughtfully-designed</span> <span class="accent">software systems</span><span class="muted">.</span>{{ ' ' }}
           <br class="mobile-break"><br class="mobile-break"><span class="lead">For fun,</span> <span class="muted">I play basketball, take film pics, mess around with
-            <img class="inline-pic" src="/images/flower.png" alt="" width="989" height="894"> <span class="blue">oil pastels</span>, golf, and chill out with my dog</span> <span
+            <img class="inline-pic" src="/images/flower.webp" alt="" loading="lazy" decoding="async" width="177" height="160"> <span class="blue">oil pastels</span>, golf, and chill out with my dog</span> <span
             class="bean-tip" :class="{ show: bubbleShown }" tabindex="0" role="button" aria-label="Bean, my dog"
             @click="popBubble" @keydown.enter.prevent="popBubble" @keydown.space.prevent="popBubble"><img class="inline-pic"
-            src="/images/bean.png" alt="" width="758" height="720"><span class="bubble" aria-hidden="true"><span
+            src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"><span class="bubble" aria-hidden="true"><span
             class="bubble-box">this is bean</span><span class="bubble-tail"></span></span></span> <span class="muted">and <span class="blue">wife</span></span> <img
-            class="inline-pic" src="/images/wife.png" alt="" width="944" height="1120">
+            class="inline-pic" src="/images/wife.webp" alt="" loading="lazy" decoding="async" width="135" height="160">
         </p>
       </div>
     </section>
@@ -89,7 +89,7 @@ section {
 p {
   margin: 0;
   width: 70vw;
-  font-size: min(max(1.4rem, 3.15vw), 5.46dvh);
+  font-size: min(max(1.4rem, 3.15vw), 5.46svh);
   line-height: 1.4;
   text-align: center;
 }
@@ -204,7 +204,7 @@ p {
   }
 
   p {
-    font-size: min(7.5vw, 3.2dvh);
+    font-size: min(7.5vw, 3.2svh);
     text-align: center;
   }
 

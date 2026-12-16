@@ -7,7 +7,7 @@ const roles: { text: string; red?: string; blue?: string; picture?: { after: str
   { text: 'Software Engineer' },
   { text: 'Film Photographer', blue: 'Film' },
   { text: 'Oil Pastel Art Painter', red: 'Art Painter' },
-  { text: 'Basketball Junkie', blue: 'Basketball', picture: { after: 'Junkie', src: '/images/bball.png' } },
+  { text: 'Basketball Junkie', blue: 'Basketball', picture: { after: 'Junkie', src: '/images/bball.webp' } },
   { text: 'Twenty-Two Handicap Golfer', red: 'Golfer' },
   { text: 'Frank Ocean Listener', red: 'Listener', blue: 'Ocean' },
   { text: 'Diddy Kong Main', red: 'Kong' },
@@ -37,8 +37,8 @@ const links = [
 // How far (in svh) the page scrolls per descriptor while the intro stays pinned.
 const scrollPerRole = 12
 
-// Each descriptor is a little fainter than the one above it.
-const roleOpacity = (i: number) => 0.9 - (i * 0.75) / (roles.length - 1)
+// Each descriptor is a little fainter than the one above it, down to 0.4 so the last stays readable.
+const roleOpacity = (i: number) => 0.9 - (i * 0.5) / (roles.length - 1)
 
 // The first descriptor shows on load; scrolling through the pinned intro reveals the rest,
 // and scrolling back up hides them again.
@@ -89,7 +89,7 @@ onUnmounted(() => {
           >
             <template v-for="(piece, j) in pieces(role)" :key="j">
               <span :class="piece.color">{{ piece.text }}</span>
-              <img v-if="role.picture?.after === piece.text.trim()" class="picture" :src="role.picture.src" alt="" width="535" height="523" />
+              <img v-if="role.picture?.after === piece.text.trim()" class="picture" :src="role.picture.src" alt="" decoding="async" width="98" height="96" />
             </template>
           </li>
         </ul>
@@ -136,10 +136,10 @@ h1 {
   content: '';
   display: inline-block;
   width: 0.95em;
-  height: 0.75em; /* star.png is 797x633 */
+  height: 0.75em; /* star.webp is 151x120 */
   margin: 0 0.6em;
   vertical-align: -0.05em;
-  background: url('/images/star.png') center / contain no-repeat;
+  background: url('/images/star.webp') center / contain no-repeat;
 }
 
 .links a {
@@ -168,6 +168,8 @@ h1 {
 @media (max-width: 767px) {
   h1 { font-size: 14vw; }
   .roles { font-size: 1.375rem; }
+  /* Taller tap targets for fingers, without moving the text. */
+  .links a { display: inline-block; padding: 0.6em 0; margin: -0.6em 0; }
 }
 
 .roles li {

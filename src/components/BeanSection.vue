@@ -7,7 +7,7 @@ import Watermark from './Watermark.vue'
 <template>
   <!-- The heading (Bean's picture) sits above the 3D Bean; the nav link lands on it. -->
   <div id="bean">
-  <ScrollingHeading image="/images/bean.png" />
+  <ScrollingHeading heading="Bean" image="/images/bean.webp" />
   <Watermark word="BEAN">
     <section aria-label="Bean">
       <BeanViewer />

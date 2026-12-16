@@ -91,9 +91,17 @@ onUnmounted(() => observer?.disconnect())
   to { transform: translateX(0); }
 }
 
+/* Breathes between faint and bright, but never disappears, so it can always be found. */
 @keyframes pulse {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 0.8; }
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+
+/* Full strength while pointed at or focused. */
+.scroll-cue.visible:not(.marquee):hover,
+.scroll-cue.visible:not(.marquee):focus-visible {
+  animation: none;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

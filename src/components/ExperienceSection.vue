@@ -82,7 +82,7 @@ onMounted(() => {
       visible.value[sections.value.indexOf(entry.target as HTMLElement)] = true
       observer?.unobserve(entry.target)
     }
-  }, { threshold: 0.3 })
+  }, { threshold: 0.1 })
   sections.value.forEach(section => observer!.observe(section))
 })
 
@@ -94,19 +94,19 @@ onUnmounted(() => {
 <template>
   <div id="experience">
   <!-- The heading, then one panel per entry. -->
-  <ScrollingHeading :words="['EXPERIENCE']" />
+  <ScrollingHeading heading="Experience" :words="['EXPERIENCE']" />
   <Watermark word="EXPERIENCE">
     <section v-for="(job, i) in jobs" :key="job.title" ref="sections" class="panel" :aria-label="job.title" :class="{ visible: visible[i] }">
       <!-- The title, dates, bullets, and tech line fade in in order. -->
       <div class="jobs">
         <h3 class="fade" style="--i: 0">
-          <img class="title-star" src="/images/star.png" alt="" width="797" height="633" />
+          <img class="title-star" src="/images/star.webp" alt="" loading="lazy" decoding="async" width="151" height="120" />
           <span class="title-text">
             {{ job.title }}
             <a v-if="job.link" class="company" :href="job.link" target="_blank" rel="noopener noreferrer">{{ job.at }}</a>
             <span v-else class="company">{{ job.at }}</span>
           </span>
-          <img class="title-star flipped" src="/images/star.png" alt="" width="797" height="633" />
+          <img class="title-star flipped" src="/images/star.webp" alt="" loading="lazy" decoding="async" width="151" height="120" />
         </h3>
         <p class="fade dates" style="--i: 1">{{ job.dates }}</p>
         <!-- eslint-disable vue/no-v-html -- static, hand-written markup above -->
@@ -115,16 +115,10 @@ onUnmounted(() => {
         </ul>
         <p v-else-if="job.bullets.length" class="fade description single" style="--i: 2" v-html="job.bullets[0]"></p>
         <!-- eslint-enable vue/no-v-html -->
-        <div v-if="job.tech.length" class="fade meta tech tech-marquee" style="--i: 3">
-          <span class="visually-hidden">{{ job.tech.join(', ') }}</span>
-          <div class="tech-track" aria-hidden="true">
-            <div v-for="row in 2" :key="row" class="tech-row">
-              <span v-for="tool in job.tech" :key="tool" class="tech-item">
-                {{ tool }} <span class="tech-star">//</span>
-              </span>
-            </div>
-          </div>
-        </div>
+        <!-- The tools used, as small outlined tags that wrap onto as many lines as needed. -->
+        <ul v-if="job.tech.length" class="fade meta tech" style="--i: 3" aria-label="Tech used">
+          <li v-for="tool in job.tech" :key="tool">{{ tool }}</li>
+        </ul>
       </div>
     </section>
   </Watermark>
@@ -150,7 +144,7 @@ onUnmounted(() => {
 h3 {
   margin: 0 0 0.5rem;
   /* Keep titles readable on shorter screens. */
-  font-size: min(max(1.25rem, 2.4vw), 3.6dvh);
+  font-size: min(max(1.25rem, 2.4vw), 3.6svh);
   line-height: 1.2;
 }
 
@@ -171,24 +165,20 @@ h3 {
 .company {
   white-space: nowrap;
   font-size: 0.6em;
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 .meta {
   margin: 0 0 0.25rem;
-  font-size: min(max(0.8rem, 1.1vw), 1.8dvh);
+  font-size: min(max(0.8rem, 1.1vw), 1.8svh);
   opacity: 0.7;
 }
 
 .dates {
   margin: 0;
-  font-size: min(max(0.9rem, 1.2vw), 2.2dvh);
+  font-size: min(max(0.9rem, 1.2vw), 2.2svh);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.6;
-}
-
-.visible .dates {
   opacity: 0.6;
 }
 
@@ -199,7 +189,7 @@ h3 {
   margin: 1.5rem auto 0;
   padding: 0;
   list-style: none;
-  font-size: min(max(1.05rem, 1.5vw), 3dvh);
+  font-size: min(max(1.05rem, 1.5vw), 3svh);
   line-height: 1.45;
   text-align: left;
 }
@@ -220,13 +210,13 @@ h3 {
   left: 0.15em;
   top: 0.1em;
   width: 0.85em;
-  height: 1.27em; /* flower2.png is 597x890 */
-  background: url('/images/flower2.png') center / contain no-repeat;
+  height: 1.27em; /* flower2.webp is 80x120 */
+  background: url('/images/flower2.webp') center / contain no-repeat;
 }
 
 /* A one-line project summary stays centered and a little larger. */
 .description.single {
-  font-size: min(max(1.25rem, 2.2vw), 4dvh);
+  font-size: min(max(1.25rem, 2.2vw), 4svh);
   text-align: center;
 }
 
@@ -250,69 +240,32 @@ a.company {
   text-underline-offset: 0.15em;
 }
 
+/* The tools, centered under the bullets and no wider than them, as small outlined tags. */
 .tech {
-  margin-top: 0.75rem;
-}
-
-.tech-marquee {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  font-size: clamp(1rem, 1.5vw, 1.3rem);
-  line-height: 2.5rem;
-  white-space: nowrap;
-}
-
-.tech-track {
   display: flex;
-  width: max-content;
-  animation: tech-scroll-right 30s linear infinite;
-}
-
-.tech-row {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-.tech-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.tech-star {
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  height: 1em;
-  font-family: 'Oi', cursive;
-  line-height: 1;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  gap: 0.5em;
+  max-width: 58rem;
+  margin: 1.5rem auto 0;
   padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  list-style: none;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  line-height: 1.4;
 }
 
-@keyframes tech-scroll-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+.tech li {
+  padding: 0.2em 0.8em;
+  border: 1px solid rgb(var(--cream-rgb) / 0.3);
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 @media (max-width: 767px) {
   .panel {padding: 2.5rem 1rem}
   .jobs {width:100%}
   h3 {
-    font-size: min(7vw, 3.5dvh);
+    font-size: min(7vw, 3.5svh);
     /* Stars sit on either side of the two-line title, centered on its full height. */
     display: flex;
     align-items: center;
@@ -324,24 +277,20 @@ a.company {
   }
 
   .meta {
-    font-size: min(4vw, 2.5dvh);
+    font-size: min(4vw, 2.5svh);
   }
 
   .dates {
-    font-size: min(3.6vw, 2dvh);
+    font-size: min(3.6vw, 2svh);
   }
 
   .description {
-    font-size: min(4.3vw, 2.3dvh);
+    font-size: min(4.3vw, 2.3svh);
     width: 100%;
   }
 
   .description.single {
-    font-size: min(6.5vw, 3dvh);
-  }
-
-  .tech-marquee {
-    line-height: min(2.5rem, 5dvh);
+    font-size: min(6.5vw, 3svh);
   }
 
 }
@@ -368,8 +317,9 @@ a.company {
   opacity: 0.7;
 }
 
-.visible .tech-marquee {
-  opacity: 1;
+/* After .visible .fade, so the dates stay a little dimmer than the title. */
+.visible .dates {
+  opacity: 0.6;
 }
 
 @keyframes fade-in {
@@ -378,6 +328,5 @@ a.company {
 
 @media (prefers-reduced-motion: reduce) {
   .visible .fade { animation: none; }
-  .tech-track { animation: none; transform: translateX(-50%); }
 }
 </style>

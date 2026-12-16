@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import PhotoCard, { type Photo } from './PhotoCard.vue'
 
 // The photos in list order, as a stack of blocks: each landscape (5:4) gets a full-width row
@@ -15,6 +15,34 @@ const FIRST_SHOWN = 8
 const expanded = ref(false)
 const shownPhotos = computed(() => (expanded.value ? props.photos : props.photos.slice(0, FIRST_SHOWN)))
 const hiddenCount = computed(() => props.photos.length - FIRST_SHOWN)
+const moreButton = ref<HTMLButtonElement>()
+
+// The photos' files are left out of the pre-rendered page and only added once the grid comes
+// within about a screen of the window. Otherwise Chrome fetches them on page load despite
+// loading="lazy" (and even on phones, where the grid is hidden).
+const grid = ref<HTMLElement>()
+const near = ref(false)
+let seen: IntersectionObserver | undefined
+onMounted(() => {
+  seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    near.value = true
+    seen?.disconnect()
+  }, { rootMargin: '800px 0px' })
+  seen.observe(grid.value!)
+})
+onUnmounted(() => seen?.disconnect())
+
+// Collapsing removes most of the grid above the button, which would leave the reader at the
+// page's footer. Keep the button where it was on screen, so they stay at the photos.
+async function toggleExpanded() {
+  const topBefore = moreButton.value?.getBoundingClientRect().top
+  expanded.value = !expanded.value
+  if (expanded.value || topBefore === undefined) return
+  await nextTick()
+  const topAfter = moreButton.value?.getBoundingClientRect().top
+  if (topAfter !== undefined) window.scrollBy({ top: topAfter - topBefore, behavior: 'instant' })
+}
 
 type Item = { photo: Photo; i: number }
 type Block = { wide: Item } | { columns: Item[][] }
@@ -47,12 +75,13 @@ function toggle(index: number) {
 </script>
 
 <template>
-  <div class="grid">
+  <div ref="grid" class="grid">
     <template v-for="(block, b) in blocks" :key="b">
       <PhotoCard
         v-if="'wide' in block"
         :photo="block.wide.photo"
         :flipped="flipped === block.wide.i"
+        :load="near"
         @click="toggle(block.wide.i)"
       />
       <div v-else class="columns">
@@ -62,6 +91,7 @@ function toggle(index: number) {
             :key="photo.src"
             :photo="photo"
             :flipped="flipped === i"
+            :load="near"
             @click="toggle(i)"
           />
         </div>
@@ -69,10 +99,11 @@ function toggle(index: number) {
     </template>
     <button
       v-if="hiddenCount > 0"
+      ref="moreButton"
       type="button"
       class="more"
       :aria-expanded="expanded"
-      @click="expanded = !expanded"
+      @click="toggleExpanded"
     >
       {{ expanded ? 'See less' : 'See more' }}
     </button>
@@ -84,7 +115,8 @@ function toggle(index: number) {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  width: 70vw;
+  /* Narrow enough that a full-width landscape (5:4) still fits on screen under the nav. */
+  width: min(70vw, calc((100svh - 8rem) * 1.25));
   margin: 0 auto;
 }
 

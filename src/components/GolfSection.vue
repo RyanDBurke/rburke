@@ -64,14 +64,14 @@ function mark(score: number, par: number) {
 <template>
   <!-- The heading sits above the rounds; the nav link lands on it. -->
   <div id="golf">
-  <ScrollingHeading :words="['GOLF']" />
+  <ScrollingHeading heading="Golf" :words="['GOLF']" />
   <Watermark word="GOLF">
     <section aria-label="Golf">
       <div class="rounds">
         <!-- The current best, with Ryan's picture and the golf icon. -->
         <p class="best">
-          shot my <img class="inline-pic" src="/images/me.png" alt="" width="773" height="977"> personal best <span class="score">{{ best.score }}</span>
-          on {{ best.date }} at <img class="inline-pic" src="/images/golf-flag.svg" alt="" width="600" height="560"> <span class="course">{{ best.course }}</span>
+          shot my <img class="inline-pic" src="/images/me.webp" alt="" loading="lazy" decoding="async" width="127" height="160"> personal best <span class="score">{{ best.score }}</span>
+          on {{ best.date }} at <img class="inline-pic" src="/images/golf-flag.svg" alt="" loading="lazy" decoding="async" width="600" height="560"> <span class="course">{{ best.course }}</span>
         </p>
         <!-- The round's scorecard, front nine and back nine. -->
         <div v-if="best.card" class="scorecard">
@@ -130,7 +130,7 @@ section {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: min(max(1.1rem, 2.2vw), 4dvh);
+  font-size: min(max(1.1rem, 2.2vw), 4svh);
   line-height: 1.3;
   text-align: center;
 }
@@ -169,7 +169,7 @@ section {
   align-items: center;
   position: relative;
   padding: 0 1.1em;
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
 .trend li + li::before {
@@ -196,9 +196,9 @@ section {
 }
 
 .trend-meta {
-  font-size: 0.5em;
+  font-size: 0.6em;
   line-height: 1.35;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .best .score {
@@ -288,15 +288,6 @@ section {
   outline-offset: 2px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 @media (max-width: 767px) {
   section {
     padding: 3rem 1rem 4rem;
@@ -304,7 +295,7 @@ section {
 
   .rounds {
     width: 100%;
-    font-size: min(5vw, 2.6dvh);
+    font-size: min(5vw, 2.6svh);
   }
 
   /* Phones: two rows of three, so neither row starts with a stray arrow. */
@@ -316,6 +307,15 @@ section {
 
   .trend li:nth-child(3n + 1)::before {
     display: none;
+  }
+
+  /* A bit larger than on desktop, so the small print stays readable on a phone. */
+  .trend-meta {
+    font-size: 0.65em;
+  }
+
+  .scorecard {
+    font-size: 0.66em;
   }
 }
 </style>

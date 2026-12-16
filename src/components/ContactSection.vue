@@ -1,43 +1,53 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import ScrollCue from './ScrollCue.vue'
 import ScrollingHeading from './ScrollingHeading.vue'
 import Watermark from './Watermark.vue'
 import { vReveal } from '../reveal'
 
-// `slot` picks the fan position, left to right. `label` names each icon for screen readers.
-const links: { href: string, icon: string, label: string, slot: number, download?: string }[] = [
-  { href: 'mailto:ryanburketv@gmail.com', icon: '/icons/email.png', label: 'Email Ryan', slot: 1 },
-  { href: '/RyanBurkeResume.pdf', icon: '/icons/resume.png', label: 'Download Ryan\'s resume', download: 'RyanBurkeResume.pdf', slot: 2 },
-  { href: 'https://github.com/RyanDBurke', icon: '/icons/github.svg', label: 'Ryan on GitHub', slot: 3 },
-  { href: 'https://www.linkedin.com/in/ryanburke77/', icon: '/icons/linkedin.png', label: 'Ryan on LinkedIn', slot: 4 },
+// `slot` picks the fan position, left to right. `label` names each icon for screen readers,
+// and `tip` is the tooltip shown on hover (the email one shows the address itself).
+const links: { href: string, icon: string, label: string, tip: string, slot: number, download?: string }[] = [
+  { href: 'mailto:ryanburketv@gmail.com', icon: '/icons/email.webp', label: 'Email Ryan', tip: 'ryanburketv@gmail.com', slot: 1 },
+  { href: '/RyanBurkeResume.pdf', icon: '/icons/resume.webp', label: 'Download Ryan\'s resume', tip: 'Résumé (PDF)', download: 'RyanBurkeResume.pdf', slot: 2 },
+  { href: 'https://github.com/RyanDBurke', icon: '/icons/github.svg', label: 'Ryan on GitHub', tip: 'GitHub', slot: 3 },
+  { href: 'https://www.linkedin.com/in/ryanburke77/', icon: '/icons/linkedin.webp', label: 'Ryan on LinkedIn', tip: 'LinkedIn', slot: 4 },
 ]
 
-// Hover opens the folder on desktop; tapping toggles it on touch screens, which can't hover.
+// Hover opens the folder on desktop; the button toggles it for taps and the keyboard.
 const open = ref(false)
+const toggle = ref<HTMLButtonElement>()
+
+// Escape closes the folder and puts focus back on its button.
+async function close() {
+  if (!open.value) return
+  open.value = false
+  await nextTick()
+  toggle.value?.focus()
+}
 </script>
 
 <template>
   <!-- The heading sits above the contact folder; the nav link lands on it. -->
   <div id="contact">
-  <ScrollingHeading :words="['CONTACT']" />
+  <ScrollingHeading heading="Contact" :words="['CONTACT']" />
   <Watermark word="CONTACT">
   <section aria-label="Contact">
     <!-- The "Say hi" heading sits above the folder. -->
     <div class="contact-body">
     <p class="invite">Say hi</p>
-    <div
-      v-reveal
-      class="folder-scene"
-      :class="{ open }"
-      role="button"
-      tabindex="0"
-      aria-label="Open contact folder"
-      :aria-pressed="open"
-      @click="open = !open"
-      @keydown.enter.self.prevent="open = !open"
-      @keydown.space.self.prevent="open = !open"
-    >
+    <div v-reveal class="folder-scene" :class="{ open }" @keydown.esc="close">
+      <!-- The folder itself is the button; it sits behind the icons, so they stay clickable. -->
+      <button
+        ref="toggle"
+        type="button"
+        class="toggle"
+        aria-label="Contact folder"
+        aria-controls="contact-links"
+        :aria-expanded="open"
+        @click="open = !open"
+      ></button>
+
       <!-- Back of the folder, with its tab. -->
       <svg class="folder-base" viewBox="0 0 48 40" aria-hidden="true">
         <path
@@ -47,20 +57,20 @@ const open = ref(false)
       </svg>
 
       <!-- Contact icons tucked inside, which fan out when the folder opens. -->
-      <div class="files">
+      <div id="contact-links" class="files">
         <a
           v-for="link in links"
           :key="link.href"
           :class="`file file-${link.slot}`"
           :href="link.href"
           :aria-label="link.label"
+          :title="link.tip"
           :tabindex="open ? 0 : -1"
           :target="link.href.startsWith('http') ? '_blank' : undefined"
           :download="link.download"
           rel="noopener noreferrer"
-          @click.stop
         >
-          <img :src="link.icon" alt="" draggable="false">
+          <img :src="link.icon" alt="" loading="lazy" decoding="async" draggable="false">
         </a>
       </div>
 
@@ -138,25 +148,41 @@ section {
   /* The open fan spans about 24em, so narrow phones shrink it (the 3.7vw) to stay on screen. */
   font-size: min(max(14px, 1.6vw), 20px, 3.7vw);
   perspective: 100em;
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .folder-base,
 .folder-front,
-.files {
+.files,
+.toggle {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+/* The drawings let clicks through to the button underneath, and the icons sit above it. */
+.folder-base,
+.folder-front,
+.files {
+  pointer-events: none;
+}
+
 .folder-base {
   z-index: 1;
 }
 
-.files {
+/* An invisible button the size of the folder. */
+.toggle {
   z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.files {
+  z-index: 3;
 }
 
 .file {
@@ -246,7 +272,7 @@ section {
   }
 }
 
-.folder-scene:focus-visible,
+.toggle:focus-visible,
 .file:focus-visible {
   outline: 2px solid rgb(var(--cream-rgb) / 0.6);
   outline-offset: 0.5em;

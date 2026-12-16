@@ -14,6 +14,8 @@ const sections: { id: string; label: string; act: string; starAfter?: string }[]
 
 const open = ref(false)
 const menuButton = ref<HTMLButtonElement>()
+const navBar = ref<HTMLElement>()
+const menu = ref<HTMLElement>()
 
 // The section on screen: the last one whose top has passed the upper third of the screen.
 // The menu marks it so you can see where you are.
@@ -42,8 +44,16 @@ function onKeydown(event: KeyboardEvent) {
   nextTick(() => menuButton.value?.focus())
 }
 
-// Refresh the marker as the menu opens, in case the page moved under it.
-watch(open, isOpen => { if (isOpen) updateCurrent() })
+// While the menu is open, the page behind it holds still and can't be reached with Tab or a
+// screen reader; only the nav bar, the menu and the theme picker (drawn above the menu) can.
+// Runs right away (sync), so a menu link's jump happens after the page is unlocked.
+watch(open, isOpen => {
+  if (isOpen) updateCurrent()
+  document.documentElement.classList.toggle('menu-open', isOpen)
+  for (const el of document.querySelectorAll<HTMLElement>('#app > *')) {
+    if (el !== navBar.value && el !== menu.value && !el.classList.contains('theme-picker')) el.inert = isOpen
+  }
+}, { flush: 'sync' })
 
 // Only Chromium can warp what's behind the nav with an SVG filter; Safari and Firefox
 // would draw nothing, so they keep the plain frosted glass.
@@ -61,6 +71,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', scheduleUpdate)
   window.removeEventListener('keydown', onKeydown)
   if (frame !== undefined) cancelAnimationFrame(frame)
+  open.value = false
 })
 </script>
 
@@ -73,7 +84,7 @@ onUnmounted(() => {
     </filter>
   </svg>
 
-  <nav :class="{ open, warp }">
+  <nav ref="navBar" :class="{ open, warp }">
     <a class="logo" href="#intro" @click="open = false">RB</a>
     <button
       ref="menuButton"
@@ -91,7 +102,7 @@ onUnmounted(() => {
   </nav>
 
   <!-- Kept outside <nav>: its transform would trap a fixed-position child inside it. -->
-  <div id="nav-menu" class="menu" :class="{ open }">
+  <div id="nav-menu" ref="menu" class="menu" :class="{ open }">
     <ul>
       <li v-for="section in sections" :key="section.id">
         <a
@@ -101,7 +112,7 @@ onUnmounted(() => {
           @click="open = false"
         >
           <span class="act">{{ section.act }}</span>
-          <span v-if="section.starAfter" class="label">{{ section.starAfter }}<img class="label-star" src="/images/star.png" alt="" width="797" height="633">{{ section.label.slice(section.starAfter.length) }}</span>
+          <span v-if="section.starAfter" class="label">{{ section.starAfter }}<img class="label-star" src="/images/star.webp" alt="" loading="lazy" decoding="async" width="151" height="120">{{ section.label.slice(section.starAfter.length) }}</span>
           <span v-else class="label">{{ section.label }}</span>
         </a>
       </li>

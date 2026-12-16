@@ -1,17 +1,32 @@
 <script setup lang="ts">
 // A big section heading that scrolls sideways forever, like "EXPERIENCE // EXPERIENCE //".
 // The words repeat in order, each followed by a red star. Pass `image` to repeat a picture instead.
-const props = defineProps<{ words?: string[]; image?: string }>()
+// The ticker itself is hidden from screen readers; `heading` gives the section a real (but
+// visually hidden) heading, so it shows up in a screen reader's list of headings.
+// It only scrolls while it's on screen.
+import { onMounted, onUnmounted, ref } from 'vue'
+
+const props = defineProps<{ heading: string; words?: string[]; image?: string }>()
 const words = props.words ?? ['']
 const items = Array.from({ length: 10 }, (_, i) => words[i % words.length])
+
+const ticker = ref<HTMLElement>()
+const onScreen = ref(false)
+let seen: IntersectionObserver | undefined
+onMounted(() => {
+  seen = new IntersectionObserver(([entry]) => { onScreen.value = entry.isIntersecting })
+  seen.observe(ticker.value!)
+})
+onUnmounted(() => seen?.disconnect())
 </script>
 
 <template>
-  <div class="ticker" aria-hidden="true">
-    <div class="track">
+  <div ref="ticker" class="ticker" :class="{ paused: !onScreen }">
+    <h2 class="visually-hidden">{{ heading }}</h2>
+    <div class="track" aria-hidden="true">
       <div v-for="row in 2" :key="row" class="row">
         <span v-for="(word, i) in items" :key="i" class="item">
-          <img v-if="image" class="picture" :src="image" alt="">
+          <img v-if="image" class="picture" :src="image" alt="" loading="lazy" decoding="async">
           <template v-else>{{ word }}</template> <span class="star">//</span>
         </span>
       </div>
@@ -69,6 +84,10 @@ const items = Array.from({ length: 10 }, (_, i) => words[i % words.length])
   font-family: 'Oi', cursive;
   font-weight: 400;
   line-height: 1;
+}
+
+.paused .track {
+  animation-play-state: paused;
 }
 
 @keyframes ticker-scroll-right {

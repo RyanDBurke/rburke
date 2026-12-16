@@ -1,6 +1,6 @@
 import {
   AmbientLight, Box3, DirectionalLight, Mesh, PerspectiveCamera, PlaneGeometry,
-  Scene, ShadowMaterial, SRGBColorSpace, PCFSoftShadowMap, Vector3, WebGLRenderer,
+  Scene, ShadowMaterial, SRGBColorSpace, PCFShadowMap, Vector3, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createBean } from './createBean'
@@ -12,7 +12,7 @@ export function setupBeanScene(host: HTMLElement) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5))
   renderer.outputColorSpace=SRGBColorSpace
   renderer.shadowMap.enabled=true
-  renderer.shadowMap.type=PCFSoftShadowMap
+  renderer.shadowMap.type=PCFShadowMap // three.js dropped PCFSoftShadowMap and used this anyway, with a console warning
   renderer.domElement.setAttribute('aria-label','Interactive 3D voxel model of Bean, a gray and tan French bulldog')
   renderer.domElement.setAttribute('role','img')
   renderer.domElement.tabIndex=0

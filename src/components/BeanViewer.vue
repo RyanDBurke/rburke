@@ -33,6 +33,7 @@ onUnmounted(()=>{disposed=true;observer?.disconnect();viewer?.dispose()})
 /* Fills its container; the parent decides how tall Bean is. */
 .bean-viewer {position:relative;width:100%;height:100%;margin:0;color:inherit}
 .canvas-host {width:100%;height:100%;touch-action:pan-y} /* vertical swipes scroll the page; sideways drags rotate */
-.canvas-host :deep(canvas) {display:block;width:100%;height:100%;outline-offset:-3px}
+.canvas-host :deep(canvas) {display:block;width:100%;height:100%;outline-offset:-3px;cursor:grab} /* hints that Bean can be dragged around */
+.canvas-host :deep(canvas:active) {cursor:grabbing}
 .status {position:absolute;inset:auto 0 0;margin:0;font-family:system-ui,sans-serif;font-size:0.7rem}
 </style>
