@@ -9,7 +9,7 @@ const sections: { id: string; label: string; act: string; starAfter?: string }[]
   { id: 'bean', label: 'BEAN', act: 'ACT III' },
   { id: 'photography', label: 'FILM', act: 'ACT IV' },
   { id: 'golf', label: 'GOLF', act: 'ACT V' },
-  { id: 'contact', label: 'LINKEDIN', act: 'EPILOGUE', starAfter: 'LINKED' },
+  { id: 'contact', label: 'CONTACT', act: 'EPILOGUE', starAfter: 'CON' },
 ]
 
 const open = ref(false)
@@ -260,6 +260,17 @@ a {
 .menu a.current .act {
   color: var(--accent);
   opacity: 1;
+}
+
+/* Phones: the all-caps labels are wide, so they size to the screen to keep EXPERIENCE whole. */
+@media (max-width: 767px) {
+  .menu {
+    padding: 0 7vw;
+  }
+
+  .menu a {
+    font-size: 7.4vw;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

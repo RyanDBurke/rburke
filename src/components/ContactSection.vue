@@ -144,7 +144,8 @@ section {
   height: 10.5em;
   /* Room above for the icons to fan out into. */
   margin-top: 6em;
-  font-size: clamp(14px, 1.6vw, 20px);
+  /* The open fan spans about 24em, so narrow phones shrink it (the 3.7vw) to stay on screen. */
+  font-size: min(max(14px, 1.6vw), 20px, 3.7vw);
   perspective: 100em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

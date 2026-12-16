@@ -319,5 +319,16 @@ section {
     width: 100%;
     font-size: min(5vw, 2.6dvh);
   }
+
+  /* Phones: two rows of three, so neither row starts with a stray arrow. */
+  .trend {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+  }
+
+  .trend li:nth-child(3n + 1)::before {
+    display: none;
+  }
 }
 </style>

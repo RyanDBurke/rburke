@@ -362,6 +362,21 @@ a.company {
 @media (max-width: 767px) and (max-height: 760px) {
   .description {
     margin-top: 0.75rem;
+    font-size: min(4vw, 2.1dvh);
+    line-height: 1.4;
+  }
+
+  .description li + li {
+    margin-top: 0.45em;
+  }
+
+  .description.single {
+    font-size: min(6vw, 2.8dvh);
+  }
+
+  /* Four bullets and a two-line title only just fit, so the title steps down too. */
+  h3 {
+    font-size: min(6.5vw, 3.2dvh);
   }
 }
 

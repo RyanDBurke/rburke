@@ -119,7 +119,7 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-/* A quiet row of links between the name and the descriptors, separated by the site's // mark. */
+/* A quiet row of links between the name and the descriptors. */
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -131,12 +131,15 @@ h1 {
   animation: fade-in 1.2s ease 0.8s backwards;
 }
 
+/* The hand-drawn star from the doodles sits between each link. */
 .links li + li::before {
-  content: '//';
-  margin: 0 0.7em;
-  color: var(--accent);
-  font-family: 'Oi', cursive;
-  font-size: 0.75em;
+  content: '';
+  display: inline-block;
+  width: 0.95em;
+  height: 0.75em; /* star.png is 797x633 */
+  margin: 0 0.6em;
+  vertical-align: -0.05em;
+  background: url('/images/star.png') center / contain no-repeat;
 }
 
 .links a {
