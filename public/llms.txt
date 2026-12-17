@@ -12,7 +12,7 @@ Ryan is a senior software engineer living on the US east coast who architects th
 
 ### Professional summary
 
-Senior Software Engineer with 6 years building and modernizing high-traffic distributed .NET systems on Azure. Drove two monolith-to-microservices migrations for a platform serving 8,000+ dealerships, 900K+ requests/day and 500K+ leads/day, and raised uptime from 97.6% to 99.9% using event-driven messaging and resilience patterns. Member of the company's architecture group; mentors engineers and turns business requirements into technical plans. Based in Maryland (DC metro), open to hybrid or remote.
+Senior Software Engineer with 6 years building and modernizing high-traffic distributed .NET systems on Azure. Drove two monolith-to-microservices migrations for a platform serving 8,000+ dealerships, 900K+ requests/day and 500K+ leads/day, and raised the Leads platform's uptime from 97.6% to 99.9% using event-driven messaging and resilience patterns. Member of the company's architecture group; mentors engineers and turns business requirements into technical plans. Based in Maryland (DC metro), open to hybrid or remote.
 
 ### Senior Full Stack Software Engineer at DealerOn (Feb 2026 – Present)
 
@@ -20,15 +20,15 @@ Tech: C#, .NET, TypeScript, Vue.js, Razor, RabbitMQ, Azure Service Bus, MassTran
 
 - Led migration of the mission-critical Leads platform (500K+ leads/day) from a monolith to three independently deployable microservices using incremental cutover, isolated databases and durable RabbitMQ/Azure Service Bus messaging, with zero downtime and no data loss.
 - Engineer on a 5-person team building a greenfield, widget-based drag-and-drop page editor and rendering platform, launched to 8,000+ dealerships, which lets non-technical dealer staff build and publish their own sites.
-- One of 12 engineers on the company's architecture group, setting department-wide standards for security, testing and technology adoption; helped lead the move of end-to-end testing from Rainforest QA to Playwright.
-- Go-to technical mentor across teams through design discussions and code reviews; scopes cross-team initiatives by turning business requirements into technical plans and estimates.
+- One of a few select engineers on the company's architecture group, setting department-wide standards for security, testing and technology adoption; helped lead the move of end-to-end testing from Rainforest QA to Playwright.
+- Subject matter expert and technical resource for engineers across teams through design discussions and code reviews; scopes cross-team initiatives by turning business requirements into technical plans and estimates.
 
 ### Full Stack Software Engineer at DealerOn (Feb 2021 – Feb 2026)
 
 Tech: C#, ASP.NET Core, SQL, Entity Framework Core, Dapper, RabbitMQ, Azure, IIS, Grafana, REST API Design, Distributed Systems, Resilience Patterns, CI/CD
 
 - Co-led decomposition of the company's largest legacy monolith (8,000+ dealers, 900K+ requests/day) into six independently owned services, defining service boundaries, data migration strategy and CI/CD workflows across 7 engineering teams.
-- Improved platform uptime from 97.6% to 99.9% and cut severity incidents by 30% through service isolation, fault-tolerant messaging, retry policies and graceful degradation.
+- Improved our Leads platform's uptime from 97.6% to 99.9% and cut severity incidents by 30% through service isolation, fault-tolerant messaging, retry policies and graceful degradation.
 - Designed REST APIs, data contracts, shared internal libraries and test suites used across teams.
 - Improved frontend performance with non-blocking CSS and client-side caching; built Grafana dashboards and automated alerts to catch issues before customers did.
 

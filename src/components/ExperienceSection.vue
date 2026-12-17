@@ -25,9 +25,9 @@ const jobs: Job[] = [
         from a monolith to three independently deployable microservices, with <span class="red">zero downtime</span> and no data loss.`,
       `Built a greenfield, drag-and-drop <span class="blue">page editor</span> and rendering platform,
         launched to <span class="red">8,000+ dealerships</span>, giving dealers a modern, no-code way to design their sites.`,
-      `One of 12 engineers on the company's <span class="blue">architecture group</span>, setting standards for security, testing
+      `One of a few select engineers on the company's <span class="blue">architecture group</span>, setting standards for security, testing
         and technology adoption; helped lead the move of end-to-end testing to <span class="red">Playwright</span>.`,
-      `Go-to technical <span class="blue">mentor</span> across teams, turning business requirements into technical plans and estimates.`,
+      `Subject matter expert and <span class="blue">technical resource</span> for engineers across teams, turning business requirements into technical plans and estimates.`,
     ],
     tech: ['C#', '.NET', 'TypeScript', 'Vue.js', 'Razor', 'RabbitMQ', 'Azure Service Bus', 'MassTransit', 'Azure', 'SQL', 'Redis', 'Docker', '.NET Aspire', 'Playwright', 'Claude Code', 'Microservices', 'Event-Driven Architecture'],
   },
@@ -38,7 +38,7 @@ const jobs: Job[] = [
     bullets: [
       `Co-led the decomposition of the company's largest legacy monolith (<span class="blue">900K+ requests/day</span>)
         into <span class="red">six independently owned services</span> across 7 engineering teams.`,
-      `Raised platform uptime from 97.6% to <span class="red">99.9%</span> and cut severity incidents by
+      `Raised our Leads platform's uptime from 97.6% to <span class="red">99.9%</span> and cut severity incidents by
         <span class="blue">30%</span> with service isolation, fault-tolerant messaging, retries and graceful degradation.`,
       `Designed <span class="blue">REST APIs</span>, data contracts, shared internal libraries and test suites used across teams.`,
       `Sped up the frontend with non-blocking CSS and client-side caching; built <span class="red">Grafana</span> dashboards
