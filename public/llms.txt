@@ -32,6 +32,15 @@ Tech: C#, ASP.NET Core, SQL, Entity Framework Core, Dapper, RabbitMQ, Azure, IIS
 - Designed REST APIs, data contracts, shared internal libraries and test suites used across teams.
 - Improved frontend performance with non-blocking CSS and client-side caching; built Grafana dashboards and automated alerts to catch issues before customers did.
 
+### Blip (project on GitHub)
+
+Tech: Go, Windows API, Claude Code Hooks, GitHub Actions, Remotion
+
+A small Frenchie who sits in the Windows taskbar and keeps an eye on your Claude Code sessions. Each session gets a dot: yellow while Claude thinks, red when it needs input, green when it's done. The site and Blip's own page show two short videos of it in use.
+
+- [Blip](https://rburke.dev/blip)
+- [Repository](https://github.com/RyanDBurke/blip)
+
 ### SARS-CoV-2 Genome Variant (project on GitHub)
 
 Tech: C, TypeScript, Electron, Node.js, Dynamic Programming, Burrows-Wheeler Transform, Suffix Arrays, FM-Index, Playwright, GitHub Actions, Claude
@@ -80,7 +89,7 @@ Ryan's personal-best golf rounds, each one breaking the last. The current best i
 
 ## Blip
 
-Blip is a small Frenchie who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release.
+Blip is a small Frenchie who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release and two short videos of Blip in use.
 
 - [Blip](https://rburke.dev/blip)
 - [Repository](https://github.com/RyanDBurke/blip)
