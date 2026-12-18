@@ -6,4 +6,6 @@ export default defineConfig({
   // imagetools resizes and converts images imported with a query like `?w=800&format=webp`
   // (the film photos, see PhotographySection.vue).
   plugins: [vue(), imagetools()],
+  // The /blip page, built alongside the main page (vite-ssg adds index.html itself).
+  build: { rollupOptions: { input: { blip: 'blip.html' } } },
 })

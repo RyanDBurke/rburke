@@ -24,6 +24,8 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
   <style>
     @font-face {
       font-family: 'Playfair Display Variable';
@@ -32,38 +34,12 @@
       font-display: swap;
     }
 
-    * { box-sizing: border-box; }
-
-    /* The site's two themes; keep these in step with src/style.css. */
-    :root {
-      --page-background: #1A110C;
-      --cream: #F6E7CC;
-      --gold: #E9A93E;
-      --page-glow:
-        radial-gradient(ellipse 120% 60% at 50% 0%, rgba(224, 96, 58, 0.10), transparent 70%),
-        radial-gradient(ellipse 100% 50% at 50% 100%, rgba(233, 169, 62, 0.06), transparent 70%);
-    }
-
-    :root[data-theme="original"] {
-      --page-background: #0C0C0C;
-      --cream: #FDFBD4;
-      --gold: #EFBF04;
-      --page-glow: none;
-    }
-
-    body {
-      margin: 0;
-      background: var(--page-glow), var(--page-background);
-      background-attachment: fixed;
-      color: var(--cream);
-      font-family: 'Playfair Display Variable', Georgia, serif;
-    }
-
     /* The intro and downloads come first, with the videos below them. */
     main {
       min-height: 100vh;
       min-height: 100svh;
-      padding: clamp(1.5rem, 6vh, 4rem) 1rem 4rem;
+      /* The top leaves room for the floating nav bar. */
+      padding: 5.5rem 1rem 4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -180,6 +156,8 @@
   </style>
 </head>
 <body>
+  <!-- The nav bar and theme picker (see src/blip.ts). -->
+  <div id="app"></div>
   <main>
     <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art French bulldog, with a blinking green dot">
     <h1>Blip</h1>
@@ -277,5 +255,6 @@
       })
       .catch(() => {})
   </script>
+  <script type="module" src="/src/blip.ts"></script>
 </body>
 </html>

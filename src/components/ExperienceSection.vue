@@ -58,7 +58,7 @@ const jobs: Job[] = [
       `A small <span class="together"><span class="red">Frenchie</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> who sits in your Windows taskbar and keeps an eye on your
         <span class="blue">Claude Code</span> sessions.`,
     ],
-    // The promo videos from Blip's README, made in the blip-promo project. The /blip page (public/blip.html)
+    // The promo videos from Blip's README, made in the blip-promo project. The /blip page (blip.html)
     // shows the same files. Captions use the dots from the app, also from Blip's README.
     clips: [
       {

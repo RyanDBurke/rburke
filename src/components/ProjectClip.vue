@@ -3,7 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 // A short, silent screen recording that loops while it's on screen. The still image underneath
 // shows until the video has loaded, and the video isn't downloaded until it scrolls into view.
-// public/blip.html has its own small copy of this for the /blip page.
+// blip.html has its own small copy of this for the /blip page.
 // `caption` is trusted, hand-written HTML; `label` says the same in plain words, for the button.
 const props = defineProps<{ video: string; still: string; alt: string; label: string; caption: string }>()
 

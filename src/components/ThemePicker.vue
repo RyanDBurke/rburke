@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Circles pinned to the top-right corner (desktop only) that switch the site's color theme.
 // The colors themselves live in style.css under :root[data-theme="..."].
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 const themes = [
   { id: 'warm', label: 'Warm theme', colors: ['#E0603A', '#E9A93E'], background: '#1A110C' },
@@ -22,8 +22,20 @@ function choose(id: string) {
   try { localStorage.setItem('theme', id) } catch { /* storage blocked; the choice lasts this visit */ }
 }
 
-// index.html already set the saved theme before the page painted; this syncs the circles to it.
-onMounted(() => apply(document.documentElement.dataset.theme ?? 'warm'))
+// The back button can bring a page back just as it was left, so catch up with a theme picked on
+// another page since.
+function onPageShow(event: PageTransitionEvent) {
+  if (!event.persisted) return
+  try { apply(localStorage.getItem('theme') ?? 'warm') } catch { /* storage blocked; keep the current theme */ }
+}
+
+// The page's <head> already set the saved theme before the page painted; this syncs the circles to it.
+onMounted(() => {
+  apply(document.documentElement.dataset.theme ?? 'warm')
+  window.addEventListener('pageshow', onPageShow)
+})
+
+onUnmounted(() => window.removeEventListener('pageshow', onPageShow))
 </script>
 
 <template>

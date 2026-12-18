@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
+// Pages other than the main one pass `home`, the main page's path, so the links lead back to its sections.
+const { home = '' } = defineProps<{ home?: string }>()
+
 // `starAfter` splits a label with a small star after that part.
 const sections: { id: string; label: string; act: string; starAfter?: string }[] = [
   { id: 'intro', label: 'HOME', act: 'PROLOGUE' },
@@ -18,12 +21,13 @@ const navBar = ref<HTMLElement>()
 const menu = ref<HTMLElement>()
 
 // The section on screen: the last one whose top has passed the upper third of the screen.
-// The menu marks it so you can see where you are.
-const current = ref('intro')
+// The menu marks it so you can see where you are. Other pages have no sections, so nothing is marked.
+const current = ref(home ? '' : 'intro')
 let frame: number | undefined
 
 function updateCurrent() {
   frame = undefined
+  if (home) return
   const line = window.innerHeight / 3
   let id = sections[0].id
   for (const section of sections) {
@@ -46,11 +50,12 @@ function onKeydown(event: KeyboardEvent) {
 
 // While the menu is open, the page behind it holds still and can't be reached with Tab or a
 // screen reader; only the nav bar, the menu and the theme picker (drawn above the menu) can.
+// (The main page's content is inside #app; /blip's <main> sits beside it.)
 // Runs right away (sync), so a menu link's jump happens after the page is unlocked.
 watch(open, isOpen => {
   if (isOpen) updateCurrent()
   document.documentElement.classList.toggle('menu-open', isOpen)
-  for (const el of document.querySelectorAll<HTMLElement>('#app > *')) {
+  for (const el of document.querySelectorAll<HTMLElement>('#app > *, body > main')) {
     if (el !== navBar.value && el !== menu.value && !el.classList.contains('theme-picker')) el.inert = isOpen
   }
 }, { flush: 'sync' })
@@ -85,7 +90,7 @@ onUnmounted(() => {
   </svg>
 
   <nav ref="navBar" :class="{ open, warp }">
-    <a class="logo" href="#intro" @click="open = false">RB</a>
+    <a class="logo" :href="`${home}#intro`" @click="open = false">RB</a>
     <button
       ref="menuButton"
       class="menu-button"
@@ -106,7 +111,7 @@ onUnmounted(() => {
     <ul>
       <li v-for="section in sections" :key="section.id">
         <a
-          :href="`#${section.id}`"
+          :href="`${home}#${section.id}`"
           :class="{ current: current === section.id }"
           :aria-current="current === section.id ? 'location' : undefined"
           @click="open = false"
