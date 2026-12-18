@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /blip
 Disallow: /admin/
 Disallow: /api/
 Disallow: /RyanBurkeResume.pdf

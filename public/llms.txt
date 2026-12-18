@@ -78,6 +78,14 @@ Ryan's personal-best golf rounds, each one breaking the last. The current best i
 
 - [Golf](https://rburke.dev/#golf)
 
+## Blip
+
+Blip is a small Frenchie who sits in your Windows taskbar and monitors your Claude Code sessions so you can see their status at a glance. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release.
+
+- [Blip](https://rburke.dev/blip)
+- [Repository](https://github.com/RyanDBurke/blip)
+- [Releases](https://github.com/RyanDBurke/blip/releases)
+
 ## Links
 
 The Notes moderation page and API are private operational endpoints, not public site content.
