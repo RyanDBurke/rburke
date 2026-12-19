@@ -4,11 +4,21 @@ import { onMounted, onUnmounted, ref } from 'vue'
 // A short, silent screen recording that loops while it's on screen. The still image underneath
 // shows until the video has loaded, and the video isn't downloaded until it scrolls into view.
 // blip.html has its own small copy of this for the /blip page.
-// `label` names the video for its play button.
-const props = defineProps<{ video: string; still: string; alt: string; label: string }>()
+// Phones get a square version, everything else a wide one; only the one needed is downloaded.
+// The browser's own controls let the visitor pause it and skip around.
+// `label` names the video for screen readers.
+const props = defineProps<{
+  video: string
+  still: string
+  mobileVideo: string
+  mobileStill: string
+  alt: string
+  label: string
+}>()
 
 const player = ref<HTMLVideoElement>()
-const playing = ref(false)
+// The loaded video's shape, which the frame keeps even if the phone is turned or the window resized.
+const ratio = ref<string>()
 // Set when the visitor pauses it (or asks for less motion), so scrolling doesn't restart it.
 let held = false
 let onScreen = false
@@ -19,15 +29,16 @@ let observer: IntersectionObserver | undefined
 // Fetched whole and played from memory: Safari only streams video from servers that can send
 // part of a file, and Cloudflare's static hosting always sends all of it.
 async function load() {
-  const response = await fetch(props.video)
-  if (!response.ok) throw new Error(`${props.video}: ${response.status}`)
+  const url = window.matchMedia('(max-width: 767px)').matches ? props.mobileVideo : props.video
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url}: ${response.status}`)
   const blob = await response.blob()
   if (!player.value) return // left the page meanwhile
   blobUrl = URL.createObjectURL(blob)
   player.value.src = blobUrl
 }
 
-async function play() {
+async function show() {
   try {
     await (loading ??= load())
   } catch {
@@ -35,14 +46,13 @@ async function play() {
     return
   }
   // It may have been scrolled past or paused while loading. The browser can also refuse to
-  // play by itself (data saver, low battery); the still stays up then too.
+  // play by itself (data saver, low battery); the visitor can still press play.
   if (onScreen && !held) player.value?.play().catch(() => {})
 }
 
-function toggle() {
-  held = playing.value
-  if (held) player.value?.pause()
-  else play()
+// Scrolling away pauses it too, but by then it's off screen, so only the visitor's own pause counts.
+function paused() {
+  if (onScreen) held = true
 }
 
 onMounted(() => {
@@ -51,8 +61,8 @@ onMounted(() => {
   held = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   observer = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting
-    if (!onScreen) player.value?.pause()
-    else if (!held) play()
+    if (onScreen) show()
+    else player.value?.pause()
   }, { threshold: 0.4 })
   observer.observe(player.value!)
 })
@@ -65,24 +75,22 @@ onUnmounted(() => {
 
 <template>
   <figure>
-    <div class="screen">
-      <img :src="still" :alt="alt" loading="lazy" decoding="async" width="1280" height="720" />
+    <div class="screen" :style="{ '--ratio': ratio }">
+      <picture>
+        <source media="(max-width: 767px)" :srcset="mobileStill" />
+        <img :src="still" :alt="alt" loading="lazy" decoding="async" width="1280" height="720" />
+      </picture>
       <video
         ref="player"
-        aria-hidden="true"
-        tabindex="-1"
+        :aria-label="label"
+        controls
         muted
         loop
         playsinline
-        @play="playing = true"
-        @pause="playing = false"
+        @loadedmetadata="ratio = `${player!.videoWidth} / ${player!.videoHeight}`"
+        @play="held = false"
+        @pause="paused"
       ></video>
-      <button type="button" :aria-label="`${playing ? 'Pause' : 'Play'} video: ${label}`" @click="toggle">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path v-if="playing" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
-          <path v-else d="M8 5l11 7-11 7z" />
-        </svg>
-      </button>
     </div>
   </figure>
 </template>
@@ -92,9 +100,13 @@ figure {
   margin: 0;
 }
 
+/* As wide as there's room for, but never too tall to fit on screen whole. */
 .screen {
+  --ratio: 16 / 9;
   position: relative;
-  aspect-ratio: 16 / 9;
+  max-width: calc(80svh * var(--ratio));
+  margin: 0 auto;
+  aspect-ratio: var(--ratio);
   overflow: hidden;
   border: 1px solid rgb(var(--cream-rgb) / 0.3);
   border-radius: 0.5rem;
@@ -110,31 +122,9 @@ video {
   object-fit: cover;
 }
 
-button {
-  position: absolute;
-  left: 0.6rem;
-  bottom: 0.6rem;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.55);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
-}
-
-button:hover,
-button:focus-visible {
-  opacity: 1;
-}
-
-button svg {
-  width: 1.25rem;
-  fill: currentColor;
+@media (max-width: 767px) {
+  .screen {
+    --ratio: 1 / 1;
+  }
 }
 </style>

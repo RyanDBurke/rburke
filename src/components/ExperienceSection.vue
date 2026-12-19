@@ -15,7 +15,7 @@ type Job = {
   dates: string
   bullets: string[]
   tech: string[]
-  clips?: { video: string; still: string; alt: string; label: string }[]
+  clips?: { video: string; still: string; mobileVideo: string; mobileStill: string; alt: string; label: string }[]
 }
 
 const jobs: Job[] = [
@@ -58,12 +58,14 @@ const jobs: Job[] = [
       `A <span class="together"><span class="red">french bulldog</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> who sits in your Windows taskbar and keeps an eye on your
         <span class="blue">Claude Code</span> sessions.`,
     ],
-    // The showcase video, made in the blip-promo project. The /blip page (blip.html)
+    // The showcase video, wide and square (for phones), made in the showcase project. The /blip page (blip.html)
     // shows the same files.
     clips: [
       {
-        video: '/videos/blip-showcase.mp4',
-        still: '/videos/blip-showcase.webp',
+        video: '/videos/blip-showcase-desktop.mp4',
+        still: '/videos/blip-showcase-desktop.webp',
+        mobileVideo: '/videos/blip-showcase-mobile.mp4',
+        mobileStill: '/videos/blip-showcase-mobile.webp',
         alt: "Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude asks a question and green when it's done. Hovering over the red dot shows which session it is, and clicking it opens that session's tab in Windows Terminal.",
         label: 'Blip in the taskbar',
       },
@@ -283,7 +285,7 @@ h3 {
   white-space: nowrap;
 }
 
-/* A project's videos, stacked at the same width as the bullets. */
+/* A project's videos, stacked, no wider than the bullets. */
 .clips {
   display: grid;
   gap: 2rem;

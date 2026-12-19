@@ -109,9 +109,13 @@
 
     figure { margin: 0; }
 
+    /* As wide as there's room for, but never too tall to fit on screen whole. */
     .screen {
+      --ratio: 16 / 9;
       position: relative;
-      aspect-ratio: 16 / 9;
+      max-width: calc(80svh * var(--ratio));
+      margin: 0 auto;
+      aspect-ratio: var(--ratio);
       overflow: hidden;
       border: 1px solid rgb(246 231 204 / 0.3);
       border-radius: 0.5rem;
@@ -126,29 +130,9 @@
       object-fit: cover;
     }
 
-    .screen button {
-      position: absolute;
-      left: 0.6rem;
-      bottom: 0.6rem;
-      display: grid;
-      place-items: center;
-      width: 2.25rem;
-      height: 2.25rem;
-      padding: 0;
-      color: #fff;
-      background: rgba(0, 0, 0, 0.55);
-      border: 0;
-      border-radius: 50%;
-      cursor: pointer;
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
+    @media (max-width: 767px) {
+      .screen { --ratio: 1 / 1; }
     }
-
-    .screen button:hover, .screen button:focus-visible { opacity: 1; }
-    .screen button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-    .screen button svg { width: 1.25rem; fill: currentColor; }
-    .screen .pause, .screen.playing .play { display: none; }
-    .screen.playing .pause { display: inline; }
   </style>
 </head>
 <body>
@@ -178,11 +162,11 @@
     <div class="clips">
       <figure>
         <div class="screen">
-          <img src="/videos/blip-showcase.webp" alt="Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude asks a question and green when it's done. Hovering over the red dot shows which session it is, and clicking it opens that session's tab in Windows Terminal." loading="lazy" decoding="async" width="1280" height="720">
-          <video data-src="/videos/blip-showcase.mp4" aria-hidden="true" tabindex="-1" muted loop playsinline></video>
-          <button type="button" aria-label="Play video: Blip in the taskbar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5l11 7-11 7z"/><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-          </button>
+          <picture>
+            <source media="(max-width: 767px)" srcset="/videos/blip-showcase-mobile.webp">
+            <img src="/videos/blip-showcase-desktop.webp" alt="Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude asks a question and green when it's done. Hovering over the red dot shows which session it is, and clicking it opens that session's tab in Windows Terminal." loading="lazy" decoding="async" width="1280" height="720">
+          </picture>
+          <video data-src="/videos/blip-showcase-desktop.mp4" data-mobile-src="/videos/blip-showcase-mobile.mp4" aria-label="Blip in the taskbar" controls muted loop playsinline></video>
         </div>
       </figure>
     </div>
@@ -191,39 +175,34 @@
     // Each video loads and plays while it's on screen, unless it's been paused or the visitor
     // asks for less motion. It's fetched whole and played from memory: Safari only streams video
     // from servers that can send part of a file, and Cloudflare's static hosting sends all of it.
-    for (const screen of document.querySelectorAll('.screen')) {
-      const video = screen.querySelector('video')
-      const button = screen.querySelector('button')
-      const label = button.getAttribute('aria-label').replace('Play video: ', '')
+    // Phones get the square version, everything else the wide one.
+    for (const video of document.querySelectorAll('.screen video')) {
       let held = matchMedia('(prefers-reduced-motion: reduce)').matches
       let onScreen = false
       let loading
 
       const load = async () => {
-        const response = await fetch(video.dataset.src)
+        const mobile = matchMedia('(max-width: 767px)').matches
+        const response = await fetch(mobile ? video.dataset.mobileSrc : video.dataset.src)
         if (!response.ok) throw new Error(response.status)
         video.src = URL.createObjectURL(await response.blob())
       }
-      const play = async () => {
+      const show = async () => {
         try { await (loading ??= load()) } catch { loading = undefined; return }
         if (onScreen && !held) video.play().catch(() => {})
       }
-      const update = () => {
-        screen.classList.toggle('playing', !video.paused)
-        button.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'} video: ${label}`)
-      }
 
-      video.addEventListener('play', update)
-      video.addEventListener('pause', update)
-      button.addEventListener('click', () => {
-        held = !video.paused
-        if (held) video.pause()
-        else play()
+      // The frame keeps the loaded video's shape even if the phone is turned or the window resized.
+      video.addEventListener('loadedmetadata', () => {
+        video.closest('.screen').style.setProperty('--ratio', `${video.videoWidth} / ${video.videoHeight}`)
       })
+      // Scrolling away pauses it too, but by then it's off screen, so only the visitor's own pause counts.
+      video.addEventListener('play', () => { held = false })
+      video.addEventListener('pause', () => { if (onScreen) held = true })
       new IntersectionObserver(([entry]) => {
         onScreen = entry.isIntersecting
-        if (!onScreen) video.pause()
-        else if (!held) play()
+        if (onScreen) show()
+        else video.pause()
       }, { threshold: 0.4 }).observe(video)
     }
   </script>
