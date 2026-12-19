@@ -15,7 +15,7 @@ type Job = {
   dates: string
   bullets: string[]
   tech: string[]
-  clips?: { video: string; still: string; alt: string; label: string; caption: string }[]
+  clips?: { video: string; still: string; alt: string; label: string }[]
 }
 
 const jobs: Job[] = [
@@ -55,28 +55,20 @@ const jobs: Job[] = [
     repo: 'https://github.com/RyanDBurke/blip',
     dates: 'Side project',
     bullets: [
-      `A small <span class="together"><span class="red">Frenchie</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> who sits in your Windows taskbar and keeps an eye on your
+      `A <span class="together"><span class="red">french bulldog</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> who sits in your Windows taskbar and keeps an eye on your
         <span class="blue">Claude Code</span> sessions.`,
     ],
-    // The promo videos from Blip's README, made in the blip-promo project. The /blip page (blip.html)
-    // shows the same files. Captions use the dots from the app, also from Blip's README.
+    // The showcase video, made in the blip-promo project. The /blip page (blip.html)
+    // shows the same files.
     clips: [
       {
-        video: '/videos/blip-demo.mp4',
-        still: '/videos/blip-demo.webp',
-        alt: "A prompt is sent to Claude Code and Blip's dot in the taskbar blinks yellow. It turns red when Claude asks a question, yellow again once it's answered, and green when Claude is done.",
-        label: 'Yellow while Claude thinks, red when it needs you, green when it’s done.',
-        caption: `<span class="phrase"><img class="dot" src="/images/blip-dot-yellow.png" alt="Yellow" width="48" height="48"> while Claude thinks,</span> <span class="phrase"><img class="dot" src="/images/blip-dot-red.png" alt="red" width="48" height="48"> when it needs you,</span> <span class="phrase"><img class="dot" src="/images/blip-dot-green.png" alt="green" width="48" height="48"> when it’s done.</span>`,
-      },
-      {
-        video: '/videos/blip-sessions.mp4',
-        still: '/videos/blip-sessions.webp',
-        alt: "Each new Claude Code session gets a dot in the taskbar, up to five; later sessions share the last one. Hovering over a dot shows its sessions and their status, and clicking a red one opens that session's tab in Windows Terminal.",
-        label: 'Every session gets its own dot. Click one to jump to it.',
-        caption: `Every session gets its <span class="phrase">own <img class="dot" src="/images/blip-dot-gray.png" alt="dot" width="48" height="48">.</span> Click one to jump to it.`,
+        video: '/videos/blip-showcase.mp4',
+        still: '/videos/blip-showcase.webp',
+        alt: "Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude asks a question and green when it's done. Hovering over the red dot shows which session it is, and clicking it opens that session's tab in Windows Terminal.",
+        label: 'Blip in the taskbar',
       },
     ],
-    tech: ['Go', 'Windows API', 'Claude Code Hooks', 'GitHub Actions', 'Remotion'],
+    tech: ['Go', 'Windows API', 'Claude Code Hooks', 'GitHub Actions', 'PowerShell'],
   },
   {
     title: 'SARS-CoV-2 Genome Variant',
@@ -170,6 +162,12 @@ onUnmounted(() => {
   place-items: center;
   overflow-x: clip;
   padding: 3.5rem 1rem;
+}
+
+/* Every other entry sits on a full-width band, so it's clear where one ends and the next begins. */
+.panel:nth-child(even) {
+  background: var(--band);
+  border-block: 1px solid rgb(var(--cream-rgb) / 0.2);
 }
 
 .jobs {

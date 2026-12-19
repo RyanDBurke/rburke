@@ -13,7 +13,7 @@ export function setupBeanScene(host: HTMLElement) {
   renderer.outputColorSpace=SRGBColorSpace
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=PCFShadowMap // three.js dropped PCFSoftShadowMap and used this anyway, with a console warning
-  renderer.domElement.setAttribute('aria-label','Interactive 3D voxel model of Bean, a gray and tan French bulldog')
+  renderer.domElement.setAttribute('aria-label','Interactive 3D voxel model of Bean, a gray and tan french bulldog')
   renderer.domElement.setAttribute('role','img')
   renderer.domElement.tabIndex=0
   host.appendChild(renderer.domElement)

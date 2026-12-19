@@ -15,6 +15,7 @@ html {
   --accent-alt: #E9A93E;
   --gold: #E9A93E;
   --nav-tint: rgba(60, 28, 14, 0.25);
+  --band: rgb(0 0 0 / 0.45); /* behind every other Experience entry */
   --page-glow:
     radial-gradient(ellipse 120% 60% at 50% 0%, rgba(224, 96, 58, 0.10), transparent 70%),
     radial-gradient(ellipse 100% 50% at 50% 100%, rgba(233, 169, 62, 0.06), transparent 70%);
@@ -29,6 +30,7 @@ html {
   --accent-alt: #1754E3;
   --gold: #EFBF04;
   --nav-tint: rgba(24, 5, 1, 0.2);
+  --band: rgb(253 251 212 / 0.06); /* lighter, since darker wouldn't show on near-black */
   --page-glow: none;
 }
 

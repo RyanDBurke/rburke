@@ -4,8 +4,8 @@ import { onMounted, onUnmounted, ref } from 'vue'
 // A short, silent screen recording that loops while it's on screen. The still image underneath
 // shows until the video has loaded, and the video isn't downloaded until it scrolls into view.
 // blip.html has its own small copy of this for the /blip page.
-// `caption` is trusted, hand-written HTML; `label` says the same in plain words, for the button.
-const props = defineProps<{ video: string; still: string; alt: string; label: string; caption: string }>()
+// `label` names the video for its play button.
+const props = defineProps<{ video: string; still: string; alt: string; label: string }>()
 
 const player = ref<HTMLVideoElement>()
 const playing = ref(false)
@@ -84,8 +84,6 @@ onUnmounted(() => {
         </svg>
       </button>
     </div>
-    <!-- eslint-disable-next-line vue/no-v-html -- static, hand-written markup -->
-    <figcaption v-html="caption"></figcaption>
   </figure>
 </template>
 
@@ -138,24 +136,5 @@ button:focus-visible {
 button svg {
   width: 1.25rem;
   fill: currentColor;
-}
-
-figcaption {
-  margin-top: 0.6rem;
-  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-  /* Dims the words only, so the dots keep their real colors. */
-  color: rgb(var(--cream-rgb) / 0.7);
-}
-
-/* Keeps a dot on the same line as the words it goes with. */
-figcaption :deep(.phrase) {
-  white-space: nowrap;
-}
-
-/* Blip's dots, standing in for words in the caption. */
-figcaption :deep(.dot) {
-  width: 1.1em;
-  height: 1.1em;
-  vertical-align: -0.2em;
 }
 </style>

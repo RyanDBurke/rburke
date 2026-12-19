@@ -9,9 +9,9 @@
     // Follow the theme picked on the main site, before the page paints (same as index.html).
     try { if (localStorage.getItem('theme') === 'original') { document.documentElement.dataset.theme = 'original'; document.querySelector('meta[name="theme-color"]').content = '#0C0C0C' } } catch {}
   </script>
-  <meta name="description" content="Blip, a small Frenchie who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance.">
+  <meta name="description" content="Blip, a french bulldog who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance.">
   <meta property="og:title" content="Blip">
-  <meta property="og:description" content="A small Frenchie who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance.">
+  <meta property="og:description" content="A french bulldog who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance.">
   <meta property="og:url" content="https://rburke.dev/blip">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rburke.dev/images/blip.gif">
@@ -34,7 +34,7 @@
       font-display: swap;
     }
 
-    /* The intro and downloads come first, with the videos below them. */
+    /* The intro and downloads come first, with the video below them. */
     main {
       min-height: 100vh;
       min-height: 100svh;
@@ -98,7 +98,7 @@
 
     .downloads a:hover { background: var(--gold); }
 
-    /* The videos, the same as on the main site (see src/components/ProjectClip.vue). */
+    /* The video, the same as on the main site (see src/components/ProjectClip.vue). */
     .clips {
       display: grid;
       gap: 2rem;
@@ -149,17 +149,13 @@
     .screen button svg { width: 1.25rem; fill: currentColor; }
     .screen .pause, .screen.playing .play { display: none; }
     .screen.playing .pause { display: inline; }
-
-    figcaption { margin-top: 0.6rem; font-size: clamp(0.9rem, 1.2vw, 1.1rem); color: color-mix(in srgb, var(--cream) 75%, transparent); }
-    figcaption .phrase { white-space: nowrap; }
-    figcaption .dot { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
   </style>
 </head>
 <body>
   <!-- The nav bar and theme picker (see src/blip.ts). -->
   <div id="app"></div>
   <main>
-    <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art French bulldog, with a blinking green dot">
+    <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art french bulldog, with a blinking green dot">
     <h1>Blip</h1>
     <div class="badges">
       <a href="https://github.com/RyanDBurke/blip/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
@@ -168,7 +164,7 @@
       <img src="https://img.shields.io/badge/platform-Windows%20only%20(x64%20%7C%20ARM64)-0078D6" alt="Platform: Windows only (x64 | ARM64)">
     </div>
     <p class="description">
-      Blip, a small Frenchie who sits in your Windows taskbar and monitors your command-line
+      Blip, a french bulldog who sits in your Windows taskbar and monitors your command-line
       <a href="https://claude.com/claude-code">Claude Code</a> sessions so you can see their statuses at a glance.
     </p>
     <div class="downloads">
@@ -182,23 +178,12 @@
     <div class="clips">
       <figure>
         <div class="screen">
-          <img src="/videos/blip-demo.webp" alt="A prompt is sent to Claude Code and Blip's dot in the taskbar blinks yellow. It turns red when Claude asks a question, yellow again once it's answered, and green when Claude is done." loading="lazy" decoding="async" width="1280" height="720">
-          <video data-src="/videos/blip-demo.mp4" aria-hidden="true" tabindex="-1" muted loop playsinline></video>
-          <button type="button" aria-label="Play video: Yellow while Claude thinks, red when it needs you, green when it&rsquo;s done.">
+          <img src="/videos/blip-showcase.webp" alt="Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude asks a question and green when it's done. Hovering over the red dot shows which session it is, and clicking it opens that session's tab in Windows Terminal." loading="lazy" decoding="async" width="1280" height="720">
+          <video data-src="/videos/blip-showcase.mp4" aria-hidden="true" tabindex="-1" muted loop playsinline></video>
+          <button type="button" aria-label="Play video: Blip in the taskbar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5l11 7-11 7z"/><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
           </button>
         </div>
-        <figcaption><span class="phrase"><img class="dot" src="/images/blip-dot-yellow.png" alt="Yellow" width="48" height="48"> while Claude thinks,</span> <span class="phrase"><img class="dot" src="/images/blip-dot-red.png" alt="red" width="48" height="48"> when it needs you,</span> <span class="phrase"><img class="dot" src="/images/blip-dot-green.png" alt="green" width="48" height="48"> when it&rsquo;s done.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="screen">
-          <img src="/videos/blip-sessions.webp" alt="Each new Claude Code session gets a dot in the taskbar, up to five; later sessions share the last one. Hovering over a dot shows its sessions and their status, and clicking a red one opens that session's tab in Windows Terminal." loading="lazy" decoding="async" width="1280" height="720">
-          <video data-src="/videos/blip-sessions.mp4" aria-hidden="true" tabindex="-1" muted loop playsinline></video>
-          <button type="button" aria-label="Play video: Every session gets its own dot. Click one to jump to it.">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5l11 7-11 7z"/><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-          </button>
-        </div>
-        <figcaption>Every session gets its <span class="phrase">own <img class="dot" src="/images/blip-dot-gray.png" alt="dot" width="48" height="48">.</span> Click one to jump to it.</figcaption>
       </figure>
     </div>
   </main>
