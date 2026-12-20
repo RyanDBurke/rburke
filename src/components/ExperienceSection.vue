@@ -11,8 +11,9 @@ type Job = {
   title: string
   page?: string // the project's own page on this site, linked from its title
   at?: string
-  repo?: string // shown as a GitHub icon after the title
+  repo?: string // shown as a GitHub icon under the dates, left of any download button
   dates: string
+  download?: string // label of a button under the dates that opens the project's page
   bullets: string[]
   tech: string[]
   clips?: { video: string; still: string; mobileVideo: string; mobileStill: string; alt: string; label: string }[]
@@ -22,38 +23,18 @@ const jobs: Job[] = [
   {
     title: 'Senior Full Stack Software Engineer',
     at: 'at DealerOn',
-    dates: 'February 2026 – Present',
+    dates: '2021 – Present',
     bullets: [
-      `Led the migration of the mission-critical <span class="red">Leads platform</span> (<span class="blue">500K+ leads/day</span>)
-        from a monolith to three independently deployable microservices, with <span class="red">zero downtime</span> and no data loss.`,
-      `Built a greenfield, drag-and-drop <span class="blue">page editor</span> and rendering platform,
-        launched to <span class="red">8,000+ dealerships</span>, giving dealers a modern, no-code way to design their sites.`,
-      `One of a few select engineers on the company's <span class="blue">architecture group</span>, setting standards for security, testing
-        and technology adoption; helped lead the move of end-to-end testing to <span class="red">Playwright</span>.`,
-      `Subject matter expert and <span class="blue">technical resource</span> for engineers across teams, turning business requirements into technical plans and estimates.`,
+      `Architecting complex automotive <span class="blue">cloud-native</span> software systems for over <span class="red">8,000 dealerships</span> in North America.`,
     ],
-    tech: ['C#', '.NET', 'TypeScript', 'Vue.js', 'Razor', 'RabbitMQ', 'Azure Service Bus', 'MassTransit', 'Azure', 'SQL', 'Redis', 'Docker', '.NET Aspire', 'Playwright', 'Claude Code', 'Microservices', 'Event-Driven Architecture'],
-  },
-  {
-    title: 'Full Stack Software Engineer',
-    at: 'at DealerOn',
-    dates: 'February 2021 – February 2026',
-    bullets: [
-      `Co-led the decomposition of the company's largest legacy monolith (<span class="blue">900K+ requests/day</span>)
-        into <span class="red">six independently owned services</span> across 7 engineering teams.`,
-      `Raised our Leads platform's uptime from 97.6% to <span class="red">99.9%</span> and cut severity incidents by
-        <span class="blue">30%</span> with service isolation, fault-tolerant messaging, retries and graceful degradation.`,
-      `Designed <span class="blue">REST APIs</span>, data contracts, shared internal libraries and test suites used across teams.`,
-      `Sped up the frontend with non-blocking CSS and client-side caching; built <span class="red">Grafana</span> dashboards
-        and alerts to catch issues before customers did.`,
-    ],
-    tech: ['C#', 'ASP.NET Core', 'SQL', 'Entity Framework Core', 'Dapper', 'RabbitMQ', 'Azure', 'IIS', 'Grafana', 'REST API Design', 'Distributed Systems', 'Resilience Patterns', 'CI/CD'],
+    tech: ['C#', '.NET', 'ASP.NET Core', 'TypeScript', 'Vue.js', 'Razor', 'SQL', 'Entity Framework Core', 'Dapper', 'RabbitMQ', 'Azure Service Bus', 'MassTransit', 'Azure', 'IIS', 'Redis', 'Docker', '.NET Aspire', 'Grafana', 'Playwright', 'Claude Code', 'REST API Design', 'Microservices', 'Event-Driven Architecture', 'Distributed Systems', 'Resilience Patterns', 'CI/CD'],
   },
   {
     title: 'Blip',
     page: '/blip',
     repo: 'https://github.com/RyanDBurke/blip',
     dates: 'Side project',
+    download: 'Download for Windows',
     bullets: [
       `A <span class="together"><span class="red">french bulldog</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> who sits in your Windows taskbar and keeps an eye on your
         <span class="blue">Claude Code</span> sessions.`,
@@ -85,11 +66,9 @@ const jobs: Job[] = [
   {
     title: 'B.S. Computer Science',
     at: 'at University of Maryland, College Park',
-    dates: 'December 2020',
+    dates: '2020',
     bullets: [
-      `<span class="blue">The Scholar Program</span>`,
-      `<span class="red">UMD Filmmakers</span>`,
-      `<span class="blue">Code: Black</span>`,
+      `Member of the <span class="blue">Scholars program</span>, <span class="red">UMD Filmmakers</span>, and <span class="blue">Code: Black</span>.`,
     ],
     tech: [],
   },
@@ -128,15 +107,20 @@ onUnmounted(() => {
           <img class="title-star" src="/images/star.webp" alt="" loading="lazy" decoding="async" width="151" height="120" />
           <span class="title-text">
             <a v-if="job.page" class="page" :href="job.page">{{ job.title }}</a>
-            <template v-else>{{ job.title }}</template>{{ ' ' }}
-            <a v-if="job.repo" class="repo" :href="job.repo" target="_blank" rel="noopener noreferrer" :aria-label="`${job.title} on GitHub`" title="GitHub">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            </a>
-            <span v-else class="company">{{ job.at }}</span>
+            <template v-else>{{ job.title }}</template>
           </span>
           <img class="title-star flipped" src="/images/star.webp" alt="" loading="lazy" decoding="async" width="151" height="120" />
         </h3>
-        <p class="fade dates" style="--i: 1">{{ job.dates }}</p>
+        <div class="where-when">
+          <p v-if="job.at" class="fade company" style="--i: 1">{{ job.at }}</p>
+          <p class="fade dates" style="--i: 1">{{ job.dates }}</p>
+        </div>
+        <p v-if="job.repo || job.download" class="fade links" style="--i: 2">
+          <a v-if="job.repo" class="repo" :href="job.repo" target="_blank" rel="noopener noreferrer" :aria-label="`${job.title} on GitHub`" title="GitHub">
+            <img src="/icons/github.svg" alt="" width="42" height="42">
+          </a>
+          <a v-if="job.download" class="button" :href="job.page">{{ job.download }}<span class="download-arrow" aria-hidden="true"></span></a>
+        </p>
         <!-- eslint-disable vue/no-v-html -- static, hand-written markup above -->
         <ul v-if="job.bullets.length > 1" class="fade description" style="--i: 2">
           <li v-for="(bullet, b) in job.bullets" :key="b" v-html="bullet"></li>
@@ -199,10 +183,19 @@ h3 {
   transform: scaleX(-1);
 }
 
+/* Where the job or degree was and its dates, on one line under the title if they fit. */
+.where-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem 0.75rem;
+}
+
 .company {
-  white-space: nowrap;
-  font-size: 0.6em;
-  opacity: 0.75;
+  margin: 0;
+  font-size: min(max(1rem, 1.45vw), 2.4svh);
+  font-weight: 700;
 }
 
 .meta {
@@ -217,6 +210,48 @@ h3 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.6;
+}
+
+/* A project's GitHub icon and download button, side by side. */
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1.25rem 0 0;
+}
+
+/* The same cream pill as the download buttons on /blip (see blip.html). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--page-background);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.button:hover {
+  background: var(--gold);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* The arrow drawing is white, so it's used as a mask to take the button's text color. */
+.download-arrow {
+  width: 1em;
+  height: 1.07em; /* download-arrow.webp is 60x64 */
+  background: currentColor;
+  mask: url('/images/download-arrow.webp') center / contain no-repeat;
 }
 
 /* Bullets read left to right in a centered column, a little smaller than the About paragraph. */
@@ -295,26 +330,19 @@ h3 {
 
 a.page {
   color: inherit;
-  text-underline-offset: 0.15em;
+  text-decoration: none;
 }
 
-/* The GitHub icon after a project's title, about as tall as its capitals. */
-.repo {
-  display: inline-block;
-  margin-left: 0.1em;
-  color: inherit;
-  vertical-align: -0.1em;
-}
-
-.repo svg {
+/* The same GitHub icon as the Contact section's, about as tall as the download button. */
+.repo img {
   display: block;
-  width: 0.85em;
-  height: 0.85em;
-  fill: currentColor;
+  width: 2.6rem;
+  height: 2.6rem;
+  transition: transform 0.2s ease;
 }
 
-.repo:hover {
-  color: var(--gold);
+.repo:hover img {
+  transform: scale(1.08);
 }
 
 /* The tools, centered under the bullets and no wider than them, as small outlined tags. */
@@ -388,6 +416,10 @@ a.page {
   opacity: 1;
   animation: fade-in 0.6s ease backwards;
   animation-delay: calc(var(--i) * 0.15s);
+}
+
+.visible .company {
+  opacity: 0.75;
 }
 
 .visible .meta {
