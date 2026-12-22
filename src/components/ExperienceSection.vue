@@ -74,6 +74,9 @@ const jobs: Job[] = [
   },
 ]
 
+// The tech tags under each entry are hidden for now; set to true to show them again.
+const showTech = false
+
 const sections = ref<HTMLElement[]>([])
 const visible = ref(jobs.map(() => false))
 let observer: IntersectionObserver | undefined
@@ -131,7 +134,7 @@ onUnmounted(() => {
           <ProjectClip v-for="clip in job.clips" :key="clip.video" v-bind="clip" />
         </div>
         <!-- The tools used, as small outlined tags that wrap onto as many lines as needed. -->
-        <ul v-if="job.tech.length" class="fade meta tech" style="--i: 3" aria-label="Tech used">
+        <ul v-if="showTech && job.tech.length" class="fade meta tech" style="--i: 3" aria-label="Tech used">
           <li v-for="tool in job.tech" :key="tool">{{ tool }}</li>
         </ul>
       </div>
