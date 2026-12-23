@@ -36,8 +36,8 @@ const jobs: Job[] = [
     dates: 'Side project',
     download: 'Download for Windows',
     bullets: [
-      `A <span class="together"><span class="red">french bulldog</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> who sits in your Windows taskbar and keeps an eye on your
-        <span class="blue">Claude Code</span> sessions.`,
+      `A <span class="together"><span class="red">watchdog</span> <img class="inline-pic" src="/images/bean.webp" alt="" loading="lazy" decoding="async" width="211" height="200"></span> for your
+        <span class="blue">Claude Code</span> sessions. See what every agent is doing, right from your Windows taskbar.`,
     ],
     // The showcase video, wide and square (for phones), made in the showcase project. The /blip page (blip.html)
     // shows the same files.

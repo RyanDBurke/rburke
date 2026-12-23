@@ -24,7 +24,7 @@ Led the migration of the mission-critical Leads platform (500K+ leads/day) from 
 
 Tech: Go, Windows API, Claude Code Hooks, GitHub Actions, PowerShell
 
-A french bulldog who sits in the Windows taskbar and keeps an eye on your Claude Code sessions. Each session gets a dot: yellow while Claude thinks, red when it needs input, green when it's done. The site and Blip's own page show a short video of it in use.
+A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar. Each session gets a dot: yellow while Claude thinks, red when it needs input, green when it's done. The site and Blip's own page show a short video of it in use.
 
 - [Blip](https://rburke.dev/blip)
 - [Repository](https://github.com/RyanDBurke/blip)
@@ -77,7 +77,7 @@ Ryan's personal-best golf rounds, each one breaking the last. The current best i
 
 ## Blip
 
-Blip is a french bulldog who sits in your Windows taskbar and monitors your command-line Claude Code sessions so you can see their statuses at a glance. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release and a short video of Blip in use.
+A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release and a short video of Blip in use.
 
 - [Blip](https://rburke.dev/blip)
 - [Repository](https://github.com/RyanDBurke/blip)
