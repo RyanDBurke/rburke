@@ -43,9 +43,9 @@ const jobs: Job[] = [
     // shows the same files.
     clips: [
       {
-        video: '/videos/blip-showcase-desktop.mp4?v=2',
+        video: '/videos/blip-showcase-desktop.mp4?v=3',
         still: '/videos/blip-showcase-desktop.webp?v=2',
-        mobileVideo: '/videos/blip-showcase-mobile.mp4?v=2',
+        mobileVideo: '/videos/blip-showcase-mobile.mp4?v=3',
         mobileStill: '/videos/blip-showcase-mobile.webp?v=2',
         alt: "Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude needs your input and green when it's done. Clicking the red dot opens that session's tab in Windows Terminal.",
         label: 'Blip in the taskbar',
