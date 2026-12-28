@@ -26,118 +26,19 @@
   <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The site's colors and page basics, shared with the main page. -->
   <link rel="stylesheet" href="/src/style.css">
+  <!-- The look shared by the project pages. -->
+  <link rel="stylesheet" href="/src/projectPage.css">
   <style>
-    @font-face {
-      font-family: 'Playfair Display Variable';
-      src: url('/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
-      font-weight: 400 900;
-      font-display: swap;
-    }
+    .icon { image-rendering: pixelated; }
 
-    /* The intro and downloads come first, with the video below them. */
     main {
-      min-height: 100vh;
-      min-height: 100svh;
-      /* The top leaves room for the floating nav bar. */
-      padding: 5.5rem 1rem 4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(0.8rem, 2.6vh, 1.6rem);
-      text-align: center;
       /* A faint, tiled "BLIP", the same as the main site's sections (see src/components/Watermark.vue). */
       background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><defs><g id='w' font-family='Georgia, serif' font-weight='700' font-size='120' fill='%23F6E7CC' fill-opacity='0.035' text-anchor='middle' dominant-baseline='central'><text transform='translate(100 100) rotate(-45)' textLength='238' lengthAdjust='spacingAndGlyphs'>BLIP</text></g></defs><use href='%23w' x='-200' y='-200'/><use href='%23w' x='0' y='-200'/><use href='%23w' x='200' y='-200'/><use href='%23w' x='-200' y='0'/><use href='%23w' x='0' y='0'/><use href='%23w' x='200' y='0'/><use href='%23w' x='-200' y='200'/><use href='%23w' x='0' y='200'/><use href='%23w' x='200' y='200'/></svg>");
-    }
-
-    .icon {
-      width: clamp(7rem, 24vh, 12rem);
-      height: auto;
-      image-rendering: pixelated;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 8vh, 4.5rem);
-      line-height: 1;
-    }
-
-    .badges, .downloads {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .badges { gap: 0.4rem; }
-    .badges img { display: block; height: 20px; }
-    .downloads { gap: 0.8rem; }
-
-    p { margin: 0; }
-
-    .description {
-      max-width: 34rem;
-      font-size: clamp(1.05rem, 2.4vh, 1.3rem);
-      line-height: 1.5;
-    }
-
-    .note { font-size: 0.9rem; opacity: 0.75; }
-
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--gold); }
-    a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
-
-    .downloads a {
-      padding: 0.7rem 1.3rem;
-      border-radius: 999px;
-      background: var(--cream);
-      color: var(--page-background);
-      font-weight: 700;
-    }
-
-    .github img { display: block; width: 2.6rem; height: 2.6rem; transition: transform 0.2s ease; }
-    .github:hover img { transform: scale(1.08); }
-
-    .downloads a:hover { background: var(--gold); }
-
-    /* The video, the same as on the main site (see src/components/ProjectClip.vue). */
-    .clips {
-      display: grid;
-      gap: 2rem;
-      width: 100%;
-      max-width: 58rem;
-      margin-top: clamp(0.5rem, 2vh, 1.5rem);
-    }
-
-    figure { margin: 0; }
-
-    /* As wide as there's room for, but never too tall to fit on screen whole. */
-    .screen {
-      --ratio: 16 / 9;
-      position: relative;
-      max-width: calc(80svh * var(--ratio));
-      margin: 0 auto;
-      aspect-ratio: var(--ratio);
-      overflow: hidden;
-      border: 1px solid rgb(246 231 204 / 0.3);
-      border-radius: 0.5rem;
-    }
-
-    .screen img, .screen video {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    @media (max-width: 767px) {
-      .screen { --ratio: 1 / 1; }
     }
   </style>
 </head>
 <body>
-  <!-- The nav bar and theme picker (see src/blip.ts). -->
+  <!-- The nav bar and theme picker (see src/projectPage.ts). -->
   <div id="app"></div>
   <main>
     <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art french bulldog, with a blinking green dot">
@@ -173,41 +74,6 @@
     </div>
   </main>
   <script>
-    // Each video loads and plays while it's on screen, unless it's been paused or the visitor
-    // asks for less motion. It's fetched whole and played from memory: Safari only streams video
-    // from servers that can send part of a file, and Cloudflare's static hosting sends all of it.
-    // Phones get the square version, everything else the wide one.
-    for (const video of document.querySelectorAll('.screen video')) {
-      let held = matchMedia('(prefers-reduced-motion: reduce)').matches
-      let onScreen = false
-      let loading
-
-      const load = async () => {
-        const mobile = matchMedia('(max-width: 767px)').matches
-        const response = await fetch(mobile ? video.dataset.mobileSrc : video.dataset.src)
-        if (!response.ok) throw new Error(response.status)
-        video.src = URL.createObjectURL(await response.blob())
-      }
-      const show = async () => {
-        try { await (loading ??= load()) } catch { loading = undefined; return }
-        if (onScreen && !held) video.play().catch(() => {})
-      }
-
-      // The frame keeps the loaded video's shape even if the phone is turned or the window resized.
-      video.addEventListener('loadedmetadata', () => {
-        video.closest('.screen').style.setProperty('--ratio', `${video.videoWidth} / ${video.videoHeight}`)
-      })
-      // Scrolling away pauses it too, but by then it's off screen, so only the visitor's own pause counts.
-      video.addEventListener('play', () => { held = false })
-      video.addEventListener('pause', () => { if (onScreen) held = true })
-      new IntersectionObserver(([entry]) => {
-        onScreen = entry.isIntersecting
-        if (onScreen) show()
-        else video.pause()
-      }, { threshold: 0.4 }).observe(video)
-    }
-  </script>
-  <script>
     // Point the download buttons at the newest release's zips. GitHub's /releases/latest link
     // skips pre-releases, so ask its API instead. If that fails, they open the releases page.
     fetch('https://api.github.com/repos/RyanDBurke/blip/releases?per_page=1')
@@ -220,6 +86,6 @@
       })
       .catch(() => {})
   </script>
-  <script type="module" src="/src/blip.ts"></script>
+  <script type="module" src="/src/projectPage.ts"></script>
 </body>
 </html>

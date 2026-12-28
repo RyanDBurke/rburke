@@ -29,6 +29,15 @@ A watchdog for your Claude Code sessions. See what every agent is doing, right f
 - [Blip](https://rburke.dev/blip)
 - [Repository](https://github.com/RyanDBurke/blip)
 
+### Tray Young (project on GitHub)
+
+Tech: Go, Windows API, GitHub Actions, PowerShell
+
+NBA scores and tip-off times, right from your Windows tray. Hover over the basketball in the tray to see yesterday's, today's or tomorrow's games, and pick up to three teams to see first. The site and Tray Young's own page show a short video of it in use.
+
+- [Tray Young](https://rburke.dev/tray-young)
+- [Repository](https://github.com/RyanDBurke/tray-young)
+
 ### SARS-CoV-2 Genome Variant (project on GitHub)
 
 Tech: C, TypeScript, Electron, Node.js, Dynamic Programming, Burrows-Wheeler Transform, Suffix Arrays, FM-Index, Playwright, GitHub Actions, Claude
@@ -82,6 +91,14 @@ A watchdog for your Claude Code sessions. See what every agent is doing, right f
 - [Blip](https://rburke.dev/blip)
 - [Repository](https://github.com/RyanDBurke/blip)
 - [Releases](https://github.com/RyanDBurke/blip/releases)
+
+## Tray Young
+
+NBA scores and tip-off times, right from your Windows tray. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release and a short video of Tray Young in use. An unofficial fan project, not affiliated with the NBA or ESPN.
+
+- [Tray Young](https://rburke.dev/tray-young)
+- [Repository](https://github.com/RyanDBurke/tray-young)
+- [Releases](https://github.com/RyanDBurke/tray-young/releases)
 
 ## Links
 

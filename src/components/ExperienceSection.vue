@@ -54,6 +54,29 @@ const jobs: Job[] = [
     tech: ['Go', 'Windows API', 'Claude Code Hooks', 'GitHub Actions', 'PowerShell'],
   },
   {
+    title: 'Tray Young',
+    page: '/tray-young',
+    repo: 'https://github.com/RyanDBurke/tray-young',
+    dates: 'Side project',
+    download: 'Download for Windows',
+    bullets: [
+      `<span class="red">NBA scores</span> and <span class="together"><span class="blue">tip-off times</span> <img class="inline-pic" src="/images/bball.webp" alt="" loading="lazy" decoding="async" width="98" height="96"></span>,
+        right from your Windows tray.`,
+    ],
+    // Made in the showcase project, like Blip's. The /tray-young page (tray-young.html) shows the same files.
+    clips: [
+      {
+        video: '/videos/tray-young-showcase-desktop.mp4',
+        still: '/videos/tray-young-showcase-desktop.webp',
+        mobileVideo: '/videos/tray-young-showcase-mobile.mp4',
+        mobileStill: '/videos/tray-young-showcase-mobile.webp',
+        alt: "A right-click on the basketball in the Windows tray opens a grid of all 30 NBA teams. Dallas is picked, so its live game moves to the top of the day's scores, with a star. A click on Tomorrow shows the next day's tip-off times.",
+        label: 'Tray Young in the Windows tray',
+      },
+    ],
+    tech: ['Go', 'Windows API', 'GitHub Actions', 'PowerShell'],
+  },
+  {
     title: 'SARS-CoV-2 Genome Variant',
     repo: 'https://github.com/RyanDBurke/coronavirus-genome-variant',
     dates: 'Side project',

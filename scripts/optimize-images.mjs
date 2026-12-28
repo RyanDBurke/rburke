@@ -13,6 +13,8 @@ const images = [
   ['public/images/flower2.png', 120],
   ['public/images/star.png', 120],
   ['public/images/bball.png', 96],
+  // The Tray Young app's icon, from its repo (internal/art/ball.png).
+  ['public/images/tray-young.png', 384],
   ['public/images/download-arrow.png', 64],
   // Pixel art: lossless keeps the hard edges crisp, and flat colors compress well anyway.
   ['public/images/bean.png', 200, { lossless: true }],

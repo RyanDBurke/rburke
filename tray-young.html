@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tray Young</title>
+  <meta name="theme-color" content="#1A110C">
+  <script>
+    // Follow the theme picked on the main site, before the page paints (same as index.html).
+    try { if (localStorage.getItem('theme') === 'original') { document.documentElement.dataset.theme = 'original'; document.querySelector('meta[name="theme-color"]').content = '#0C0C0C' } } catch {}
+  </script>
+  <meta name="description" content="NBA scores and tip-off times, right from your Windows tray.">
+  <meta property="og:title" content="Tray Young">
+  <meta property="og:description" content="NBA scores and tip-off times, right from your Windows tray.">
+  <meta property="og:url" content="https://rburke.dev/tray-young">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://rburke.dev/images/tray-young.png">
+  <meta property="og:image:width" content="598">
+  <meta property="og:image:height" content="598">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://rburke.dev/tray-young">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- The look shared by the project pages. -->
+  <link rel="stylesheet" href="/src/projectPage.css">
+  <style>
+    main {
+      /* A faint, tiled "TRAY YOUNG", the same as the main site's sections (see src/components/Watermark.vue). */
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><g id='w' font-family='Georgia, serif' font-weight='700' font-size='120' fill='%23F6E7CC' fill-opacity='0.035' text-anchor='middle' dominant-baseline='central'><text transform='translate(200 200) rotate(-45)' textLength='521' lengthAdjust='spacingAndGlyphs'>TRAY YOUNG</text><text transform='translate(300 300) rotate(-45)' textLength='521' lengthAdjust='spacingAndGlyphs'>TRAY YOUNG</text></g></defs><use href='%23w' x='-400' y='-400'/><use href='%23w' x='0' y='-400'/><use href='%23w' x='400' y='-400'/><use href='%23w' x='-400' y='0'/><use href='%23w' x='0' y='0'/><use href='%23w' x='400' y='0'/><use href='%23w' x='-400' y='400'/><use href='%23w' x='0' y='400'/><use href='%23w' x='400' y='400'/></svg>");
+    }
+  </style>
+</head>
+<body>
+  <!-- The nav bar and theme picker (see src/projectPage.ts). -->
+  <div id="app"></div>
+  <main>
+    <img class="icon" src="/images/tray-young.webp" width="384" height="384" alt="Tray Young's icon, a hand-drawn orange basketball">
+    <h1>Tray Young</h1>
+    <div class="badges">
+      <a href="https://github.com/RyanDBurke/tray-young/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RyanDBurke/tray-young" alt="License: MIT"></a>
+      <a href="https://github.com/RyanDBurke/tray-young/actions/workflows/ci.yml"><img src="https://github.com/RyanDBurke/tray-young/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+      <a href="https://github.com/RyanDBurke/tray-young/releases"><img src="https://img.shields.io/github/v/release/RyanDBurke/tray-young" alt="Latest release"></a>
+      <img src="https://img.shields.io/badge/platform-Windows%2011%20(x64%20%7C%20ARM64)-0078D6" alt="Platform: Windows 11 (x64 | ARM64)">
+    </div>
+    <p class="description">NBA scores and tip-off times, right from your Windows tray.</p>
+    <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
+    <div class="downloads">
+      <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">Download for x64</a>
+      <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">Download for ARM64</a>
+    </div>
+    <p class="note">Windows 11. Most PCs are x64.</p>
+    <a class="github" href="https://github.com/RyanDBurke/tray-young" target="_blank" rel="noopener" aria-label="Tray Young on GitHub" title="GitHub">
+      <img src="/icons/github.svg" alt="" width="42" height="42">
+    </a>
+    <div class="clips">
+      <figure>
+        <div class="screen">
+          <picture>
+            <source media="(max-width: 767px)" srcset="/videos/tray-young-showcase-mobile.webp">
+            <img src="/videos/tray-young-showcase-desktop.webp" alt="A right-click on the basketball in the Windows tray opens a grid of all 30 NBA teams. Dallas is picked, so its live game moves to the top of the day's scores, with a star. A click on Tomorrow shows the next day's tip-off times." loading="lazy" decoding="async" width="1280" height="720">
+          </picture>
+          <video data-src="/videos/tray-young-showcase-desktop.mp4" data-mobile-src="/videos/tray-young-showcase-mobile.mp4" aria-label="Tray Young in the Windows tray" controls muted loop playsinline></video>
+        </div>
+      </figure>
+    </div>
+    <p class="note">An unofficial fan project, not affiliated with the NBA or ESPN.</p>
+  </main>
+  <script type="module" src="/src/projectPage.ts"></script>
+</body>
+</html>

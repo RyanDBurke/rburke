@@ -3,7 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 // A short, silent screen recording that loops while it's on screen. The still image underneath
 // shows until the video has loaded, and the video isn't downloaded until it scrolls into view.
-// blip.html has its own small copy of this for the /blip page.
+// The project pages, like /blip, have their own small copy of this (see projectPage.ts).
 // Phones get a square version, everything else a wide one; only the one needed is downloaded.
 // The browser's own controls let the visitor pause it and skip around.
 // `label` names the video for screen readers.

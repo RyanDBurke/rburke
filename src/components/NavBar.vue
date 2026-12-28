@@ -50,7 +50,7 @@ function onKeydown(event: KeyboardEvent) {
 
 // While the menu is open, the page behind it holds still and can't be reached with Tab or a
 // screen reader; only the nav bar, the menu and the theme picker (drawn above the menu) can.
-// (The main page's content is inside #app; /blip's <main> sits beside it.)
+// (The main page's content is inside #app; on /blip and /tray-young, <main> sits beside it.)
 // Runs right away (sync), so a menu link's jump happens after the page is unlocked.
 watch(open, isOpen => {
   if (isOpen) updateCurrent()
