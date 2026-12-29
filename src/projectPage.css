@@ -1,17 +1,28 @@
-/* The look of the project pages, /blip and /tray-young (blip.html and tray-young.html). Each page
-   adds its own watermark. */
-@font-face {
-  font-family: 'Playfair Display Variable';
-  src: url('/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
-  font-weight: 400 900;
-  font-display: swap;
+/* The look of the project pages, /blip and /tray-young (blip.html and tray-young.html). */
+
+.home {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: #f2f2f2;
+  color: #0c0c0c;
+  font-weight: 600;
 }
+
+.home:hover { background: #ffffff; }
+.home path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The intro and downloads come first, with the video below them. */
 main {
   min-height: 100vh;
   min-height: 100svh;
-  /* The top leaves room for the floating nav bar. */
+  /* The top leaves room for the link home. */
   padding: 5.5rem 1rem 4rem;
   display: flex;
   flex-direction: column;
@@ -30,6 +41,8 @@ h1 {
   margin: 0;
   font-size: clamp(2.5rem, 8vh, 4.5rem);
   line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .badges, .downloads {
@@ -40,7 +53,7 @@ h1 {
 
 .badges { gap: 0.4rem; }
 .badges img { display: block; height: 20px; }
-.downloads { gap: 0.8rem; }
+.downloads { gap: 0.5rem; }
 
 p { margin: 0; }
 
@@ -50,26 +63,26 @@ p { margin: 0; }
   line-height: 1.5;
 }
 
-.note { font-size: 0.9rem; opacity: 0.75; }
+.description a { text-decoration: underline; text-underline-offset: 0.15em; }
+
+.note { font-size: 0.9rem; color: #a8a8a8; }
 
 a { color: inherit; text-decoration: none; }
-a:hover { color: var(--gold); }
-a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 
+/* In the color of the project's tile on the main page, set by each page. */
 .downloads a {
-  padding: 0.7rem 1.3rem;
-  border-radius: 999px;
-  background: var(--cream);
-  color: var(--page-background);
-  font-weight: 700;
+  padding: 0.8rem 1.3rem;
+  border-radius: 4px;
+  background: var(--tile);
+  color: var(--tile-text);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.github img { display: block; width: 2.6rem; height: 2.6rem; transition: transform 0.2s ease; }
-.github:hover img { transform: scale(1.08); }
+.downloads a:hover { filter: brightness(1.1); }
 
-.downloads a:hover { background: var(--gold); }
+.github img { display: block; width: 2.6rem; height: 2.6rem; }
 
-/* The video, the same as on the main site (see src/components/ProjectClip.vue). */
 .clips {
   display: grid;
   gap: 2rem;
@@ -88,8 +101,7 @@ figure { margin: 0; }
   margin: 0 auto;
   aspect-ratio: var(--ratio);
   overflow: hidden;
-  border: 1px solid rgb(246 231 204 / 0.3);
-  border-radius: 0.5rem;
+  border-radius: 4px;
 }
 
 .screen img, .screen video {

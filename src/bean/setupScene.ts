@@ -1,105 +1,116 @@
 import {
-  AmbientLight, Box3, DirectionalLight, Mesh, PerspectiveCamera, PlaneGeometry,
-  Scene, ShadowMaterial, SRGBColorSpace, PCFShadowMap, Vector3, WebGLRenderer,
+  AmbientLight, Box3, DirectionalLight, MathUtils, PCFShadowMap, PerspectiveCamera, Scene, SRGBColorSpace,
+  Vector3, WebGLRenderer,
 } from 'three'
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { createBean } from './createBean'
+import { beanConfig } from './config'
+import { createBean, type Look } from './createBean'
 
+// Draws Bean in `host`, his head following the cursor anywhere on the page. On a phone he looks
+// toward the last tap.
 export function setupBeanScene(host: HTMLElement) {
-  const scene=new Scene()
-  const renderer=new WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
-  renderer.setClearColor(0x000000,0)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5))
-  renderer.outputColorSpace=SRGBColorSpace
-  renderer.shadowMap.enabled=true
-  renderer.shadowMap.type=PCFShadowMap // three.js dropped PCFSoftShadowMap and used this anyway, with a console warning
-  renderer.domElement.setAttribute('aria-label','Interactive 3D voxel model of Bean, a gray and tan french bulldog')
-  renderer.domElement.setAttribute('role','img')
-  renderer.domElement.tabIndex=0
-  host.appendChild(renderer.domElement)
-  const camera=new PerspectiveCamera(34,1,0.1,100)
-  const controls=new OrbitControls(camera,renderer.domElement)
-  controls.enableDamping=true
-  controls.enablePan=false
-  controls.minDistance=6
-  controls.maxDistance=25
-  // Bean fills a whole section, so the wheel and pinch must keep scrolling the page.
-  controls.enableZoom=false
-  // OrbitControls sets touch-action:none on the canvas, which blocks page scrolling on phones.
-  // pan-y lets vertical swipes scroll (the browser sends pointercancel, ending the drag) while
-  // sideways drags still rotate Bean.
-  renderer.domElement.style.touchAction='pan-y'
-  const {model,dispose:disposeModel,update}=createBean()
-  scene.add(model)
-  const box=new Box3().setFromObject(model)
-  const size=box.getSize(new Vector3())
-  const target=box.getCenter(new Vector3())
-  controls.target.copy(target)
-  scene.add(new AmbientLight(0xfff0dc,1.7))
-  const key=new DirectionalLight(0xffe2bd,2.2)
-  key.position.set(3,10,8); key.castShadow=true
-  key.shadow.mapSize.set(1024,1024)
-  Object.assign(key.shadow.camera,{left:-6,right:6,top:7,bottom:-7,near:0.1,far:30})
-  key.shadow.normalBias=0.025; key.shadow.radius=3
-  scene.add(key)
-  const fill=new DirectionalLight(0xffd6b0,0.7); fill.position.set(-6,4,-5); scene.add(fill)
-  const groundGeometry=new PlaneGeometry(20,20)
-  const groundMaterial=new ShadowMaterial({opacity:0.16})
-  const ground=new Mesh(groundGeometry,groundMaterial)
-  ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; ground.receiveShadow=true; scene.add(ground)
+  const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' })
+  renderer.setClearColor(0x000000, 0)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.outputColorSpace = SRGBColorSpace
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = PCFShadowMap
+  const canvas = renderer.domElement
+  canvas.setAttribute('aria-hidden', 'true') // the host describes him
+  host.appendChild(canvas)
 
-  let disposed=false, visible=false, frame=0, last=0, elapsed=0
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)')
-  // The camera starts on Bean's side, matching the sprite. Fit the box's on-screen width and
-  // height from there, then back off by its depth toward the camera.
-  const dir=new Vector3(0,0.08,1).normalize()
-  function reset() {
-    const across=new Vector3(0,1,0).cross(dir); if(across.lengthSq()<1e-6)across.set(1,0,0); across.normalize()
-    const up=dir.clone().cross(across).normalize()
-    const extent=(v:Vector3)=>Math.abs(v.x)*size.x+Math.abs(v.y)*size.y+Math.abs(v.z)*size.z
-    const tan=Math.tan(camera.fov*Math.PI/360)
-    const vertical=extent(up)/2/tan
-    const horizontal=extent(across)/2/(tan*camera.aspect)
-    const distance=Math.max(vertical,horizontal)*1.2+extent(dir)/2
-    camera.position.copy(target).add(dir.clone().multiplyScalar(distance))
-    controls.target.copy(target); controls.update()
+  const scene = new Scene()
+  const { model, update, dispose: disposeModel } = createBean()
+  scene.add(model)
+  scene.add(new AmbientLight(0xffffff, 1.9))
+  const key = new DirectionalLight(0xffffff, 2.2)
+  key.position.set(3, 10, 8)
+  key.castShadow = true
+  key.shadow.mapSize.set(1024, 1024)
+  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 7, bottom: -7, near: 0.1, far: 30 })
+  key.shadow.normalBias = 0.025
+  key.shadow.radius = 3
+  scene.add(key)
+
+  // The same view as the picture that stands in while this loads (public/images/bean-3d.webp).
+  const camera = new PerspectiveCamera(26, 1, 0.1, 100)
+  const center = new Box3().setFromObject(model).getCenter(new Vector3())
+  const facing = MathUtils.degToRad(beanConfig.viewAngle)
+  camera.position.set(center.x + Math.cos(facing) * 9.3, center.y + 1.7, center.z + Math.sin(facing) * 9.3)
+  camera.lookAt(center.x, center.y - 0.02, center.z)
+
+  // The cursor's last spot on screen, or nothing once it leaves the page.
+  let cursor: { x: number; y: number } | undefined
+  const look: Look = { yaw: facing, pitch: 0 }
+  const maxYaw = MathUtils.degToRad(beanConfig.look.yaw), maxPitch = MathUtils.degToRad(beanConfig.look.pitch)
+  // Worked out every frame, since scrolling moves Bean under a cursor that's holding still. The
+  // 260 and 420 are how far in front of the screen, in pixels, he imagines the cursor to be.
+  function aim() {
+    let right = 0, up = 0
+    if (cursor) {
+      const box = host.getBoundingClientRect()
+      right = Math.atan2(cursor.x - (box.left + box.width * 0.63), 260)
+      up = Math.atan2(box.top + box.height * 0.36 - cursor.y, 420)
+    }
+    look.yaw = facing - MathUtils.clamp(right, -maxYaw, maxYaw)
+    look.pitch = MathUtils.clamp(up, -maxPitch, maxPitch)
   }
-  // Size the drawing buffer from clientWidth/Height, the layout size, which CSS transforms
-  // (like the reveal fade's nudge) don't affect.
-  const resize=new ResizeObserver(()=>{
-    const width=host.clientWidth, height=host.clientHeight
-    if(!width || !height)return
-    camera.aspect=width/height; camera.updateProjectionMatrix()
-    renderer.setSize(width,height,false); reset()
-  })
-  resize.observe(host)
-  function render(now:number) {
-    if(disposed || !visible)return
-    const delta=Math.min((now-last)/1000,0.05); last=now; elapsed+=delta
-    update(elapsed,delta,camera,motion.matches)
-    controls.update(delta); renderer.render(scene,camera)
-    frame=requestAnimationFrame(render)
+  function onPointer(event: PointerEvent) { cursor = { x: event.clientX, y: event.clientY } }
+  // Lifting a finger counts as leaving too, but he keeps looking where it was.
+  function onLeave(event: PointerEvent) { if (event.pointerType !== 'touch') cursor = undefined }
+  window.addEventListener('pointermove', onPointer, { passive: true })
+  window.addEventListener('pointerdown', onPointer, { passive: true })
+  document.documentElement.addEventListener('pointerleave', onLeave)
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let frame = 0, last = 0, elapsed = 0, onScreen = false
+  function draw(delta: number) {
+    elapsed += delta
+    aim()
+    update(elapsed, delta, look, motion.matches)
+    renderer.render(scene, camera)
   }
-  const visibility=new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting && !document.hidden
+  function tick(now: number) {
+    draw(Math.min((now - last) / 1000, 0.05))
+    last = now
+    frame = requestAnimationFrame(tick)
+  }
+  // Runs only while he's on screen and the tab is showing.
+  function wake() {
     cancelAnimationFrame(frame)
-    if(visible){last=performance.now();frame=requestAnimationFrame(render)}
-  })
+    if (!onScreen || document.hidden) return
+    last = performance.now()
+    frame = requestAnimationFrame(tick)
+  }
+
+  function resize() {
+    const width = host.clientWidth, height = host.clientHeight
+    if (!width || !height) return
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    renderer.setSize(width, height, false)
+    draw(0) // resizing clears the canvas
+  }
+  resize()
+  const resizing = new ResizeObserver(resize)
+  resizing.observe(host)
+  const visibility = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; wake() })
   visibility.observe(host)
-  function onVisibility(){
-    cancelAnimationFrame(frame)
-    if(document.hidden){visible=false;cancelAnimationFrame(frame)}
-    else {visible=host.getBoundingClientRect().bottom>0 && host.getBoundingClientRect().top<innerHeight
-      if(visible){last=performance.now();frame=requestAnimationFrame(render)}}
-  }
-  document.addEventListener('visibilitychange',onVisibility)
-  reset()
+  document.addEventListener('visibilitychange', wake)
+
   return {
-    dispose(){
-      disposed=true;cancelAnimationFrame(frame);resize.disconnect();visibility.disconnect()
-      document.removeEventListener('visibilitychange',onVisibility)
-      controls.dispose();disposeModel();groundGeometry.dispose();groundMaterial.dispose()
-      renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();scene.clear()
+    dispose() {
+      cancelAnimationFrame(frame)
+      resizing.disconnect()
+      visibility.disconnect()
+      document.removeEventListener('visibilitychange', wake)
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('pointerdown', onPointer)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+      disposeModel()
+      key.dispose()
+      renderer.dispose()
+      renderer.forceContextLoss()
+      canvas.remove()
     },
   }
 }

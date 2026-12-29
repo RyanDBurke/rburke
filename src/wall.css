@@ -1,0 +1,229 @@
+/* The wall of tiles on the main page (see App.vue). */
+.page {
+  /* The phone layout below measures its rows from this width. */
+  container-type: inline-size;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Side by side when there's room for both, otherwise one above the other. */
+.half {
+  flex: 1 1 540px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* The film sheet, with Blip over the smaller Mavericks tile beside it, as tall as it is together. */
+.uneven { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
+
+@media (min-width: 768px) {
+  .uneven .column > * { flex: 2 1 0; min-height: 0; aspect-ratio: auto; }
+  .uneven .column > .blip { flex-grow: 3; }
+}
+
+.column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tile, .flip {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+/* A tile's text is sized from the tile's own width (cqw). */
+.tile {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  aspect-ratio: 1;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.tile.portrait { aspect-ratio: 4 / 5; }
+
+.photo { aspect-ratio: 4 / 5; }
+
+/* The big ones also take up the few pixels that would leave one half shorter than the other. */
+.photo.feature { flex: 1 0 auto; aspect-ratio: 705 / 678; }
+.photo.feature.tall { aspect-ratio: 705 / 800; }
+
+a.tile, .flip, button.tile { transition: filter 0.2s ease; }
+a.tile:hover, .flip:hover, button.tile:hover { filter: brightness(1.1); }
+button.tile { cursor: pointer; }
+
+.big {
+  display: block;
+  margin-bottom: 0.1em;
+  font-size: clamp(18px, 9.8cqw, 42px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* DealerOn: the phone rises out of the bottom edge. */
+.dealeron {
+  gap: 18px;
+  padding-bottom: 0;
+  background: #ff7319;
+  color: #ffffff;
+}
+
+.dealeron img {
+  display: block;
+  width: 57cqw;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.dealeron > span { flex: none; }
+
+.dealeron svg {
+  display: block;
+  flex: none;
+  align-self: center;
+  width: 75%;
+  height: auto;
+}
+
+.blip { background: #f0c14b; color: #141414; }
+.blip img { width: 86%; height: auto; min-height: 0; margin: 0 auto; object-fit: contain; image-rendering: pixelated; }
+.blip .big { font-size: clamp(18px, 13.5cqw, 42px); }
+
+.tray { justify-content: flex-end; background: #2f5be0; color: #ffffff; }
+.tray img { position: absolute; right: -14%; top: -14%; width: 78%; height: auto; }
+.tray > span { position: relative; }
+
+.golf { background: #1f6b45; color: #ffffff; }
+.golf .score { display: block; margin-bottom: 14px; font-size: 43cqw; line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
+
+.genome { background: #ff8db4; color: #2a0a18; }
+.genome svg { display: block; width: 100%; height: auto; }
+
+/* Rows of four, or of three for the larger ones. A short last row stretches to fill the width. */
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rest .photo { flex: 1 1 24%; width: auto; }
+.rest .photo.larger { flex-basis: 30%; }
+
+/* The round close button on the scorecard. */
+.round-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.round-button:hover { background: rgb(0 0 0 / 0.8); }
+.round-button path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The page behind the scorecard holds still. */
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Phones: two columns, with every tile placed by name. Pairs of tiles of different heights share
+   three rows, so a square over a tall photo ends level with a tall tile over a square. */
+@media (max-width: 767px) {
+  .page { padding: 8px; }
+
+  .wall {
+    --column: calc((100cqw - 8px) / 2);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows:
+      auto auto
+      var(--column) calc(var(--column) / 4 - 8px) var(--column)
+      auto
+      var(--column) calc(var(--column) / 4 - 8px) var(--column);
+    gap: 8px;
+  }
+
+  main, .half, .columns, .column, .rest { display: contents; }
+
+  .at-info { grid-area: 1 / 1 / 2 / 3; }
+  .at-dealeron { grid-area: 2 / 1 / 3 / 3; }
+  .at-tray { grid-area: 3 / 1; }
+  .at-bridge { grid-area: 4 / 1 / 6 / 2; }
+  .at-blip { grid-area: 3 / 2 / 5 / 3; }
+  .at-golf { grid-area: 5 / 2; }
+  .at-romana { grid-area: 6 / 1 / 7 / 3; }
+  .at-fountain { grid-area: 7 / 1 / 9 / 2; }
+  .at-genome { grid-area: 9 / 1; }
+  .at-bean { grid-area: 7 / 2; }
+  .at-hands { grid-area: 8 / 2 / 10 / 3; }
+  .at-paros { grid-area: 10 / 1 / 11 / 3; }
+  .at-madrid { grid-area: 11 / 1; }
+  .at-paddleboard { grid-area: 11 / 2; }
+  .at-village { grid-area: 12 / 1 / 13 / 3; }
+  /* The rest fill in below, two to a row. */
+  .at-sevilla, .at-mavs { order: 0; }
+  .at-mavs { aspect-ratio: 4 / 5; }
+  .at-sheet { order: 1; grid-column: 1 / 3; }
+
+  .tile { gap: 8px; padding: 14px; font-size: 13px; line-height: 1.4; }
+  .big { font-size: clamp(16px, 12.2cqw, 30px); line-height: 1.2; }
+
+  .tile.info { gap: 22px; padding: 16px; aspect-ratio: auto; }
+
+  .tile.dealeron { gap: 18px; padding-bottom: 0; aspect-ratio: 374 / 382; }
+  .dealeron img { width: 160px; margin-bottom: 10px; }
+  .dealeron .big { font-size: 26px; line-height: 1.1; }
+  .dealeron svg { width: 68%; }
+
+  .blip { aspect-ratio: 4 / 5; }
+  .blip img { width: 72%; }
+  .blip .big { font-size: clamp(16px, 12.2cqw, 30px); }
+  .tray img { width: 62%; }
+  .golf .score { margin-bottom: 8px; font-size: 54cqw; }
+  /* Very narrow phones, where "Best round" takes two lines. */
+  @container (max-width: 135px) { .golf > span { font-size: 11px; } .golf .score { font-size: 40cqw; } }
+  .genome svg { width: 84%; }
+
+  .photo.feature { aspect-ratio: 5 / 4; }
+  .photo.feature.tall { aspect-ratio: 4 / 5; }
+
+  .rest .photo { width: 100%; order: var(--phone-order); }
+  .rest .photo.larger { grid-column: 1 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.tile, .flip, button.tile { transition: none; }
+}

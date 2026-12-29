@@ -1,12 +1,10 @@
 # Ryan Burke
 
-> Ryan Burke is a software engineer, film photographer, oil pastel painter, basketball junkie, and twenty-two-handicap golfer. Also: Frank Ocean listener and Diddy Kong main. This is Ryan's personal site.
+> Ryan Burke is a software engineer, film photographer, oil pastel painter, basketball junkie, and twenty-two-handicap golfer. Also: Frank Ocean listener and Diddy Kong main. This is Ryan's personal site: one page, laid out as a wall of tiles for work, projects, film photos, Bean, golf and the Dallas Mavericks.
 
 ## About
 
 Ryan is a senior software engineer living on the US east coast who architects thoughtfully-designed software systems. Outside of work: basketball, film photography, oil pastels, golf (not well), and chilling out with Ryan's dog and wife.
-
-- [About](https://rburke.dev/#about)
 
 ## Experience
 
@@ -63,24 +61,23 @@ B.S. Computer Science, University of Maryland, College Park (December 2020)
 - Tooling: Grafana, Playwright, Claude Code, GitHub Copilot
 - Practices: Microservices, event-driven architecture, distributed systems, resilience patterns, REST API design, CI/CD
 
-- [Experience](https://rburke.dev/#experience)
 - [Resume (PDF)](https://rburke.dev/RyanBurkeResume.pdf)
 
 ## Bean
 
-Bean is Ryan's dog, a gray-and-tan french bulldog. This section shows only an interactive 3D voxel model of Bean, built from his original pixel-art sprite. He turns his head to look at the viewer, breathes and wags his tail. Drag sideways to rotate him.
+Bean is Ryan's dog, a gray-and-tan french bulldog. His tile shows a 3D voxel model of him, built from his original pixel-art sprite. He turns his head to follow the cursor, breathes and wags his tail.
 
 - [Bean](https://rburke.dev/#bean)
 
 ## Film
 
-Ryan shoots film. The site shows Ryan's film photos in two columns (the first eight, with a button to see them all), with each wide photo on a row of its own (on phones, a row that drifts sideways and can be dragged to browse), including portraits, a couple's shoot, an engagement shoot on the Brooklyn Bridge and in the rain in the West Village, a paddleboarder at sunset, a summer evening at a park pond, and travel shots from Arizona, France, Madrid, Sevilla, the Greek island of Paros, and a sunset swim in La Romana. Tapping a photo flips it over to show its title and the camera and film it was shot on (for example a Bronica SQ-A with Portra 800, a Fuji GA645zi, a Nikon L35AF, or an Olympus XA).
+Ryan shoots film. All of Ryan's film photos on the site are on the wall, including portraits, a couple's shoot, an engagement shoot on the Brooklyn Bridge and in the rain in the West Village, a paddleboarder at sunset, a summer evening at a park pond, and travel shots from Arizona, France, Madrid, Sevilla, the Greek island of Paros, and a sunset swim in La Romana. Clicking a photo flips it over to show its title and the camera and film it was shot on (for example a Bronica SQ-A with Portra 800, a Fuji GA645zi, a Nikon L35AF, or an Olympus XA).
 
 - [Film](https://rburke.dev/#photography)
 
 ## Golf
 
-Ryan's personal-best golf rounds, each one breaking the last. The current best is 93, shot on July 15, 2026 at Laytonsville (par 71): 45 on the front nine and 48 on the back. The site shows its hole-by-hole scorecard: front 5, 4, 5, 7, 3, 6, 4, 6, 5; back 6, 6, 5, 4, 5, 6, 5, 4, 7. Earlier personal bests: 96 at Laytonsville (April 19, 2026), 100 at Needwood (March 8, 2026), 108 at Northwest Park (January 12, 2026), 111 at Fairway Hills (October 26, 2025), and 119 at Needwood (August 29, 2025).
+Ryan's best round of golf is a 93, shot on July 15, 2026 at Laytonsville (par 71): 45 on the front nine and 48 on the back. Clicking the 93 opens its hole-by-hole scorecard: front 5, 4, 5, 7, 3, 6, 4, 6, 5; back 6, 6, 5, 4, 5, 6, 5, 4, 7.
 
 - [Golf](https://rburke.dev/#golf)
 
