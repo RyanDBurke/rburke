@@ -18,8 +18,7 @@ const links = [
         <p class="place">Washington, DC</p>
       </div>
     </div>
-    <!-- Keeps "Golfer" from sitting alone on a line. -->
-    <p class="tagline">Engineer, <span class="together">Painter, Golfer,</span> Photographer, and <span class="together">NBA-enthusiast.</span></p>
+    <p class="tagline">Software<br>Basketball<br>Oil Pastels<br>Golf &amp; Film</p>
     <nav aria-label="Contact">
       <!-- Email opens the visitor's mail app, so only the other two get a new tab. -->
       <a
@@ -85,7 +84,7 @@ h1 {
 
 .tagline {
   margin: 0;
-  font-size: clamp(22px, 10.4cqw, 44px);
+  font-size: clamp(32px, 15cqw, 64px);
   line-height: 1.14;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -112,6 +111,6 @@ nav a:hover { background: #333333; }
 nav a:focus-visible { outline-color: #0c0c0c; }
 
 @media (max-width: 767px) {
-  .tagline { font-size: 28px; }
+  .tagline { font-size: 38px; }
 }
 </style>
