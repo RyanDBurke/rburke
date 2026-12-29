@@ -1,44 +1,27 @@
 <script setup lang="ts">
 // The whole site is one wall of tiles. On a computer it's two halves side by side, each a stack of
 // two-column blocks and big photos; on a phone the same tiles are placed by name (see wall.css).
-import { ref } from 'vue'
 import { useHead } from '@unhead/vue'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import BeanTile from './components/BeanTile.vue'
 import DealerTile from './components/DealerTile.vue'
 import GenomeTile from './components/GenomeTile.vue'
+import GolfTile from './components/GolfTile.vue'
 import InfoTile from './components/InfoTile.vue'
 import MarylandTile from './components/MarylandTile.vue'
 import MavsTile from './components/MavsTile.vue'
 import PhotoTile from './components/PhotoTile.vue'
-import ScorecardDialog from './components/ScorecardDialog.vue'
 import SiteFooter from './components/SiteFooter.vue'
-import { best, sum } from './golf'
-import { photo, type PhotoId } from './photos'
+import VanGoghTile from './components/VanGoghTile.vue'
+import VideoTile from './components/VideoTile.vue'
+import WatchTile from './components/WatchTile.vue'
+import { photo } from './photos'
 
 // Fetch the font right away instead of waiting for the stylesheet to ask for it. (Same hashed file
 // the stylesheet uses.)
 useHead({
   link: [{ rel: 'preload', href: interLatin, as: 'font', type: 'font/woff2', crossorigin: '' }],
 })
-
-const scorecard = ref<InstanceType<typeof ScorecardDialog>>()
-
-// The rows of four photos under the tiles, above and below the row of three larger ones. Phones show
-// all of these two at a time, with the larger ones across the whole screen, in the order `phone`
-// gives. Sevilla and the Mavericks tile (0) and the film sheet (1) join in there too (see wall.css).
-const rowAbove: { id: PhotoId; phone: number }[] = [
-  { id: 'vine', phone: 2 },
-  { id: 'joel-sittin-2', phone: 2 },
-  { id: 'abuelita', phone: 4 },
-  { id: 'arizona-title-card', phone: 4 },
-]
-const rowBelow: { id: PhotoId; phone: number }[] = [
-  { id: 'brandon-4x5', phone: 6 },
-  { id: 'france-feet', phone: 6 },
-  { id: 'giustis', phone: 8 },
-  { id: 'solo-sitting', phone: 8 },
-]
 </script>
 
 <template>
@@ -60,13 +43,11 @@ const rowBelow: { id: PhotoId; phone: number }[] = [
               <MavsTile class="at-mavs" />
             </div>
           </div>
+          <WatchTile id="watch" class="at-watch" />
           <PhotoTile class="tall at-paros" feature :photo="photo('cari-paros')" />
           <div class="columns">
             <div class="column">
-              <button id="golf" type="button" class="tile golf at-golf" aria-haspopup="dialog" @click="scorecard?.open()">
-                <span>Best round, {{ best.date.replace(/ \d+,/, '') }}</span>
-                <span><span class="score">{{ best.score }}</span> {{ best.course }}<template v-if="best.card">, par {{ sum(best.card.pars) }}</template></span>
-              </button>
+              <GolfTile id="golf" class="at-golf" />
               <PhotoTile class="at-madrid" :photo="photo('madrid')" />
             </div>
             <div class="column">
@@ -84,10 +65,18 @@ const rowBelow: { id: PhotoId; phone: number }[] = [
                 <span><span class="big">Tray Young</span> NBA scores in your Windows tray</span>
               </a>
               <PhotoTile class="at-fountain" :photo="photo('fountain')" />
+              <BeanTile id="bean" class="at-bean" />
             </div>
             <div class="column">
-              <PhotoTile class="at-hands" :photo="photo('iloveyouimsorry')" />
-              <BeanTile id="bean" class="at-bean" />
+              <VideoTile
+                class="at-portugal"
+                src="/videos/portugal.mp4"
+                poster="/videos/portugal.webp"
+                title="Portugal"
+                about="Sunset on the Tagus"
+                alt="A small boat on the Tagus at sunset, with the Cristo Rei statue on the hill behind it"
+              />
+              <PhotoTile class="at-hands" larger :photo="photo('iloveyouimsorry')" />
             </div>
           </div>
           <PhotoTile class="at-village" feature :photo="photo('west-village-2')" />
@@ -97,18 +86,33 @@ const rowBelow: { id: PhotoId; phone: number }[] = [
           </div>
         </div>
       </main>
-      <section class="rest" aria-label="More photos">
-        <PhotoTile v-for="p in rowAbove" :key="p.id" :photo="photo(p.id)" :style="{ '--phone-order': p.phone }" />
-        <PhotoTile larger :photo="photo('paros')" style="--phone-order: 3" />
-        <div class="stack">
-          <PhotoTile larger :photo="photo('brookside')" style="--phone-order: 5" />
-          <GenomeTile class="at-genome" style="--phone-order: 5" />
+      <!-- Rows of photos and paintings. Phones show the small ones two at a time and the larger ones
+           across the whole screen, in the order --phone-order gives. Sevilla and the
+           Mavericks tile (0) and the film sheet (1) join in there too (see wall.css). -->
+      <section class="rest" aria-label="More photos and oil pastels">
+        <div class="row">
+          <PhotoTile :photo="photo('vine')" style="--phone-order: 2" />
+          <PhotoTile :photo="photo('joel-sittin-2')" style="--phone-order: 2" />
+          <VanGoghTile id="van-gogh" style="--phone-order: 4" />
+          <PhotoTile :photo="photo('abuelita')" style="--phone-order: 4" />
+          <PhotoTile :photo="photo('arizona-title-card')" style="--phone-order: 4" />
         </div>
-        <PhotoTile larger :photo="photo('dami')" style="--phone-order: 7" />
-        <PhotoTile v-for="p in rowBelow" :key="p.id" :photo="photo(p.id)" :style="{ '--phone-order': p.phone }" />
+        <div class="row">
+          <PhotoTile larger :photo="photo('paros')" style="--phone-order: 3" />
+          <div class="stack">
+            <PhotoTile larger :photo="photo('brookside')" style="--phone-order: 5" />
+            <GenomeTile class="at-genome" style="--phone-order: 5" />
+          </div>
+          <PhotoTile larger :photo="photo('dami')" style="--phone-order: 7" />
+        </div>
+        <div class="row">
+          <PhotoTile :photo="photo('brandon-4x5')" style="--phone-order: 6" />
+          <PhotoTile :photo="photo('france-feet')" style="--phone-order: 6" />
+          <PhotoTile :photo="photo('giustis')" style="--phone-order: 8" />
+          <PhotoTile :photo="photo('solo-sitting')" style="--phone-order: 8" />
+        </div>
       </section>
     </div>
     <SiteFooter />
   </div>
-  <ScorecardDialog ref="scorecard" />
 </template>

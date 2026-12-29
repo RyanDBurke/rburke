@@ -72,15 +72,25 @@ main {
 /* A side of a tile that turns over fills it. */
 .flip .tile { height: 100%; aspect-ratio: auto; }
 
+/* The title on the back of one gets its own line. */
+.flip .title { display: block; }
+
 .photo { aspect-ratio: 4 / 5; }
 
-/* The big ones also take up the few pixels that would leave one half shorter than the other. */
-.photo.feature { flex: 1 0 auto; aspect-ratio: 705 / 678; }
-.photo.feature.tall { aspect-ratio: 705 / 800; }
+/* Best round of golf. */
+.at-golf { aspect-ratio: 1; }
 
-a.tile, .flip, button.tile { transition: filter 0.2s ease; }
-a.tile:hover, .flip:hover, button.tile:hover { filter: brightness(1.1); }
-button.tile { cursor: pointer; }
+/* The wide oil pastel, over the big photo of Paros. */
+.at-watch { flex: none; aspect-ratio: 2.6; }
+
+/* The big ones also grow to fill whatever would leave one half shorter than the other. */
+.photo.feature { flex: 1 0 auto; aspect-ratio: 705 / 620; }
+
+/* The Portugal video is about as tall as it was filmed, and fills its column. */
+.at-portugal { flex: 1 0 auto; aspect-ratio: 9 / 16; }
+
+a.tile, .flip { transition: filter 0.2s ease; }
+a.tile:hover, .flip:hover { filter: brightness(1.1); }
 
 .big {
   display: block;
@@ -125,44 +135,23 @@ button.tile { cursor: pointer; }
 .tray img { position: absolute; right: -14%; top: -14%; width: 78%; height: auto; }
 .tray > span { position: relative; }
 
-.golf { background: #1f6b45; color: #ffffff; }
-.golf .score { display: block; margin-bottom: 14px; font-size: 43cqw; line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
-
-/* Rows of four, or of three for the larger ones. A short last row stretches to fill the width. */
+/* Rows of small photos, or of three larger ones, each as wide as the page. */
 .rest {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 10px;
   margin-top: 10px;
 }
 
-.rest .photo { flex: 1 1 22%; width: auto; }
-.rest .photo.larger, .rest .stack { flex-basis: 30%; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1 1 0; min-width: 0; width: auto; }
+
+/* As tall as the photos beside it, and square. */
+.row > .van-gogh { flex-grow: 1.25; }
 
 /* Brookside with Genome Variant under it, as tall as the photos beside them. */
-.rest .stack { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.rest .stack { display: flex; flex-direction: column; gap: 10px; }
 .rest .stack .photo { flex: none; width: 100%; aspect-ratio: 5 / 4; }
-
-/* The round close button on the scorecard. */
-.round-button {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.55);
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.round-button:hover { background: rgb(0 0 0 / 0.8); }
-.round-button path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* The page behind the scorecard holds still. */
-html:has(dialog[open]) { overflow: hidden; }
 
 /* Phones: two columns, with every tile placed by name. Pairs of tiles of different heights share
    three rows, so a square over a tall photo ends level with a tall tile over a square. */
@@ -181,7 +170,7 @@ html:has(dialog[open]) { overflow: hidden; }
     gap: 8px;
   }
 
-  main, .half, .columns, .column, .rest, .rest .stack { display: contents; }
+  main, .half, .columns, .column, .rest, .row, .rest .stack { display: contents; }
 
   .at-info { grid-area: 1 / 1 / 2 / 3; }
   .at-dealeron { grid-area: 2 / 1 / 3 / 3; }
@@ -193,11 +182,13 @@ html:has(dialog[open]) { overflow: hidden; }
   .at-fountain { grid-area: 7 / 1 / 9 / 2; }
   .at-maryland { grid-area: 9 / 1; }
   .at-bean { grid-area: 7 / 2; }
-  .at-hands { grid-area: 8 / 2 / 10 / 3; }
-  .at-paros { grid-area: 10 / 1 / 11 / 3; }
-  .at-madrid { grid-area: 11 / 1; }
-  .at-paddleboard { grid-area: 11 / 2; }
-  .at-village { grid-area: 12 / 1 / 13 / 3; }
+  .at-portugal { grid-area: 8 / 2 / 10 / 3; aspect-ratio: 4 / 5; }
+  .at-hands { grid-area: 10 / 1 / 11 / 3; aspect-ratio: 5 / 4; }
+  .at-watch { grid-area: 11 / 1 / 12 / 3; }
+  .at-paros { grid-area: 12 / 1 / 13 / 3; }
+  .at-madrid { grid-area: 13 / 1; }
+  .at-paddleboard { grid-area: 13 / 2; }
+  .at-village { grid-area: 14 / 1 / 15 / 3; }
   /* The rest fill in below, two to a row. */
   .at-sevilla, .at-mavs { order: 0; }
   .at-mavs { aspect-ratio: 4 / 5; }
@@ -206,7 +197,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .tile { gap: 8px; padding: 14px; font-size: 13px; line-height: 1.4; }
   .big { font-size: clamp(16px, 12.2cqw, 30px); line-height: 1.2; }
 
-  .tile.info { gap: 22px; padding: 16px; aspect-ratio: auto; }
+  .flip.at-info { height: 350px; aspect-ratio: auto; }
+  .tile.info { gap: 22px; padding: 16px; }
 
   .flip.at-dealeron { aspect-ratio: 374 / 382; }
   .tile.dealeron { gap: 18px; padding-bottom: 0; }
@@ -219,17 +211,15 @@ html:has(dialog[open]) { overflow: hidden; }
   .blip .big { font-size: clamp(16px, 12.2cqw, 30px); }
   .blip > span { font-size: 14px; line-height: 1.3; }
   .tray img { width: 62%; }
-  .golf .score { margin-bottom: 8px; font-size: 54cqw; }
-  /* Very narrow phones, where "Best round" takes two lines. */
-  @container (max-width: 135px) { .golf > span { font-size: 11px; } .golf .score { font-size: 40cqw; } }
 
   .photo.feature { aspect-ratio: 5 / 4; }
   .photo.feature.tall { aspect-ratio: 4 / 5; }
 
-  .rest .photo, .at-genome { width: 100%; order: var(--phone-order); }
-  .rest .photo.larger, .at-genome { grid-column: 1 / 3; }
+  .rest .photo, .rest .van-gogh, .at-genome { width: 100%; order: var(--phone-order); }
+  .rest .van-gogh { aspect-ratio: 2; }
+  .rest .photo.larger, .rest .van-gogh, .at-genome { grid-column: 1 / 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a.tile, .flip, button.tile { transition: none; }
+  a.tile, .flip { transition: none; }
 }

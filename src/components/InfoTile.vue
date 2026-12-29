@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { EMAIL, GITHUB, LINKEDIN } from '../links'
+import profile from '../assets/profile.jpg?w=800&format=webp'
+import profileSrcset from '../assets/profile.jpg?w=480;800;1200&format=webp&as=srcset'
+import FlipTile from './FlipTile.vue'
 
 // GitHub's and LinkedIn's logos are filled shapes. Email's envelope is drawn with lines instead.
 const links = [
@@ -10,33 +13,49 @@ const links = [
 </script>
 
 <template>
-  <header class="tile info">
-    <div class="name">
-      <span class="face"><img src="/images/me.webp" alt="" width="127" height="160"></span>
-      <div>
-        <h1>Ryan Burke</h1>
-        <p class="place">Washington, DC</p>
-      </div>
-    </div>
-    <p class="tagline">Software<br>Basketball<br>Oil Pastels<br>Golf &amp; Film</p>
-    <nav aria-label="Contact">
-      <!-- Email opens the visitor's mail app, so only the other two get a new tab. -->
-      <a
-        v-for="link in links"
-        :key="link.label"
-        :href="link.href"
-        :target="link.path ? '_blank' : undefined"
-        rel="me noopener"
-        :aria-label="link.label"
-        :title="link.label"
+  <FlipTile label="Photo of Ryan">
+    <template #front>
+      <header class="tile info">
+        <div class="name">
+          <span class="avatar"><img src="/images/me.webp" alt="" width="127" height="160"></span>
+          <div>
+            <h1>Ryan Burke</h1>
+            <p class="place">Washington, DC</p>
+          </div>
+        </div>
+        <p class="tagline">Software<br>Basketball<br>Oil Pastels<br>Golf &amp; Film</p>
+        <nav aria-label="Contact">
+          <!-- Email opens the visitor's mail app, so only the other two get a new tab. -->
+          <a
+            v-for="link in links"
+            :key="link.label"
+            :href="link.href"
+            :target="link.path ? '_blank' : undefined"
+            rel="me noopener"
+            :aria-label="link.label"
+            :title="link.label"
+            @click.stop
+          >
+            <svg v-if="!link.path" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 5H21.5V19H2.5ZM2.5 5.5L12 13L21.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="link.path" /></svg>
+          </a>
+        </nav>
+      </header>
+    </template>
+    <template #back>
+      <img
+        class="profile"
+        fetchpriority="low"
+        decoding="async"
+        sizes="(max-width: 767px) 100vw, (max-width: 1110px) 50vw, 25vw"
+        alt="Ryan in the Praça do Comércio in Lisbon at sunset"
+        :srcset="profileSrcset"
+        :src="profile"
       >
-        <svg v-if="!link.path" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M2.5 5H21.5V19H2.5ZM2.5 5.5L12 13L21.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-        </svg>
-        <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="link.path" /></svg>
-      </a>
-    </nav>
-  </header>
+    </template>
+  </FlipTile>
 </template>
 
 <style scoped>
@@ -51,7 +70,7 @@ const links = [
   gap: 12px;
 }
 
-.face {
+.avatar {
   flex: none;
   display: flex;
   justify-content: center;
@@ -62,7 +81,7 @@ const links = [
   overflow: hidden;
 }
 
-.face img {
+.avatar img {
   width: 36px;
   height: 46px;
   margin-top: 3px;
@@ -88,6 +107,14 @@ h1 {
   line-height: 1.14;
   font-weight: 600;
   letter-spacing: -0.025em;
+}
+
+.profile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 85%; /* keeps Ryan's shoes in when the tile is short */
 }
 
 nav {

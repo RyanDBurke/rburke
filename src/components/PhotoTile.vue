@@ -3,6 +3,7 @@
 // again flips it back.
 import { ref } from 'vue'
 import type { Photo } from '../photos'
+import FitText from './FitText.vue'
 import FlipTile from './FlipTile.vue'
 
 const { photo, feature = false, larger = false, eager = false } = defineProps<{
@@ -44,11 +45,8 @@ const backNeeded = ref(false)
     <!-- The same photo, blurred and darkened, behind the words. -->
     <template #back>
       <img v-if="backNeeded" class="blurred" :src="photo.thumb" alt="" decoding="async">
-      <span class="info">
-        <span class="words">
-          <span class="big">{{ photo.title }}</span>
-          {{ photo.camera }} with {{ photo.film }}
-        </span>
+      <span class="tile">
+        <FitText><span class="title">{{ photo.title }}</span> {{ photo.camera }} with {{ photo.film }}</FitText>
       </span>
     </template>
   </FlipTile>
@@ -69,18 +67,6 @@ img {
   transform: scale(1.15); /* hides the blur's soft edges */
 }
 
-.info {
-  position: absolute;
-  inset: 0;
-  container-type: inline-size;
-}
-
-.words {
-  position: absolute;
-  inset: auto 20px 20px;
-}
-
-@media (max-width: 767px) {
-  .words { inset: auto 14px 14px; font-size: 13px; line-height: 1.4; }
-}
+/* The yellow of Kodak's film boxes. */
+.title { color: #ffc72c; }
 </style>
