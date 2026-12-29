@@ -7,6 +7,7 @@ import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal
 import BeanTile from './components/BeanTile.vue'
 import DealerPhone from './components/DealerPhone.vue'
 import InfoTile from './components/InfoTile.vue'
+import MarylandTile from './components/MarylandTile.vue'
 import MavsTile from './components/MavsTile.vue'
 import PhotoTile from './components/PhotoTile.vue'
 import ScorecardDialog from './components/ScorecardDialog.vue'
@@ -22,17 +23,16 @@ useHead({
 
 const scorecard = ref<InstanceType<typeof ScorecardDialog>>()
 
-// The photos in rows under the tiles: four, then three larger ones, then four. Phones show them two
-// at a time, with the larger ones across the whole screen, in the order `phone` gives. Sevilla and
-// the Mavericks tile (0) and the film sheet (1) join in there too (see wall.css).
-const rows: { id: PhotoId; phone: number; larger?: boolean }[] = [
+// The rows of four photos under the tiles, above and below the row of three larger ones. Phones show
+// all of these two at a time, with the larger ones across the whole screen, in the order `phone`
+// gives. Sevilla and the Mavericks tile (0) and the film sheet (1) join in there too (see wall.css).
+const rowAbove: { id: PhotoId; phone: number }[] = [
   { id: 'vine', phone: 2 },
   { id: 'joel-sittin-2', phone: 2 },
   { id: 'abuelita', phone: 4 },
   { id: 'arizona-title-card', phone: 4 },
-  { id: 'paros', phone: 3, larger: true },
-  { id: 'brookside', phone: 5, larger: true },
-  { id: 'dami', phone: 7, larger: true },
+]
+const rowBelow: { id: PhotoId; phone: number }[] = [
   { id: 'brandon-4x5', phone: 6 },
   { id: 'france-feet', phone: 6 },
   { id: 'giustis', phone: 8 },
@@ -119,13 +119,14 @@ const rows: { id: PhotoId; phone: number; larger?: boolean }[] = [
         </div>
       </main>
       <section class="rest" aria-label="More photos">
-        <PhotoTile
-          v-for="row in rows"
-          :key="row.id"
-          :photo="photo(row.id)"
-          :larger="row.larger"
-          :style="{ '--phone-order': row.phone }"
-        />
+        <PhotoTile v-for="p in rowAbove" :key="p.id" :photo="photo(p.id)" :style="{ '--phone-order': p.phone }" />
+        <PhotoTile larger :photo="photo('paros')" style="--phone-order: 3" />
+        <div class="stack">
+          <PhotoTile larger :photo="photo('brookside')" style="--phone-order: 5" />
+          <MarylandTile style="--phone-order: 5" />
+        </div>
+        <PhotoTile larger :photo="photo('dami')" style="--phone-order: 7" />
+        <PhotoTile v-for="p in rowBelow" :key="p.id" :photo="photo(p.id)" :style="{ '--phone-order': p.phone }" />
       </section>
     </div>
     <SiteFooter />

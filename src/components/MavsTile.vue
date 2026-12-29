@@ -37,6 +37,7 @@ import FlipTile from './FlipTile.vue'
 .front { background: #00285e; }
 .quote { justify-content: flex-end; background: #0064b1; }
 
+.front .big { text-align: center; }
 .big { margin: 0; font-size: clamp(18px, 13.5cqw, 42px); }
 .quote .big { font-size: clamp(14px, 10.5cqw, 34px); line-height: 1.15; }
 
