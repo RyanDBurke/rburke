@@ -2,7 +2,7 @@
 // shows them (about 2-3x their largest on-screen size, for sharp high-DPI screens).
 // The original PNGs stay as the sources; the page loads the .webp files.
 // Run `npm run images` after adding or redrawing one, and add new ones to the list below.
-// (The film photos don't need this: Vite resizes them at build time, see PhotographySection.vue.)
+// (The film photos don't need this: Vite resizes them at build time, see src/photos.ts.)
 import sharp from 'sharp'
 
 // [source, output height in px, options]
