@@ -66,11 +66,11 @@ const jobs: Job[] = [
     // Made in the showcase project, like Blip's. The /tray-young page (tray-young.html) shows the same files.
     clips: [
       {
-        video: '/videos/tray-young-showcase-desktop.mp4',
-        still: '/videos/tray-young-showcase-desktop.webp',
-        mobileVideo: '/videos/tray-young-showcase-mobile.mp4',
-        mobileStill: '/videos/tray-young-showcase-mobile.webp',
-        alt: "A right-click on the basketball in the Windows tray opens a grid of all 30 NBA teams. Dallas is picked, so its live game moves to the top of the day's scores, with a star. A click on Tomorrow shows the next day's tip-off times.",
+        video: '/videos/tray-young-showcase-desktop.mp4?v=2',
+        still: '/videos/tray-young-showcase-desktop.webp?v=2',
+        mobileVideo: '/videos/tray-young-showcase-mobile.mp4?v=2',
+        mobileStill: '/videos/tray-young-showcase-mobile.webp?v=2',
+        alt: "A right-click on the basketball in the Windows tray opens a grid of all 30 NBA teams. Dallas is picked, so its live game moves to the top of the day's scores, with a star. A click on Yesterday shows its final scores, and a click on Tomorrow shows the next day's tip-off times.",
         label: 'Tray Young in the Windows tray',
       },
     ],
