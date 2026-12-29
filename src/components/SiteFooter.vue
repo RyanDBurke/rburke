@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { copied, copyEmail } from '../copyEmail'
 import { EMAIL, GITHUB, LINKEDIN } from '../links'
 </script>
 
 <template>
   <footer>
-    <a :href="EMAIL">Contact</a>
+    <a class="contact" :class="{ copied }" :href="EMAIL" title="Copy my email address" @click="copyEmail">
+      <span>Contact</span>
+      <span>Copied!</span>
+    </a>
     <img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async">
     <a :href="GITHUB" target="_blank" rel="me noopener">GitHub</a>
     <img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async">
@@ -30,6 +34,12 @@ a {
   color: #f2f2f2;
   text-decoration: none;
 }
+
+/* Both words share one spot, so the other links don't move when they swap. */
+.contact { display: grid; }
+.contact span { grid-area: 1 / 1; text-align: center; }
+.contact.copied { color: #5fd08a; }
+.contact:not(.copied) span:last-child, .contact.copied span:first-child { visibility: hidden; }
 
 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 

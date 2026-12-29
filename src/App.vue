@@ -4,6 +4,7 @@
 import { useHead } from '@unhead/vue'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import BeanTile from './components/BeanTile.vue'
+import CopyNotice from './components/CopyNotice.vue'
 import DealerTile from './components/DealerTile.vue'
 import GenomeTile from './components/GenomeTile.vue'
 import GolfTile from './components/GolfTile.vue'
@@ -114,5 +115,6 @@ useHead({
       </section>
     </div>
     <SiteFooter />
+    <CopyNotice />
   </div>
 </template>
