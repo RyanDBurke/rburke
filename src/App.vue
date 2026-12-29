@@ -6,6 +6,7 @@ import { useHead } from '@unhead/vue'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import BeanTile from './components/BeanTile.vue'
 import DealerPhone from './components/DealerPhone.vue'
+import GenomeTile from './components/GenomeTile.vue'
 import InfoTile from './components/InfoTile.vue'
 import MarylandTile from './components/MarylandTile.vue'
 import MavsTile from './components/MavsTile.vue'
@@ -76,23 +77,7 @@ const rowBelow: { id: PhotoId; phone: number }[] = [
             </div>
             <div class="column">
               <PhotoTile class="at-paddleboard" :photo="photo('paddleboard')" />
-              <a class="tile genome at-genome" href="https://github.com/RyanDBurke/coronavirus-genome-variant" target="_blank" rel="noopener">
-                <!-- Sequencing reads lined up under a genome. The white letters are where they differ. -->
-                <svg viewBox="0 0 280 150" fill="#2a0a18" aria-hidden="true">
-                  <rect x="0" y="4" width="280" height="12" rx="2" opacity=".35" />
-                  <rect x="0" y="34" width="150" height="12" rx="2" />
-                  <rect x="40" y="54" width="130" height="12" rx="2" />
-                  <rect x="96" y="54" width="14" height="12" fill="#ffffff" />
-                  <rect x="96" y="74" width="150" height="12" rx="2" />
-                  <rect x="96" y="74" width="14" height="12" fill="#ffffff" />
-                  <rect x="20" y="94" width="120" height="12" rx="2" />
-                  <rect x="96" y="94" width="14" height="12" fill="#ffffff" />
-                  <rect x="130" y="114" width="150" height="12" rx="2" />
-                  <rect x="60" y="134" width="140" height="12" rx="2" />
-                  <rect x="96" y="134" width="14" height="12" fill="#ffffff" />
-                </svg>
-                <span><span class="big">Genome Variant</span> Finds where <span class="together">SARS-CoV-2</span> samples differ</span>
-              </a>
+              <MarylandTile class="at-maryland" />
             </div>
           </div>
         </div>
@@ -123,7 +108,7 @@ const rowBelow: { id: PhotoId; phone: number }[] = [
         <PhotoTile larger :photo="photo('paros')" style="--phone-order: 3" />
         <div class="stack">
           <PhotoTile larger :photo="photo('brookside')" style="--phone-order: 5" />
-          <MarylandTile style="--phone-order: 5" />
+          <GenomeTile class="at-genome" style="--phone-order: 5" />
         </div>
         <PhotoTile larger :photo="photo('dami')" style="--phone-order: 7" />
         <PhotoTile v-for="p in rowBelow" :key="p.id" :photo="photo(p.id)" :style="{ '--phone-order': p.phone }" />

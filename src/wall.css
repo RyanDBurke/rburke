@@ -125,9 +125,6 @@ button.tile { cursor: pointer; }
 .golf { background: #1f6b45; color: #ffffff; }
 .golf .score { display: block; margin-bottom: 14px; font-size: 43cqw; line-height: 0.9; font-weight: 600; letter-spacing: -0.05em; }
 
-.genome { background: #ff8db4; color: #2a0a18; }
-.genome svg { display: block; width: 100%; height: auto; }
-
 /* Rows of four, or of three for the larger ones. A short last row stretches to fill the width. */
 .rest {
   display: flex;
@@ -139,7 +136,7 @@ button.tile { cursor: pointer; }
 .rest .photo { flex: 1 1 22%; width: auto; }
 .rest .photo.larger, .rest .stack { flex-basis: 30%; }
 
-/* Brookside with the University of Maryland under it, as tall as the photos beside them. */
+/* Brookside with Genome Variant under it, as tall as the photos beside them. */
 .rest .stack { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .rest .stack .photo { flex: none; width: 100%; aspect-ratio: 5 / 4; }
 
@@ -191,7 +188,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .at-golf { grid-area: 5 / 2; }
   .at-romana { grid-area: 6 / 1 / 7 / 3; }
   .at-fountain { grid-area: 7 / 1 / 9 / 2; }
-  .at-genome { grid-area: 9 / 1; }
+  .at-maryland { grid-area: 9 / 1; }
   .at-bean { grid-area: 7 / 2; }
   .at-hands { grid-area: 8 / 2 / 10 / 3; }
   .at-paros { grid-area: 10 / 1 / 11 / 3; }
@@ -221,13 +218,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .golf .score { margin-bottom: 8px; font-size: 54cqw; }
   /* Very narrow phones, where "Best round" takes two lines. */
   @container (max-width: 135px) { .golf > span { font-size: 11px; } .golf .score { font-size: 40cqw; } }
-  .genome svg { width: 84%; }
 
   .photo.feature { aspect-ratio: 5 / 4; }
   .photo.feature.tall { aspect-ratio: 4 / 5; }
 
-  .rest .photo, .at-maryland { width: 100%; order: var(--phone-order); }
-  .rest .photo.larger, .at-maryland { grid-column: 1 / 3; }
+  .rest .photo, .at-genome { width: 100%; order: var(--phone-order); }
+  .rest .photo.larger, .at-genome { grid-column: 1 / 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
