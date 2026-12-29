@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// The front of the Mavericks tile: their next game, or the score, over a faint logo. Just their name
-// when there's no game to show.
+// The front of the Mavericks tile: their next game, or the score. Just their name when there's no game
+// to show.
 import { computed } from 'vue'
 import { gameTime, type MavsGame } from '../mavs'
 
@@ -16,8 +16,14 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <span class="front">
-    <img class="logo" src="/images/mavs.webp" alt="" width="500" height="500" loading="lazy" decoding="async">
+  <span class="front" :class="{ playing: rows.length }">
+    <!-- Cooper Flagg's number 32. -->
+    <svg viewBox="13 3 94 124" aria-hidden="true">
+      <path class="jersey" d="M34 5H46Q60 34 74 5H86Q84 36 105 45V125H15V45Q36 36 34 5Z" />
+      <path class="trim" d="M46 5Q60 34 74 5M34 5Q36 36 15 45M86 5Q84 36 105 45M15 117H105" />
+      <text x="60" y="57" font-size="14" letter-spacing="1">DALLAS</text>
+      <text x="60" y="104" font-size="48" letter-spacing="-2">32</text>
+    </svg>
     <template v-if="rows.length && game && game.state !== 'next'">
       <span class="status"><i v-if="game.state === 'live'" class="dot" />{{ game.status }}</span>
       <span class="score">
@@ -28,7 +34,8 @@ const rows = computed(() => {
     </template>
     <span v-else class="next">
       <template v-if="game?.state === 'next'">
-        <span class="big">Mavs {{ game.home ? 'vs' : 'at' }}<br>{{ game.opponent }}</span>
+        <span class="mavs">Mavs</span>
+        <span class="versus">{{ game.home ? 'vs' : 'at' }} {{ game.opponent }}</span>
         <span class="when">
           <span>{{ gameTime(game.tipoff, game.timeKnown) }}</span>
           <span v-if="game.network"><img class="star" src="/images/star.webp" alt="" width="151" height="120">{{ game.network }}</span>
@@ -50,32 +57,50 @@ const rows = computed(() => {
   background: #00285e;
 }
 
-/* Bigger than the tile, so it runs off the edges. */
-.logo {
+/* In the corner, smaller while they play to make room for the score. */
+svg {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: auto;
-  height: 135%;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  opacity: 0.17;
+  top: 20px;
+  right: 20px;
+  width: 36cqw;
 }
 
-.status, .score, .next { position: relative; }
+.playing svg { width: 19cqw; }
+
+.jersey { fill: #0064b1; }
+.trim { fill: none; stroke: #c4ced4; stroke-width: 4; }
+text { fill: #ffffff; font-weight: 700; text-anchor: middle; }
+
+.next { position: relative; }
 .score, .next { margin-top: auto; }
 
 .big { margin: 0; font-size: clamp(18px, 13.5cqw, 42px); }
+
+.mavs {
+  display: block;
+  font-size: clamp(30px, 23cqw, 72px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.versus {
+  display: block;
+  margin-top: 0.25em;
+  font-size: clamp(14px, 8.6cqw, 27px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: #b3c4da;
+}
 
 .when {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.4em;
-  margin-top: 0.2em;
   white-space: nowrap;
   font-size: clamp(12px, 6.4cqw, 20px);
   line-height: 1.35;
-  color: #d5dde3;
+  color: #b3c4da;
 }
 
 .star {
@@ -122,6 +147,7 @@ const rows = computed(() => {
 
 @media (max-width: 767px) {
   .front { padding: 14px; }
+  svg { top: 14px; right: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
