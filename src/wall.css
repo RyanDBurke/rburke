@@ -182,8 +182,8 @@ a.tile:hover, .flip:hover { filter: brightness(1.1); }
   .at-fountain { grid-area: 7 / 1 / 9 / 2; }
   .at-maryland { grid-area: 9 / 1; }
   .at-bean { grid-area: 7 / 2; }
-  .at-portugal { grid-area: 8 / 2 / 10 / 3; aspect-ratio: 4 / 5; }
-  .at-hands { grid-area: 10 / 1 / 11 / 3; aspect-ratio: 5 / 4; }
+  .at-hands { grid-area: 8 / 2 / 10 / 3; }
+  .at-portugal { grid-area: 10 / 1 / 11 / 3; aspect-ratio: 4 / 5; }
   .at-watch { grid-area: 11 / 1 / 12 / 3; }
   .at-paros { grid-area: 12 / 1 / 13 / 3; }
   .at-madrid { grid-area: 13 / 1; }
