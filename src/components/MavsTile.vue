@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FitText from './FitText.vue'
 import FlipTile from './FlipTile.vue'
 </script>
 
@@ -17,7 +18,7 @@ import FlipTile from './FlipTile.vue'
       </span>
     </template>
     <template #back>
-      <span class="side quote"><span class="big">Cooper Flagg's ability to finish with his off-hand so early in his career is absurd</span></span>
+      <span class="side quote"><FitText>Cooper Flagg's ability to finish with his off-hand so early in his career is absurd</FitText></span>
     </template>
   </FlipTile>
 </template>
@@ -35,11 +36,10 @@ import FlipTile from './FlipTile.vue'
 }
 
 .front { background: #00285e; }
-.quote { justify-content: flex-end; background: #0064b1; }
+.quote { background: #0064b1; }
 
 .front .big { text-align: center; }
 .big { margin: 0; font-size: clamp(18px, 13.5cqw, 42px); }
-.quote .big { font-size: clamp(14px, 10.5cqw, 34px); line-height: 1.15; }
 
 /* On a computer the tile is short, so the name takes one line and leaves room for the jersey. */
 @media (min-width: 768px) {

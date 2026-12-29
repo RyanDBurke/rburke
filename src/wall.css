@@ -67,7 +67,10 @@ main {
   overflow: hidden;
 }
 
-.tile.portrait { aspect-ratio: 4 / 5; }
+.tile.portrait, .flip.portrait { aspect-ratio: 4 / 5; }
+
+/* A side of a tile that turns over fills it. */
+.flip .tile { height: 100%; aspect-ratio: auto; }
 
 .photo { aspect-ratio: 4 / 5; }
 
@@ -205,7 +208,8 @@ html:has(dialog[open]) { overflow: hidden; }
 
   .tile.info { gap: 22px; padding: 16px; aspect-ratio: auto; }
 
-  .tile.dealeron { gap: 18px; padding-bottom: 0; aspect-ratio: 374 / 382; }
+  .flip.at-dealeron { aspect-ratio: 374 / 382; }
+  .tile.dealeron { gap: 18px; padding-bottom: 0; }
   .dealeron img { width: 160px; margin-bottom: 10px; }
   .dealeron .big { font-size: 26px; line-height: 1.1; }
   .dealeron svg { width: 68%; }

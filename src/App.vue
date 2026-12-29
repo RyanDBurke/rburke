@@ -5,7 +5,7 @@ import { ref } from 'vue'
 import { useHead } from '@unhead/vue'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import BeanTile from './components/BeanTile.vue'
-import DealerPhone from './components/DealerPhone.vue'
+import DealerTile from './components/DealerTile.vue'
 import GenomeTile from './components/GenomeTile.vue'
 import InfoTile from './components/InfoTile.vue'
 import MarylandTile from './components/MarylandTile.vue'
@@ -48,13 +48,7 @@ const rowBelow: { id: PhotoId; phone: number }[] = [
         <div class="half">
           <div class="columns">
             <InfoTile class="portrait at-info" />
-            <a id="experience" class="tile portrait dealeron at-dealeron" href="https://www.dealeron.com/" target="_blank" rel="noopener">
-              <span>
-                <img src="/images/dealeron.webp" alt="DealerOn" width="876" height="150">
-                <span class="big">Software behind 8,000+ automotive dealerships</span>
-              </span>
-              <DealerPhone />
-            </a>
+            <DealerTile id="experience" class="portrait at-dealeron" />
           </div>
           <div class="columns uneven">
             <PhotoTile class="at-sheet" larger :photo="photo('film-sheet')" />

@@ -1,8 +1,8 @@
 <template>
-  <a class="tile maryland" href="https://umd.edu/" target="_blank" rel="noopener">
+  <div class="tile maryland">
     <img src="/images/umd-seal.webp" alt="" width="330" height="330" loading="lazy" decoding="async">
     <span><span class="big">University of Maryland</span> B.S. Computer Science</span>
-  </a>
+  </div>
 </template>
 
 <style scoped>
