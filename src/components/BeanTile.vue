@@ -1,8 +1,10 @@
 <script setup lang="ts">
 // Bean in 3D, turning his head to follow the cursor. A picture of him stands in until the 3D code
-// has loaded, and stays if the browser can't draw 3D.
+// has loaded, and stays if the browser can't draw 3D. Clicking him flips the tile over to his name.
 import { onMounted, onUnmounted, ref } from 'vue'
 import type { setupBeanScene } from '../bean/setupScene'
+import FitText from './FitText.vue'
+import FlipTile from './FlipTile.vue'
 
 const host = ref<HTMLElement>()
 const ready = ref(false)
@@ -32,11 +34,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="tile bean">
-    <div ref="host" class="model" role="img" aria-label="Bean, a gray and tan French bulldog, turning his head to follow the cursor">
-      <img v-show="!ready" src="/images/bean-3d.webp" alt="" loading="lazy" decoding="async" width="840" height="740">
-    </div>
-  </div>
+  <FlipTile>
+    <template #front>
+      <span class="tile bean">
+        <span ref="host" class="model" role="img" aria-label="Bean, a gray and tan French bulldog, turning his head to follow the cursor">
+          <img v-show="!ready" src="/images/bean-3d.webp" alt="" loading="lazy" decoding="async" width="840" height="740">
+        </span>
+      </span>
+    </template>
+    <template #back>
+      <span class="tile name"><FitText>Bean</FitText></span>
+    </template>
+  </FlipTile>
 </template>
 
 <style scoped>
@@ -45,7 +54,10 @@ onUnmounted(() => {
   background: #a685ff;
 }
 
+.name { background: #6b45d6; color: #ffc72c; }
+
 .model {
+  display: block;
   position: relative;
   flex: none;
   width: 98%;

@@ -77,8 +77,8 @@ main {
 
 .photo { aspect-ratio: 4 / 5; }
 
-/* Best round of golf. */
-.at-golf { aspect-ratio: 1; }
+/* Best round of golf, and Bean. */
+.at-golf, .at-bean { aspect-ratio: 1; }
 
 /* The wide oil pastel, over the big photo of Paros. */
 .at-watch { flex: none; aspect-ratio: 2.6; }
