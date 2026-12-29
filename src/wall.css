@@ -197,7 +197,7 @@ a.tile:hover, .flip:hover { filter: brightness(1.1); }
   .tile { gap: 8px; padding: 14px; font-size: 13px; line-height: 1.4; }
   .big { font-size: clamp(16px, 12.2cqw, 30px); line-height: 1.2; }
 
-  .flip.at-info { height: 350px; aspect-ratio: auto; }
+  .flip.at-info { height: 358px; aspect-ratio: auto; }
   .tile.info { gap: 22px; padding: 16px; }
 
   .flip.at-dealeron { aspect-ratio: 374 / 382; }

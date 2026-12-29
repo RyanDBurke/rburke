@@ -77,25 +77,26 @@ const links = [
   flex: none;
   display: flex;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #f0c14b;
   overflow: hidden;
 }
 
 .avatar img {
-  width: 36px;
-  height: 46px;
+  width: 42px;
+  height: 54px;
   margin-top: 3px;
   object-fit: contain;
 }
 
 h1 {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.35;
+  font-size: 22px;
+  line-height: 1.25;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .place {
