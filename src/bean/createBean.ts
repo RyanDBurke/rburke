@@ -1,10 +1,14 @@
 import {
-  BackSide, Box3, type BufferGeometry, type Camera, Group, MathUtils, Mesh, MeshBasicMaterial,
+  BackSide, Box3, type BufferGeometry, Group, MathUtils, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, Vector3,
 } from 'three'
 import { buildBody, buildEar, buildHead, buildTail } from './buildBean'
 import { beanConfig, type BeanConfig } from './config'
 import { voxelGeometry, type Voxels } from './voxels'
+
+// Where Bean looks, in radians: `yaw` 0 is straight ahead and turns toward his near side, and a
+// positive `pitch` tips his head up.
+export type Look = { yaw: number; pitch: number }
 
 export function createBean(config: BeanConfig = beanConfig) {
   const geometries: BufferGeometry[] = []
@@ -36,14 +40,22 @@ export function createBean(config: BeanConfig = beanConfig) {
 
   const dog = new Group(); dog.name = 'BeanVoxelBulldog'
   const body = part('Body', buildBody(config))
-  const head = part('Head', buildHead(config))
+  // The head turns around a post through his neck (`head`) and nods around a point inside his skull
+  // (`nod`), so looking up or down doesn't swing it off his shoulders.
+  const head = new Group(); head.name = 'Head'
+  const nod = new Group(); nod.name = 'Nod'
+  const skull = part('Skull', buildHead(config))
+  nod.position.y = config.head.bottom + 3
+  skull.position.y = -nod.position.y
+  nod.add(skull)
+  head.add(nod)
   const tail = part('Tail', buildTail())
   const earVoxels = buildEar(config), e = config.ears
   for (const side of [-1, 1]) {
     const ear = part(side > 0 ? 'NearEar' : 'FarEar', earVoxels)
     ear.position.set(e.x, config.head.top, side * e.spacing)
     ear.rotation.set(side * MathUtils.degToRad(e.tilt), -side * MathUtils.degToRad(e.flare), 0, 'YXZ')
-    head.add(ear)
+    skull.add(ear)
   }
   head.position.set(config.head.pivotX, 0, 0)
   tail.position.set(2, 22, 0)
@@ -59,20 +71,13 @@ export function createBean(config: BeanConfig = beanConfig) {
   model.scale.setScalar(config.scale)
   model.add(dog)
 
-  const headWorld = new Vector3(), toCamera = new Vector3()
-  let headYaw = yaw
-  function update(elapsed: number, delta: number, camera: Camera, reducedMotion: boolean) {
+  let headYaw = yaw, headPitch = 0
+  function update(elapsed: number, delta: number, look: Look, reducedMotion: boolean) {
     const a = config.animation
-    if (config.headTracking) {
-      // Turn toward the camera when it's in front of or beside Bean; face forward otherwise.
-      head.getWorldPosition(headWorld)
-      toCamera.copy(camera.position).sub(headWorld)
-      const angle = Math.atan2(toCamera.z, toCamera.x)
-      const limit = MathUtils.degToRad(config.maxHeadYaw)
-      const target = Math.abs(angle) > MathUtils.degToRad(120) ? 0 : MathUtils.clamp(angle, -limit, limit)
-      headYaw = reducedMotion ? target : MathUtils.damp(headYaw, target, 4, delta)
-      head.rotation.y = -headYaw
-    }
+    headYaw = reducedMotion ? look.yaw : MathUtils.damp(headYaw, look.yaw, 9, delta)
+    headPitch = reducedMotion ? look.pitch : MathUtils.damp(headPitch, look.pitch, 9, delta)
+    head.rotation.y = -headYaw
+    nod.rotation.z = headPitch
     if (reducedMotion) return
     const breath = Math.sin(elapsed * 2.1)
     body.scale.set(1, 1 + breath * a.breathing * 0.5, 1 + breath * a.breathing)

@@ -4,11 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blip</title>
-  <meta name="theme-color" content="#1A110C">
-  <script>
-    // Follow the theme picked on the main site, before the page paints (same as index.html).
-    try { if (localStorage.getItem('theme') === 'original') { document.documentElement.dataset.theme = 'original'; document.querySelector('meta[name="theme-color"]').content = '#0C0C0C' } } catch {}
-  </script>
+  <meta name="theme-color" content="#0c0c0c">
   <meta name="description" content="A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar.">
   <meta property="og:title" content="Blip">
   <meta property="og:description" content="A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar.">
@@ -23,23 +19,20 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The site's colors and page basics, shared with the main page. -->
   <link rel="stylesheet" href="/src/style.css">
   <!-- The look shared by the project pages. -->
   <link rel="stylesheet" href="/src/projectPage.css">
   <style>
+    :root { --tile: #f0c14b; --tile-text: #141414; }
     .icon { image-rendering: pixelated; }
-
-    main {
-      /* A faint, tiled "BLIP", the same as the main site's sections (see src/components/Watermark.vue). */
-      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><defs><g id='w' font-family='Georgia, serif' font-weight='700' font-size='120' fill='%23F6E7CC' fill-opacity='0.035' text-anchor='middle' dominant-baseline='central'><text transform='translate(100 100) rotate(-45)' textLength='238' lengthAdjust='spacingAndGlyphs'>BLIP</text></g></defs><use href='%23w' x='-200' y='-200'/><use href='%23w' x='0' y='-200'/><use href='%23w' x='200' y='-200'/><use href='%23w' x='-200' y='0'/><use href='%23w' x='0' y='0'/><use href='%23w' x='200' y='0'/><use href='%23w' x='-200' y='200'/><use href='%23w' x='0' y='200'/><use href='%23w' x='200' y='200'/></svg>");
-    }
   </style>
 </head>
 <body>
-  <!-- The nav bar and theme picker (see src/projectPage.ts). -->
-  <div id="app"></div>
+  <a class="home" href="/">
+    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17" /></svg>
+    Back
+  </a>
   <main>
     <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art french bulldog, with a blinking green dot">
     <h1>Blip</h1>

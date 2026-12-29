@@ -28,8 +28,8 @@ export const beanConfig = {
     tilt: 12, // degrees each ear leans outward
   },
   outlineDepth: 4, // voxels the outline hull sits behind the surface, hiding stair-step creases
-  headTracking: true, // Bean turns to look at the camera
-  maxHeadYaw: 45,
+  viewAngle: 32, // degrees between where Bean's body faces and the camera
+  look: { yaw: 52, pitch: 20 }, // the furthest Bean turns and tips his head from the camera, in degrees
   animation: { breathing: 0.012, tailWag: 0.35, tailSpeed: 7 },
   ambientOcclusion: [0.68, 0.8, 0.91, 1],
 }

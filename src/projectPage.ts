@@ -1,10 +1,6 @@
-// The project pages, /blip and /tray-young, are plain HTML (blip.html and tray-young.html). This adds
-// the main site's nav bar and theme picker to them, and plays their videos.
-import { createApp, h } from 'vue'
-import NavBar from './components/NavBar.vue'
-import ThemePicker from './components/ThemePicker.vue'
-
-createApp({ render: () => [h(NavBar, { home: '/' }), h(ThemePicker)] }).mount('#app')
+// The project pages, /blip and /tray-young, are plain HTML (blip.html and tray-young.html). This loads
+// the site's font and plays their videos.
+import '@fontsource-variable/inter'
 
 // Each video loads and plays while it's on screen, unless it's been paused or the visitor
 // asks for less motion. It's fetched whole and played from memory: Safari only streams video

@@ -1,58 +1,27 @@
+/* The basics shared by every page: the main one, /blip and /tray-young. */
 * { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Themes, picked with the circles in ThemePicker.vue. Warm is the default. */
-:root,
-:root[data-theme="warm"] {
-  /* Espresso background, parchment text, rust and ochre accents. */
-  --page-background: #1A110C;
-  --cream: #F6E7CC;
-  --cream-rgb: 246 231 204;
-  --accent: #E0603A;
-  --accent-alt: #E9A93E;
-  --gold: #E9A93E;
-  --nav-tint: rgba(60, 28, 14, 0.25);
-  --band: rgb(0 0 0 / 0.45); /* behind every other Experience entry */
-  --page-glow:
-    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(224, 96, 58, 0.10), transparent 70%),
-    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(233, 169, 62, 0.06), transparent 70%);
-}
-
-:root[data-theme="original"] {
-  /* Near-black background, cream text, red and blue accents. */
-  --page-background: #0C0C0C;
-  --cream: #FDFBD4;
-  --cream-rgb: 253 251 212;
-  --accent: #E31717;
-  --accent-alt: #1754E3;
-  --gold: #EFBF04;
-  --nav-tint: rgba(24, 5, 1, 0.2);
-  --band: rgb(253 251 212 / 0.06); /* lighter, since darker wouldn't show on near-black */
-  --page-glow: none;
+:root {
+  --page-background: #0c0c0c;
+  --text: #f2f2f2;
 }
 
 body {
   margin: 0;
-  background: var(--page-glow), var(--page-background);
-  background-attachment: fixed;
-  color: var(--cream);
-  font-family: 'Playfair Display Variable', Georgia, serif;
+  background: var(--page-background);
+  color: var(--text);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-/* Each page section fills the screen. */
-main > section {
-  min-height: 100vh;
-  /* The small-viewport height doesn't change as the phone's address bar shows and hides,
-     so sections don't resize mid-scroll. */
-  min-height: 100svh;
-  padding: 1rem;
-  position: relative;
-  /* Stops things like flying photo cards from widening the page sideways. */
-  overflow-x: clip;
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
+
+/* Words with hyphens that shouldn't break across lines. */
+.together { white-space: nowrap; }
 
 /* Read by screen readers, but not drawn. */
 .visually-hidden {
@@ -64,37 +33,4 @@ main > section {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* Content that fades in as it scrolls into view (see reveal.ts). */
-.reveal {
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { transform: none; transition: opacity 0.4s ease; }
-}
-
-/* Section tickers sit right under the previous section's watermark with only a small gap,
-   so nav jumps stop 4rem short to keep the floating nav off them. About keeps its own gap. */
-#experience, #bean, #photography, #golf, #contact {
-  scroll-margin-top: 4rem;
-}
-
-/* The open nav menu covers the page, so the page behind it doesn't scroll (see NavBar.vue).
-   The scrollbar's space stays reserved, so nothing shifts sideways when it hides. */
-html {
-  scrollbar-gutter: stable;
-}
-
-html.menu-open {
-  overflow: hidden;
 }
