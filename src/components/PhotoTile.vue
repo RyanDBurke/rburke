@@ -46,7 +46,7 @@ const backNeeded = ref(false)
     <template #back>
       <img v-if="backNeeded" class="blurred" :src="photo.thumb" alt="" decoding="async">
       <span class="tile">
-        <FitText><span class="title">{{ photo.title }}</span> {{ photo.camera }} with {{ photo.film }}</FitText>
+        <FitText><span class="title">{{ photo.title }}</span> <span class="caption">{{ photo.camera }} with {{ photo.film }}</span></FitText>
       </span>
     </template>
   </FlipTile>

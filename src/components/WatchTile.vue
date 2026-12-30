@@ -21,7 +21,7 @@ import FlipTile from './FlipTile.vue'
       </span>
     </template>
     <template #back>
-      <span class="tile back"><FitText><span class="title">Watch</span> 5x7 Oil Pastel</FitText></span>
+      <span class="tile back"><FitText><span class="title">Watch</span> <span class="caption">5x7 Oil Pastel</span></FitText></span>
     </template>
   </FlipTile>
 </template>

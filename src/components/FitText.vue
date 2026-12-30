@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Text as large as it can be while still fitting its box, starting at the top and spread down to the
-// bottom. The box takes whatever room its flex column has left.
+// bottom. The box takes whatever room its flex column has left. Anything with the `caption` class is then
+// drawn at half that size, which leaves the title above it as large as if it weren't.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const box = ref<HTMLElement>()
@@ -15,6 +16,7 @@ function fit() {
   const { clientWidth: width, clientHeight: height } = box.value
   if (!width || !height) return
   const el = text.value
+  el.classList.remove('fitted')
   el.style.lineHeight = String(LINE)
   let size = 8
   let tooBig = height
@@ -28,6 +30,7 @@ function fit() {
   // Loosen the lines to take up what's left of the height.
   const lines = Math.round(el.offsetHeight / (size * LINE))
   el.style.lineHeight = String(Math.min(MAX_LINE, height / (lines * size)))
+  el.classList.add('fitted')
 }
 
 onMounted(() => {
@@ -54,6 +57,14 @@ onBeforeUnmount(() => observer?.disconnect())
   display: block;
   font-size: 18px;
   font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fitted :slotted(.caption) {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.5em;
+  line-height: 1.3;
   letter-spacing: -0.02em;
 }
 </style>

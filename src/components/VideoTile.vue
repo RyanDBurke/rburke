@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
       <video ref="video" muted loop playsinline disablepictureinpicture aria-hidden="true" />
     </template>
     <template #back>
-      <span class="tile back"><FitText><span class="title">{{ title }}</span> {{ about }}</FitText></span>
+      <span class="tile back"><FitText><span class="title">{{ title }}</span> <span class="caption">{{ about }}</span></FitText></span>
     </template>
   </FlipTile>
 </template>
@@ -64,4 +64,7 @@ img, video {
 /* The dusk purple of the hills, and the sky over them. */
 .back { background: #3a3148; }
 .title { color: #f7c873; }
+
+/* So "honeymoon," doesn't shrink the title while it's being sized. It fits on a line once it's halved. */
+.caption { overflow-wrap: anywhere; }
 </style>

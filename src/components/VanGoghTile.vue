@@ -22,7 +22,7 @@ import FlipTile from './FlipTile.vue'
       </span>
     </template>
     <template #back>
-      <span class="tile back"><FitText><span class="title">Van Gogh</span> 8x8 Oil Pastel</FitText></span>
+      <span class="tile back"><FitText><span class="title">Van Gogh</span> <span class="caption">8x8 Oil Pastel</span></FitText></span>
     </template>
   </FlipTile>
 </template>
