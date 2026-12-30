@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found</title>
+  <meta name="theme-color" content="#1f6b45">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
+  <style>
+    /* The green of the golf tile on the main page. */
+    body { --page-background: #1f6b45; --text: #ffffff; }
+
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2rem, 6vh, 4rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: min(42vw, 60vh);
+      line-height: 0.8;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      /* Makes up for the spacing after the last 4, so the number stays centered. */
+      padding-right: 0.05em;
+    }
+
+    a {
+      padding: 0.8rem 1.6rem;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #0c0c0c;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover { background: #e6e6e6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <a href="/">Home</a>
+  </main>
+  <!-- Loads the site's font. -->
+  <script type="module" src="/src/projectPage.ts"></script>
+</body>
+</html>
