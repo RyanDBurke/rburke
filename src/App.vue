@@ -74,7 +74,7 @@ useHead({
                 src="/videos/portugal.mp4"
                 poster="/videos/portugal.webp"
                 title="Portugal"
-                about="Shot on an iPhone"
+                about="On my honeymoon, enjoying the sunset"
                 alt="A small boat on the Tagus at sunset, with the Cristo Rei statue on the hill behind it"
               />
               <PhotoTile class="at-hands" larger :photo="photo('iloveyouimsorry')" />
