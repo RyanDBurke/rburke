@@ -100,7 +100,17 @@ A watchdog for your Claude Code sessions. See what every agent is doing, right f
 
 ## Tray Young
 
-NBA scores and tip-off times, right from your Windows tray. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release and a short video of Tray Young in use. An unofficial fan project, not affiliated with the NBA or ESPN.
+Tray Young is a free Windows 11 app that shows live NBA scores in the system tray. It's a small basketball that sits next to the clock in the Windows taskbar, for checking a game without opening a browser. The page has download links for the newest release and a short video of Tray Young in use.
+
+- Hover over the basketball to see today's NBA games, with live scores or tip-off times in your time zone.
+- Click Yesterday or Tomorrow for final scores and upcoming games.
+- Pick up to three favorite teams and their games come first, with a star.
+- Change its size, or whether it starts with Windows, from the gear.
+- Scores come from an unofficial ESPN feed and can be about a minute old.
+- Free and open source, under the MIT license.
+- To install it, download the zip for x64 (most PCs) or ARM64, extract it to a folder where it can stay and open tray-young.exe. It needs Windows 11. The app isn't signed, so Windows may warn you the first time.
+
+An unofficial fan project, not affiliated with the NBA or ESPN.
 
 - [Tray Young](https://rburke.dev/tray-young)
 - [Repository](https://github.com/RyanDBurke/tray-young)

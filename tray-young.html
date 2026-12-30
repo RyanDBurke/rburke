@@ -24,6 +24,12 @@
       "description": "Tray Young is a free Windows 11 app that shows live NBA scores and tip-off times in the system tray. Hover to see the games and put your teams first.",
       "image": "https://rburke.dev/images/tray-young.png",
       "applicationCategory": "SportsApplication",
+      "featureList": [
+        "Live NBA scores in the Windows system tray",
+        "Tip-off times in your time zone",
+        "Yesterday's final scores and tomorrow's games",
+        "Up to three favorite teams, shown first"
+      ],
       "downloadUrl": "https://github.com/RyanDBurke/tray-young/releases/latest",
       "sameAs": "https://github.com/RyanDBurke/tray-young",
       "operatingSystem": "Windows 11",
@@ -71,6 +77,11 @@
     .feature img { flex: none; width: auto; height: 1.9rem; }
     .feature strong { margin-right: 0.15em; font-size: 1.6rem; line-height: 1.2; font-weight: 700; text-transform: uppercase; }
     .pitch .downloads { margin-top: 0.8rem; }
+
+    .more { margin-top: 0; }
+    .more summary { width: fit-content; margin: 0 auto; padding: 0.6rem 0.8rem; color: #a8a8a8; font-size: 1rem; cursor: pointer; }
+    .more summary:hover, .more[open] summary { color: inherit; }
+    .more > div { padding: 1.5rem 0; }
 
     /* The heading fits on one line on anything wider than a phone. */
     @media (min-width: 768px) {
@@ -124,6 +135,27 @@
         <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">Download for ARM64</a>
       </div>
     </div>
+    <!-- The full explanation, closed until it's clicked. It's in the page either way, for search engines and AI crawlers. -->
+    <details class="details more">
+      <summary>More about Tray Young</summary>
+      <div>
+        <h2>What is Tray Young?</h2>
+        <p>Tray Young is a free Windows 11 app that shows live NBA scores in the system tray. It's a small basketball that sits next to the clock in your Windows taskbar, so you can check a game without opening a browser.</p>
+        <h2>What does it do?</h2>
+        <ul>
+          <li><strong>Hover</strong> over the basketball to see today's NBA games, with live scores or tip-off times in your time zone.</li>
+          <li><strong>Click Yesterday or Tomorrow</strong> for final scores and upcoming games.</li>
+          <li><strong>Pick up to three favorite teams</strong> and their games come first, with a star.</li>
+          <li><strong>Change its size</strong>, or whether it starts with Windows, from the gear.</li>
+        </ul>
+        <h2>Where do the scores come from?</h2>
+        <p>An unofficial ESPN feed. Scores can be about a minute old.</p>
+        <h2>Is it free?</h2>
+        <p>Yes. Tray Young is free and <a href="https://github.com/RyanDBurke/tray-young">open source</a>, under the MIT license.</p>
+        <h2>How do I install it?</h2>
+        <p>Download the zip for your PC, extract it to a folder where it can stay and open <code>tray-young.exe</code>. It needs Windows 11, on x64 or ARM64. The app isn't signed, so Windows may warn you the first time. The <a href="https://github.com/RyanDBurke/tray-young#download">download guide</a> covers that, and how to uninstall it.</p>
+      </div>
+    </details>
     <p class="note">An unofficial fan project, not affiliated with the NBA or ESPN.</p>
   </main>
   <script type="module" src="/src/projectPage.ts"></script>
