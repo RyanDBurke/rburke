@@ -5,3 +5,5 @@ Allow: /tray-young
 Disallow: /admin/
 Disallow: /api/
 Disallow: /RyanBurkeResume.pdf
+
+Sitemap: https://rburke.dev/sitemap.xml

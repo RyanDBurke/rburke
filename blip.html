@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blip</title>
+  <title>Blip: Claude Code status in your Windows taskbar</title>
   <meta name="theme-color" content="#0c0c0c">
-  <meta name="description" content="A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar.">
-  <meta property="og:title" content="Blip">
-  <meta property="og:description" content="A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar.">
+  <meta name="description" content="Blip is a free Windows tray app that shows the status of every Claude Code session: thinking, done, or waiting for your input. Works with WSL and VS Code.">
+  <meta property="og:title" content="Blip: Claude Code status in your Windows taskbar">
+  <meta property="og:description" content="Blip is a free Windows tray app that shows the status of every Claude Code session: thinking, done, or waiting for your input. Works with WSL and VS Code.">
   <meta property="og:url" content="https://rburke.dev/blip">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rburke.dev/images/blip.gif">
@@ -15,6 +15,32 @@
   <meta property="og:image:height" content="384">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://rburke.dev/blip">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Blip",
+      "url": "https://rburke.dev/blip",
+      "description": "Blip is a free Windows tray app that shows the status of every Claude Code session: thinking, done, or waiting for your input. Works with WSL and VS Code.",
+      "image": "https://rburke.dev/images/blip.gif",
+      "applicationCategory": "DeveloperApplication",
+      "downloadUrl": "https://github.com/RyanDBurke/blip/releases",
+      "sameAs": "https://github.com/RyanDBurke/blip",
+      "operatingSystem": "Windows 11",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ryan Burke",
+        "url": "https://rburke.dev/"
+      }
+    }
+  </script>
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
@@ -64,6 +90,23 @@
           <video data-src="/videos/blip-showcase-desktop.mp4?v=4" data-mobile-src="/videos/blip-showcase-mobile.mp4?v=4" aria-label="Blip in the taskbar" controls muted loop playsinline></video>
         </div>
       </figure>
+    </div>
+    <div class="details">
+      <h2>Know when Claude Code needs you</h2>
+      <p>Each Claude Code session gets its own dot in the Windows taskbar, so you can work on something else and still see when one is waiting.</p>
+      <ul>
+        <li><strong>Red:</strong> Claude needs your input, such as a permission prompt or a question, or an API error stopped it.</li>
+        <li><strong>Yellow:</strong> Claude is thinking, or its subagents are still working.</li>
+        <li><strong>Green:</strong> Claude is done and ready for your next prompt.</li>
+        <li><strong>Gray:</strong> a new session is waiting for its first prompt, or no sessions are open.</li>
+      </ul>
+      <p>Hover over a dot to see which session it is. Click it to open that session's window, or its tab in Windows Terminal.</p>
+      <h2>Where it works</h2>
+      <p>Blip follows Claude Code sessions in PowerShell, Command Prompt, Git Bash, WSL 2, VS Code's terminal and the Claude desktop app's Code tab. It needs Windows 11 and doesn't run on macOS or Linux.</p>
+      <h2>Does it use Claude tokens or send data anywhere?</h2>
+      <p>No. Blip uses Claude Code's hooks, which run on your PC. It makes no network calls and uses no tokens.</p>
+      <h2>How do I install it?</h2>
+      <p>Download the zip for your PC, unzip it and open <code>blip.exe</code>. It shows what it will change and asks first. Blip isn't code-signed, so Windows may warn you the first time. The <a href="https://github.com/RyanDBurke/blip#install">install guide</a> covers that, and how to uninstall it.</p>
     </div>
   </main>
   <script>
