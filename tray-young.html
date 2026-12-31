@@ -57,36 +57,6 @@
   <link rel="stylesheet" href="/src/projectPage.css">
   <style>
     :root { --tile: #2f5be0; --tile-text: #ffffff; }
-
-    /* What the app does, centered below the video, with the downloads again. */
-    .pitch {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      width: 100%;
-      max-width: 58rem;
-      margin: clamp(1.5rem, 5vh, 3rem) 0;
-    }
-    .pitch h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-    /* The logo has clear space on both sides, so pull the words in. */
-    .nba { width: auto; height: 1.3em; margin: 0 -0.25em; vertical-align: -0.32em; }
-    /* Centered as a block, with the stars and words lined up on the left. */
-    .features { display: grid; gap: 1rem; text-align: left; }
-    .feature { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; }
-    .feature img { flex: none; width: auto; height: 1.9rem; }
-    .feature strong { margin-right: 0.15em; font-size: 1.6rem; line-height: 1.2; font-weight: 700; text-transform: uppercase; }
-    .pitch .downloads { margin-top: 0.8rem; }
-
-    .more { margin-top: 0; }
-    .more summary { width: fit-content; margin: 0 auto; padding: 0.6rem 0.8rem; color: #a8a8a8; font-size: 1rem; cursor: pointer; }
-    .more summary:hover, .more[open] summary { color: inherit; }
-    .more > div { padding: 1.5rem 0; }
-
-    /* The heading fits on one line on anything wider than a phone. */
-    @media (min-width: 768px) {
-      .pitch h2 { font-size: min(2.5rem, 4vw); white-space: nowrap; }
-    }
   </style>
 </head>
 <body>
@@ -125,7 +95,7 @@
       </figure>
     </div>
     <div class="pitch">
-      <h2>Live NBA <img class="nba" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;h=160&amp;w=160" alt="" width="160" height="160" loading="lazy" decoding="async"> scores without opening a browser</h2>
+      <h2>Live NBA <img class="nba" src="/images/nba.webp" alt="" width="160" height="160" loading="lazy" decoding="async"> scores without opening a browser</h2>
       <div class="features">
         <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Hover</strong> over it to see live scores and tip-off times</span></p>
         <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Favorite</strong> your top teams</span></p>

@@ -24,6 +24,13 @@
       "description": "Blip is a free Windows tray app that shows the status of every Claude Code session: thinking, done, or waiting for your input. Works with WSL and VS Code.",
       "image": "https://rburke.dev/images/blip.gif",
       "applicationCategory": "DeveloperApplication",
+      "featureList": [
+        "A dot in the Windows taskbar for each Claude Code session",
+        "Colors for needs your input, thinking and done",
+        "Click a dot to open its session's window, or its tab in Windows Terminal",
+        "Works with PowerShell, Command Prompt, Git Bash, WSL 2, VS Code and the Claude desktop app",
+        "No network calls and no Claude tokens used"
+      ],
       "downloadUrl": "https://github.com/RyanDBurke/blip/releases",
       "sameAs": "https://github.com/RyanDBurke/blip",
       "operatingSystem": "Windows 11",
@@ -50,8 +57,16 @@
   <!-- The look shared by the project pages. -->
   <link rel="stylesheet" href="/src/projectPage.css">
   <style>
-    :root { --tile: #f0c14b; --tile-text: #141414; }
+    :root { --tile: #f0c14b; --tile-text: #141414; --star: 1.4rem; }
     .icon { image-rendering: pixelated; }
+
+    /* Sized and placed so its word lines up with the words around it. The image has empty space at the bottom. */
+    .claude { width: auto; height: 1.145em; vertical-align: -0.32em; }
+
+    /* What each dot in the taskbar means. */
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; font-size: 1.3rem; font-weight: 600; }
+    .legend span { display: flex; align-items: center; gap: 0.6rem; }
+    .legend i { flex: none; width: 1.7rem; height: 1.7rem; border: 3px solid #f2f2f2; border-radius: 50%; background: var(--dot); }
   </style>
 </head>
 <body>
@@ -69,7 +84,7 @@
       <img src="https://img.shields.io/badge/platform-Windows%20only%20(x64%20%7C%20ARM64)-0078D6" alt="Platform: Windows only (x64 | ARM64)">
     </div>
     <p class="description">
-      A watchdog for your <a href="https://claude.com/claude-code">Claude Code</a> sessions.
+      A watchdog for your <img class="claude" src="/images/claude-logo.webp" alt="Claude Code" width="544" height="148"> sessions.
       See what every agent is doing, right from your Windows taskbar.
     </p>
     <div class="downloads">
@@ -91,23 +106,43 @@
         </div>
       </figure>
     </div>
-    <div class="details">
-      <h2>Know when Claude Code needs you</h2>
-      <p>Each Claude Code session gets its own dot in the Windows taskbar, so you can work on something else and still see when one is waiting.</p>
-      <ul>
-        <li><strong>Red:</strong> Claude needs your input, such as a permission prompt or a question, or an API error stopped it.</li>
-        <li><strong>Yellow:</strong> Claude is thinking, or its subagents are still working.</li>
-        <li><strong>Green:</strong> Claude is done and ready for your next prompt.</li>
-        <li><strong>Gray:</strong> a new session is waiting for its first prompt, or no sessions are open.</li>
-      </ul>
-      <p>Hover over a dot to see which session it is. Click it to open that session's window, or its tab in Windows Terminal.</p>
-      <h2>Where it works</h2>
-      <p>Blip follows Claude Code sessions in PowerShell, Command Prompt, Git Bash, WSL 2, VS Code's terminal and the Claude desktop app's Code tab. It needs Windows 11 and doesn't run on macOS or Linux.</p>
-      <h2>Does it use Claude tokens or send data anywhere?</h2>
-      <p>No. Blip uses Claude Code's hooks, which run on your PC. It makes no network calls and uses no tokens.</p>
-      <h2>How do I install it?</h2>
-      <p>Download the zip for your PC, unzip it and open <code>blip.exe</code>. It shows what it will change and asks first. Blip isn't code-signed, so Windows may warn you the first time. The <a href="https://github.com/RyanDBurke/blip#install">install guide</a> covers that, and how to uninstall it.</p>
+    <div class="pitch">
+      <h2>Know when <img class="claude" src="/images/claude-logo.webp" alt="Claude" width="544" height="148" loading="lazy" decoding="async"> needs you</h2>
+      <p class="legend">
+        <span><i style="--dot: #f23f3f"></i>Needs your input</span>
+        <span><i style="--dot: #fdc41b"></i>Thinking</span>
+        <span><i style="--dot: #44c15a"></i>Done</span>
+      </p>
+      <div class="features">
+        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Glance</strong> at your taskbar to see what every session is doing</span></p>
+        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Click</strong> a dot to land on its exact tab in Windows Terminal</span></p>
+      </div>
+      <div class="downloads">
+        <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">Download for x64</a>
+        <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">Download for ARM64</a>
+      </div>
     </div>
+    <!-- The full explanation, closed until it's clicked. It's in the page either way, for search engines and AI crawlers. -->
+    <details class="details more">
+      <summary>More about Blip</summary>
+      <div>
+        <h2>What is Blip?</h2>
+        <p>Blip is a free Windows 11 app that shows what every Claude Code session is doing, right from your taskbar. Each Claude Code session gets its own dot in the Windows taskbar, so you can work on something else and still see when one is waiting.</p>
+        <ul>
+          <li><strong>Red:</strong> Claude needs your input, such as a permission prompt or a question, or an API error stopped it.</li>
+          <li><strong>Yellow:</strong> Claude is thinking, or its subagents are still working.</li>
+          <li><strong>Green:</strong> Claude is done and ready for your next prompt.</li>
+          <li><strong>Gray:</strong> a new session is waiting for its first prompt, or no sessions are open.</li>
+        </ul>
+        <p>Hover over a dot to see which session it is. Click it to open that session's window, or its tab in Windows Terminal.</p>
+        <h2>Where it works</h2>
+        <p>Blip follows Claude Code sessions in PowerShell, Command Prompt, Git Bash, WSL 2, VS Code's terminal and the Claude desktop app's Code tab. It needs Windows 11 and doesn't run on macOS or Linux.</p>
+        <h2>Does it use Claude tokens or send data anywhere?</h2>
+        <p>No. Blip uses Claude Code's hooks, which run on your PC. It makes no network calls and uses no tokens.</p>
+        <h2>How do I install it?</h2>
+        <p>Download the zip for your PC, unzip it and open <code>blip.exe</code>. It shows what it will change and asks first. Blip isn't code-signed, so Windows may warn you the first time. The <a href="https://github.com/RyanDBurke/blip#install">install guide</a> covers that, and how to uninstall it.</p>
+      </div>
+    </details>
   </main>
   <script>
     // Point the download buttons at the newest release's zips. GitHub's /releases/latest link

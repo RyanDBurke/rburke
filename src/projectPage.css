@@ -63,8 +63,6 @@ p { margin: 0; }
   line-height: 1.5;
 }
 
-.description a { text-decoration: underline; text-underline-offset: 0.15em; }
-
 .note { font-size: 0.9rem; color: #a8a8a8; }
 
 a { color: inherit; text-decoration: none; }
@@ -113,7 +111,7 @@ figure { margin: 0; }
   object-fit: cover;
 }
 
-/* What the app does, in words, below the video. */
+/* The full explanation, in words. */
 .details {
   width: 100%;
   max-width: 40rem;
@@ -128,6 +126,36 @@ figure { margin: 0; }
 .details ul { margin: 0.8rem 0; padding-left: 1.2rem; }
 .details li + li { margin-top: 0.35rem; }
 .details a { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* What the app does, centered below the video, with the downloads again. */
+.pitch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 58rem;
+  margin: clamp(1.5rem, 5vh, 3rem) 0;
+}
+.pitch h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+/* The logo has clear space on both sides, so pull the words in. */
+.nba { width: auto; height: 1.3em; margin: 0 -0.25em; vertical-align: -0.32em; }
+/* Centered as a block, with the stars and words lined up on the left. */
+.features { display: grid; gap: 1rem; text-align: left; }
+.feature { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; }
+.feature img { flex: none; width: auto; height: var(--star, 1.9rem); }
+.feature strong { margin-right: 0.15em; font-size: 1.6rem; line-height: 1.2; font-weight: 700; text-transform: uppercase; }
+.pitch .downloads { margin-top: 0.8rem; }
+
+.more { margin-top: 0; }
+.more summary { width: fit-content; margin: 0 auto; padding: 0.6rem 0.8rem; color: #a8a8a8; font-size: 1rem; cursor: pointer; }
+.more summary:hover, .more[open] summary { color: inherit; }
+.more > div { padding: 1.5rem 0; }
+
+/* The heading fits on one line on anything wider than a phone. */
+@media (min-width: 768px) {
+  .pitch h2 { font-size: min(2.5rem, 4vw); white-space: nowrap; }
+}
 
 @media (max-width: 767px) {
   .screen { --ratio: 1 / 1; }

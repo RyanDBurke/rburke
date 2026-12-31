@@ -92,7 +92,17 @@ Ryan's best round of golf is a 93, shot on July 15, 2026 at Laytonsville (par 71
 
 ## Blip
 
-A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar. Free and open source (MIT), for Windows 11 on x64 and ARM64. The page has download links for the newest release and a short video of Blip in use.
+Blip is a free Windows 11 app, a watchdog for your Claude Code sessions, that shows what every session is doing right from the Windows taskbar. Each session gets its own dot. The page has download links for the newest release and a short video of Blip in use.
+
+- Red: Claude needs your input, such as a permission prompt or a question, or an API error stopped it.
+- Yellow: Claude is thinking, or its subagents are still working.
+- Green: Claude is done and ready for your next prompt.
+- Gray: a new session is waiting for its first prompt, or no sessions are open.
+- Hover over a dot to see which session it is. Click it to open that session's window, or its tab in Windows Terminal.
+- Works with Claude Code in PowerShell, Command Prompt, Git Bash, WSL 2, VS Code's terminal and the Claude desktop app's Code tab. It doesn't run on macOS or Linux.
+- Uses Claude Code's hooks, which run on your PC. It makes no network calls and uses no Claude tokens.
+- Free and open source, under the MIT license.
+- To install it, download the zip for x64 (most PCs) or ARM64, unzip it and open blip.exe. It shows what it will change and asks first. Blip isn't code-signed, so Windows may warn you the first time.
 
 - [Blip](https://rburke.dev/blip)
 - [Repository](https://github.com/RyanDBurke/blip)

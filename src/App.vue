@@ -39,7 +39,7 @@ useHead({
             <div class="column">
               <a class="tile blip at-blip" href="/blip">
                 <img src="/images/blip.gif" alt="" width="384" height="384">
-                <span><span class="big">Blip</span> A watchdog for your Claude Code sessions</span>
+                <span><span class="big">Blip</span> A watchdog for your <img class="claude" src="/images/claude-logo.webp" alt="Claude Code" width="544" height="148"> sessions</span>
               </a>
               <MavsTile class="at-mavs" />
             </div>
@@ -63,7 +63,7 @@ useHead({
             <div class="column">
               <a class="tile tray at-tray" href="/tray-young">
                 <img src="/images/bball.webp" alt="" width="532" height="520">
-                <span><span class="big">Tray Young</span> NBA scores in your Windows tray</span>
+                <span><span class="big">Tray Young</span> NBA <img class="nba" src="/images/nba.webp" alt="" width="160" height="160"> scores in your Windows tray</span>
               </a>
               <PhotoTile class="at-fountain" :photo="photo('fountain')" />
               <BeanTile id="bean" class="at-bean" />
