@@ -1,5 +1,5 @@
 // The project pages, /blip and /tray-young, are plain HTML (blip.html and tray-young.html). This loads
-// the site's font and plays their videos.
+// the site's font, counts their downloads and plays their videos.
 import '@fontsource-variable/inter'
 
 // Each video loads and plays while it's on screen, unless it's been paused or the visitor
@@ -35,3 +35,24 @@ for (const video of document.querySelectorAll<HTMLVideoElement>('.screen video')
     else video.pause()
   }, { threshold: 0.4 }).observe(video)
 }
+
+// The number of downloads, across every release. If GitHub doesn't answer, there's no count.
+interface Release { assets: { name: string, download_count: number, browser_download_url: string }[] }
+
+async function showDownloads(count: HTMLElement) {
+  const response = await fetch(`https://api.github.com/repos/${count.dataset.repo}/releases?per_page=100`)
+  if (!response.ok) throw new Error(`${response.url}: ${response.status}`)
+  const releases: Release[] = await response.json()
+  const total = releases.flatMap(release => release.assets).reduce((sum, asset) => sum + asset.download_count, 0)
+  count.querySelector('span')!.textContent = `${total.toLocaleString('en-US')} Downloads`
+
+  // Point Blip's buttons at the newest release's zips. GitHub's /releases/latest link skips
+  // pre-releases, so they can't use it. Without this, they open the releases page.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-arch]')) {
+    const zip = releases[0].assets.find(asset => asset.name.endsWith(`-${link.dataset.arch}.zip`))
+    if (zip) link.href = zip.browser_download_url
+  }
+}
+
+const count = document.querySelector<HTMLElement>('.count')
+if (count) showDownloads(count).catch(() => { if (!count.querySelector('span')!.textContent) count.remove() })

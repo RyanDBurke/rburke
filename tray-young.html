@@ -60,31 +60,30 @@
   </style>
 </head>
 <body>
-  <a class="home" href="/">
-    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17" /></svg>
-    Back
-  </a>
   <main>
     <img class="icon" src="/images/tray-young.webp" width="384" height="384" alt="Tray Young's icon, a hand-drawn orange basketball">
     <h1>Tray Young</h1>
-    <div class="badge-rows">
-      <div class="badges">
-        <a href="https://github.com/RyanDBurke/tray-young/releases"><img src="https://img.shields.io/github/downloads-pre/RyanDBurke/tray-young/total" alt="Total downloads"></a>
-        <a href="https://github.com/RyanDBurke/tray-young/releases"><img src="https://img.shields.io/github/v/release/RyanDBurke/tray-young" alt="Latest release"></a>
-      </div>
-      <div class="badges">
-        <a href="https://github.com/RyanDBurke/tray-young/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RyanDBurke/tray-young" alt="License: MIT"></a>
-        <a href="https://github.com/RyanDBurke/tray-young/actions/workflows/ci.yml"><img src="https://github.com/RyanDBurke/tray-young/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-        <img src="https://img.shields.io/badge/platform-Windows%2011%20(x64%20%7C%20ARM64)-0078D6" alt="Platform: Windows 11 (x64 | ARM64)">
-      </div>
-    </div>
+    <a class="byline" href="/">
+      <span>by</span>
+      <span class="avatar"><img src="/images/me.webp" alt="" width="127" height="160"></span>
+      <strong>Ryan Burke</strong>
+      <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17" /></svg>
+    </a>
     <p class="description">NBA scores and tip-off times, right from your Windows tray.</p>
     <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
     <div class="downloads">
-      <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">Download for x64</a>
-      <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">Download for ARM64</a>
+      <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
+      <div>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <small>(most common)</small></a>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
+      </div>
     </div>
-    <p class="note">Windows 11. Most PCs are x64.</p>
+    <!-- Filled in by projectPage.ts. -->
+    <p class="count" data-repo="RyanDBurke/tray-young">
+      <img src="/images/star.webp" alt="" width="151" height="120">
+      <span></span>
+      <img src="/images/star.webp" alt="" width="151" height="120">
+    </p>
     <a class="github" href="https://github.com/RyanDBurke/tray-young" target="_blank" rel="noopener" aria-label="Tray Young on GitHub" title="GitHub">
       <img src="/icons/github.svg" alt="" width="42" height="42">
     </a>
@@ -101,13 +100,17 @@
     </div>
     <div class="pitch">
       <h2>Live NBA <img class="nba" src="/images/nba.webp" alt="" width="160" height="160" loading="lazy" decoding="async"> scores without opening a browser</h2>
+      <hr>
       <div class="features">
         <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Hover</strong> over it to see live scores and tip-off times</span></p>
         <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Favorite</strong> your top teams</span></p>
       </div>
       <div class="downloads">
-        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">Download for x64</a>
-        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">Download for ARM64</a>
+        <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
+        <div>
+          <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <small>(most common)</small></a>
+          <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
+        </div>
       </div>
     </div>
     <!-- The full explanation, closed until it's clicked. It's in the page either way, for search engines and AI crawlers. -->

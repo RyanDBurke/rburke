@@ -1,29 +1,10 @@
 /* The look of the project pages, /blip and /tray-young (blip.html and tray-young.html). */
 
-.home {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 4px;
-  background: #f2f2f2;
-  color: #0c0c0c;
-  font-weight: 600;
-}
-
-.home:hover { background: #ffffff; }
-.home path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
 /* The intro and downloads come first, with the video below them. */
 main {
   min-height: 100vh;
   min-height: 100svh;
-  /* The top leaves room for the link home. */
-  padding: 5.5rem 1rem 4rem;
+  padding: 3rem 1rem 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -45,16 +26,39 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-.badges, .downloads {
+/* Who made it, linking to the main page. The avatar is the one on the about card there. The outline
+   and arrow show it's a link, in the colors of the download box. */
+.byline {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 16px;
+  border: 1px solid #3a3a3a;
+  border-radius: 22px;
+  background: #1a1a1a;
+  color: #a8a8a8;
+  font-size: 1.05rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.badge-rows { display: grid; gap: 0.4rem; }
-.badges { gap: 0.4rem; }
-.badges img { display: block; height: 20px; }
-.downloads { gap: 0.5rem; }
+.byline strong { color: var(--text); font-weight: 600; }
+.byline svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+.byline:hover { border-color: #6b6b6b; background: #262626; }
+.byline:hover svg { transform: translateX(3px); }
+
+.avatar {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f0c14b;
+  overflow: hidden;
+}
+
+.avatar img { width: 75%; height: 96%; margin-top: 5%; object-fit: contain; }
 
 p { margin: 0; }
 
@@ -62,23 +66,46 @@ p { margin: 0; }
   max-width: 34rem;
   font-size: clamp(1.05rem, 2.4vh, 1.3rem);
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 .note { font-size: 0.9rem; color: #a8a8a8; }
 
 a { color: inherit; text-decoration: none; }
 
+/* A box around the two downloads, with what they're for across the top. */
+.downloads {
+  width: 100%;
+  max-width: 25rem;
+  margin-top: 0.6rem;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.downloads p { padding: 0.7rem; border-bottom: 1px solid #3a3a3a; background: #1a1a1a; font-size: 1.05rem; font-weight: 600; }
+.downloads svg { width: 0.95em; height: 0.95em; margin-right: 0.3em; vertical-align: -0.08em; fill: currentColor; }
+.downloads div { display: flex; gap: 0.6rem; padding: 0.6rem; }
+
 /* In the color of the project's tile on the main page, set by each page. */
 .downloads a {
-  padding: 0.8rem 1.3rem;
+  flex: 1 1 auto;
+  padding: 0.8rem 0.7rem;
   border-radius: 4px;
   background: var(--tile);
   color: var(--tile-text);
   font-size: 1rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .downloads a:hover { filter: brightness(1.1); }
+.downloads small { margin-left: 0.15em; font-size: 0.85rem; font-weight: 500; }
+
+/* Keeps its place while the number loads. */
+.count { display: flex; align-items: center; gap: 0.55em; font-size: 1.25rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.count:has(span:empty) { visibility: hidden; }
+.count img { width: auto; height: 0.9em; }
 
 .github img { display: block; width: 2.6rem; height: 2.6rem; }
 
@@ -101,6 +128,8 @@ figure { margin: 0; }
   aspect-ratio: var(--ratio);
   overflow: hidden;
   border-radius: 4px;
+  /* Drawn outside the video, so it covers none of it. */
+  outline: 3px solid var(--text);
 }
 
 .screen img, .screen video {
@@ -139,6 +168,8 @@ figure { margin: 0; }
   margin: clamp(1.5rem, 5vh, 3rem) 0;
 }
 .pitch h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+/* Above what the app does, as wide as the download box below and in the color of its lines. */
+.pitch hr { width: 100%; max-width: 25rem; margin: 0; border: 0; border-top: 1px solid #3a3a3a; }
 /* The logo has clear space on both sides, so pull the words in. */
 .nba { width: auto; height: 1.3em; margin: 0 -0.25em; vertical-align: -0.32em; }
 /* Centered as a block, with the stars and words lined up on the left. */

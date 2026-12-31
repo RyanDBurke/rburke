@@ -64,39 +64,44 @@
     .claude { width: auto; height: 1.145em; vertical-align: -0.32em; }
 
     /* What each dot in the taskbar means. */
-    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; font-size: 1.3rem; font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; font-size: 1.1rem; font-weight: 600; }
     .legend span { display: flex; align-items: center; gap: 0.6rem; }
-    .legend i { flex: none; width: 1.7rem; height: 1.7rem; border: 3px solid #f2f2f2; border-radius: 50%; background: var(--dot); }
+    .legend i { flex: none; width: 1.4rem; height: 1.4rem; border: 3px solid #f2f2f2; border-radius: 50%; background: var(--dot); }
+    /* Small enough to share one line on a phone. */
+    @media (max-width: 480px) {
+      .legend { gap: 0.6rem; font-size: 0.95rem; }
+      .legend span { gap: 0.4rem; }
+      .legend i { width: 1.2rem; height: 1.2rem; }
+    }
   </style>
 </head>
 <body>
-  <a class="home" href="/">
-    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17" /></svg>
-    Back
-  </a>
   <main>
     <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art french bulldog, with a blinking green dot">
     <h1>Blip</h1>
-    <div class="badge-rows">
-      <div class="badges">
-        <a href="https://github.com/RyanDBurke/blip/releases"><img src="https://img.shields.io/github/downloads-pre/RyanDBurke/blip/total" alt="Total downloads"></a>
-        <a href="https://github.com/RyanDBurke/blip/releases"><img src="https://img.shields.io/github/v/release/RyanDBurke/blip?include_prereleases" alt="Latest release"></a>
-      </div>
-      <div class="badges">
-        <a href="https://github.com/RyanDBurke/blip/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-        <a href="https://github.com/RyanDBurke/blip/actions/workflows/ci.yml"><img src="https://github.com/RyanDBurke/blip/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-        <img src="https://img.shields.io/badge/platform-Windows%20only%20(x64%20%7C%20ARM64)-0078D6" alt="Platform: Windows only (x64 | ARM64)">
-      </div>
-    </div>
+    <a class="byline" href="/">
+      <span>by</span>
+      <span class="avatar"><img src="/images/me.webp" alt="" width="127" height="160"></span>
+      <strong>Ryan Burke</strong>
+      <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17" /></svg>
+    </a>
     <p class="description">
       A watchdog for your <img class="claude" src="/images/claude-logo.webp" alt="Claude Code" width="544" height="148"> sessions.
       See what every agent is doing, right from your Windows taskbar.
     </p>
     <div class="downloads">
-      <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">Download for x64</a>
-      <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">Download for ARM64</a>
+      <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
+      <div>
+        <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 <small>(most common)</small></a>
+        <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">ARM64</a>
+      </div>
     </div>
-    <p class="note">Windows 11. Most PCs are x64.</p>
+    <!-- Filled in by projectPage.ts. -->
+    <p class="count" data-repo="RyanDBurke/blip">
+      <img src="/images/star.webp" alt="" width="151" height="120">
+      <span></span>
+      <img src="/images/star.webp" alt="" width="151" height="120">
+    </p>
     <a class="github" href="https://github.com/RyanDBurke/blip" target="_blank" rel="noopener" aria-label="Blip on GitHub" title="GitHub">
       <img src="/icons/github.svg" alt="" width="42" height="42">
     </a>
@@ -118,13 +123,17 @@
         <span><i style="--dot: #fdc41b"></i>Thinking</span>
         <span><i style="--dot: #44c15a"></i>Done</span>
       </p>
+      <hr>
       <div class="features">
         <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Glance</strong> at your taskbar to see what every session is doing</span></p>
-        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Click</strong> a dot to land on its exact tab in Windows Terminal</span></p>
+        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Click</strong> a dot to open its exact Claude session window</span></p>
       </div>
       <div class="downloads">
-        <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">Download for x64</a>
-        <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">Download for ARM64</a>
+        <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
+        <div>
+          <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 <small>(most common)</small></a>
+          <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">ARM64</a>
+        </div>
       </div>
     </div>
     <!-- The full explanation, closed until it's clicked. It's in the page either way, for search engines and AI crawlers. -->
@@ -149,19 +158,6 @@
       </div>
     </details>
   </main>
-  <script>
-    // Point the download buttons at the newest release's zips. GitHub's /releases/latest link
-    // skips pre-releases, so ask its API instead. If that fails, they open the releases page.
-    fetch('https://api.github.com/repos/RyanDBurke/blip/releases?per_page=1')
-      .then(response => response.json())
-      .then(([release]) => {
-        for (const link of document.querySelectorAll('[data-arch]')) {
-          const zip = release.assets.find(asset => asset.name.endsWith(`-${link.dataset.arch}.zip`))
-          if (zip) link.href = zip.browser_download_url
-        }
-      })
-      .catch(() => {})
-  </script>
   <script type="module" src="/src/projectPage.ts"></script>
 </body>
 </html>
