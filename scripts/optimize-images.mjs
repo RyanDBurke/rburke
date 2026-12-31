@@ -12,7 +12,7 @@ const images = [
   ['public/images/flower.png', 160],
   ['public/images/flower2.png', 120],
   ['public/images/star.png', 120],
-  ['public/images/bball.png', 520],
+  ['public/images/basketball.png', 520],
   // The Tray Young app's icon, from its repo (internal/art/ball.png).
   ['public/images/tray-young.png', 384],
   ['public/images/download-arrow.png', 64],

@@ -62,7 +62,7 @@ useHead({
           <div class="columns">
             <div class="column">
               <a class="tile tray at-tray" href="/tray-young">
-                <img src="/images/bball.webp" alt="" width="532" height="520">
+                <img src="/images/basketball.webp" alt="" width="532" height="520">
                 <span><span class="big">Tray Young</span> NBA <img class="nba" src="/images/nba.webp" alt="" width="160" height="160"> scores in your Windows tray</span>
               </a>
               <PhotoTile class="at-fountain" :photo="photo('fountain')" />
