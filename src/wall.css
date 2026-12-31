@@ -92,6 +92,16 @@ main {
 a.tile, .flip { transition: filter 0.2s ease; }
 a.tile:hover, .flip:hover { filter: brightness(1.1); }
 
+/* Blip grows, Tray Young's ball rolls a bit and DealerOn's phone swipes to another car (see
+   DealerPhone.vue), instead of getting lighter. Only with a mouse, since phones keep the last thing
+   tapped hovered. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.blip:hover, a.tray:hover, .flip.at-dealeron:hover { filter: none; }
+  .blip > img, .tray > img { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .blip:hover > img { transform: scale(1.1); }
+  .tray:hover > img { transform: scale(1.06) rotate(20deg); }
+}
+
 .big {
   display: block;
   margin-bottom: 0.1em;
