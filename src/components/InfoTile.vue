@@ -20,7 +20,7 @@ const links = [
         <div class="name">
           <span class="avatar"><img src="/images/me.webp" alt="" width="127" height="160"></span>
           <div>
-            <h1>Ryan Burke</h1>
+            <h1>Hi, I'm Ryan Burke</h1>
             <p class="place">Washington, DC</p>
           </div>
         </div>
@@ -93,7 +93,7 @@ const links = [
 
 h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: min(22px, 8.3cqw); /* stays on one line on the smallest phones */
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.02em;
