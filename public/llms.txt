@@ -31,7 +31,7 @@ A watchdog for your Claude Code sessions. See what every agent is doing, right f
 
 Tech: Go, Windows API, GitHub Actions, PowerShell
 
-NBA scores and tip-off times, right from your Windows tray. Hover over the basketball in the tray to see yesterday's, today's or tomorrow's games, and pick up to three teams to see first. The site and Tray Young's own page show a short video of it in use.
+Live NBA scores and tip-off times, right from your Windows tray. Hover over the basketball in the tray to see yesterday's, today's or tomorrow's games, and pick up to three teams to see first. The site and Tray Young's own page show a short video of it in use.
 
 - [Tray Young](https://rburke.dev/tray-young)
 - [Repository](https://github.com/RyanDBurke/tray-young)
