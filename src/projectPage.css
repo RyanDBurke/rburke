@@ -51,6 +51,7 @@ h1 {
   justify-content: center;
 }
 
+.badge-rows { display: grid; gap: 0.4rem; }
 .badges { gap: 0.4rem; }
 .badges img { display: block; height: 20px; }
 .downloads { gap: 0.5rem; }
