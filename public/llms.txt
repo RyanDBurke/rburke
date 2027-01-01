@@ -25,6 +25,9 @@ Tech: Go, Windows API, Claude Code Hooks, GitHub Actions, PowerShell
 A watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar. Each session gets a dot: yellow while Claude thinks, red when it needs input, green when it's done. The site and Blip's own page show a short video of it in use.
 
 - [Blip](https://rburke.dev/blip)
+- [Docs](https://rburke.dev/blip/docs)
+- [Install, update and uninstall](https://rburke.dev/blip/docs/install)
+- [Help and FAQ](https://rburke.dev/blip/docs/faq)
 - [Repository](https://github.com/RyanDBurke/blip)
 
 ### Tray Young (project on GitHub)
@@ -92,7 +95,7 @@ Ryan's best round of golf is a 93, shot on July 15, 2026 at Laytonsville (par 71
 
 ## Blip
 
-Blip is a free Windows 11 app, a watchdog for your Claude Code sessions, that shows what every session is doing right from the Windows taskbar. Each session gets its own dot. The page has download links for the newest release and a short video of Blip in use.
+Blip is a free Windows 11 app, a watchdog for your Claude Code sessions, that shows what every session is doing right from the Windows taskbar. Each session gets its own dot. The page has download links for the newest release and a short video of Blip in use, and the docs cover the dots, settings, installing and common problems.
 
 - Red: Claude needs your input, such as a permission prompt or a question, or an API error stopped it.
 - Yellow: Claude is thinking, or its subagents are still working.

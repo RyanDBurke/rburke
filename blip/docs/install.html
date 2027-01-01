@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install, update or uninstall Blip on Windows 11</title>
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="How to install Blip on Windows 11 in three steps, what it changes on your PC, and how to update or uninstall it.">
+  <meta property="og:title" content="Install, update or uninstall Blip on Windows 11">
+  <meta property="og:description" content="How to install Blip on Windows 11 in three steps, what it changes on your PC, and how to update or uninstall it.">
+  <meta property="og:url" content="https://rburke.dev/blip/docs/install">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://rburke.dev/images/blip.gif">
+  <meta property="og:image:width" content="384">
+  <meta property="og:image:height" content="384">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://rburke.dev/blip/docs/install">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- The look shared by Blip's pages. -->
+  <link rel="stylesheet" href="/src/blip.css">
+</head>
+<body>
+  <header>
+    <nav class="top" aria-label="Blip">
+      <a class="logo" href="/blip" aria-label="Blip home"><img src="/images/blip-logo.webp" alt="" width="192" height="192"></a>
+      <div class="links drop" id="links" popover>
+        <a href="/blip">Blip</a>
+        <a href="/blip/docs" aria-current="true">Docs</a>
+        <a href="https://github.com/RyanDBurke/blip">GitHub</a>
+        <a href="/">Author</a>
+      </div>
+      <button class="button" type="button" popovertarget="download">Download <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 7L10 13L16 7" /></svg></button>
+      <div class="drop" id="download" popover>
+        <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 <span>(most common)</span></a>
+        <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">ARM64</a>
+      </div>
+      <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" /></svg></button>
+    </nav>
+  </header>
+  <div class="docs">
+    <nav class="pages" aria-label="Docs">
+      <a href="/blip/docs">What Blip does</a>
+      <div>
+        <a href="/blip/docs/install" aria-current="page">Install</a>
+        <ul>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#steps">Install Blip</a></li>
+          <li><a href="#changes">What it changes</a></li>
+          <li><a href="#update">Update</a></li>
+          <li><a href="#uninstall">Uninstall</a></li>
+        </ul>
+      </div>
+      <a href="/blip/docs/faq">Help and FAQ</a>
+    </nav>
+    <main>
+      <div>
+        <h1>Install</h1>
+        <p>Blip takes three steps to install, and it shows you what it will change before it changes anything.</p>
+      </div>
+      <section id="need">
+        <h2>What you need</h2>
+        <dl class="rows">
+          <div><dt>PC</dt><dd>Windows 11</dd></div>
+          <div><dt>Claude Code</dt><dd>2.1.335 or later. Run <code>claude update</code> to get the newest version.</dd></div>
+        </dl>
+      </section>
+      <section id="steps">
+        <h2>Install Blip</h2>
+        <dl class="rows">
+          <div><dt><span class="number">1</span>Download</dt><dd>Get the <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 zip</a>, which is right for most PCs. If yours has an ARM processor, get the <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">ARM64 zip</a>.</dd></div>
+          <div><dt><span class="number">2</span>Extract</dt><dd>Right-click the zip and choose Extract All.</dd></div>
+          <div><dt><span class="number">3</span>Open blip.exe</dt><dd>Double-click it, read what it will change, then type <code>y</code> to install. Your dots appear at your next prompt.</dd></div>
+        </dl>
+        <div class="callout warning">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M12 3L22.5 21H1.5Z" /><path d="M12 10V14.5M12 17.5V17.6" /></svg>
+          <div>
+            <p><strong>If Windows warns you, click More info, then Run anyway.</strong></p>
+            <p>The warning appears because Blip isn’t signed yet.</p>
+          </div>
+        </div>
+      </section>
+      <section id="changes">
+        <h2>What it changes</h2>
+        <dl class="rows">
+          <div><dt>Your PC</dt><dd>Blip copies itself to <code>%LOCALAPPDATA%\Blip</code>, so you can delete the download.</dd></div>
+          <div><dt>Claude Code</dt><dd>It adds hooks to <code>settings.json</code>, which is how it knows what each session is doing. It backs up the file first.</dd></div>
+          <div><dt>WSL 2</dt><dd>It adds the same hooks in each distro that has Claude Code.</dd></div>
+        </dl>
+      </section>
+      <section id="update">
+        <h2>Update</h2>
+        <ol class="steps" role="list">
+          <li>Download the new zip.</li>
+          <li>Extract it.</li>
+          <li>Double-click <code>blip.exe</code>.</li>
+        </ol>
+        <div class="callout note">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 11.5V16.5M12 7.5V7.6" /></svg>
+          <div>
+            <p><strong>You don’t need to uninstall your old version to update.</strong></p>
+            <p>The only exception is version 0.6.0 or older. Uninstall that first.</p>
+          </div>
+        </div>
+      </section>
+      <section id="uninstall">
+        <h2>Uninstall</h2>
+        <ol class="steps" role="list">
+          <li>Open Windows Settings.</li>
+          <li>Choose <strong>Apps</strong>, then <strong>Installed apps</strong>.</li>
+          <li>Find Blip and choose <strong>Uninstall</strong>.</li>
+        </ol>
+        <div class="callout note">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 11.5V16.5M12 7.5V7.6" /></svg>
+          <div>
+            <p><strong>This removes its hooks, its settings and its folder.</strong></p>
+            <p>The backups of <code>settings.json</code> stay.</p>
+          </div>
+        </div>
+      </section>
+      <p class="next">Next: <a href="/blip/docs/faq">Help and FAQ</a></p>
+    </main>
+  </div>
+  <script type="module" src="/src/blip.ts"></script>
+</body>
+</html>

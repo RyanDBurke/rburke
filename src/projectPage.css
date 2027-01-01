@@ -1,4 +1,4 @@
-/* The look of the project pages, /blip and /tray-young (blip.html and tray-young.html). */
+/* The look of the Tray Young page, /tray-young (tray-young.html). Blip's pages have their own, blip.css. */
 
 /* The intro and downloads come first, with the video below them. */
 main {
@@ -87,7 +87,7 @@ a { color: inherit; text-decoration: none; }
 .downloads svg { width: 0.95em; height: 0.95em; margin-right: 0.3em; vertical-align: -0.08em; fill: currentColor; }
 .downloads div { display: flex; gap: 0.6rem; padding: 0.6rem; }
 
-/* In the color of the project's tile on the main page, set by each page. */
+/* In the color of the project's tile on the main page, set in tray-young.html. */
 .downloads a {
   flex: 1 1 auto;
   padding: 0.8rem 0.7rem;

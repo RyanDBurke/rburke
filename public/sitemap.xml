@@ -2,5 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rburke.dev/</loc></url>
   <url><loc>https://rburke.dev/blip</loc></url>
+  <url><loc>https://rburke.dev/blip/docs</loc></url>
+  <url><loc>https://rburke.dev/blip/docs/install</loc></url>
+  <url><loc>https://rburke.dev/blip/docs/faq</loc></url>
   <url><loc>https://rburke.dev/tray-young</loc></url>
 </urlset>

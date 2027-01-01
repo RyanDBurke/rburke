@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blip: Claude Code status in your Windows taskbar</title>
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#17191b">
   <meta name="description" content="Blip is a free Windows tray app that shows the status of every Claude Code session: thinking, done, or waiting for your input. Works with WSL and VS Code.">
   <meta property="og:title" content="Blip: Claude Code status in your Windows taskbar">
   <meta property="og:description" content="Blip is a free Windows tray app that shows the status of every Claude Code session: thinking, done, or waiting for your input. Works with WSL and VS Code.">
@@ -54,110 +54,59 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <!-- The site's colors and page basics, shared with the main page. -->
   <link rel="stylesheet" href="/src/style.css">
-  <!-- The look shared by the project pages. -->
-  <link rel="stylesheet" href="/src/projectPage.css">
-  <style>
-    :root { --tile: #f0c14b; --tile-text: #141414; --star: 1.4rem; }
-    .icon { image-rendering: pixelated; }
-
-    /* Sized and placed so its word lines up with the words around it. The image has empty space at the bottom. */
-    .claude { width: auto; height: 1.145em; vertical-align: -0.32em; }
-
-    /* What each dot in the taskbar means. */
-    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; font-size: 1.1rem; font-weight: 600; }
-    .legend span { display: flex; align-items: center; gap: 0.6rem; }
-    .legend i { flex: none; width: 1.4rem; height: 1.4rem; border: 3px solid #f2f2f2; border-radius: 50%; background: var(--dot); }
-    /* Small enough to share one line on a phone. */
-    @media (max-width: 480px) {
-      .legend { gap: 0.6rem; font-size: 0.95rem; }
-      .legend span { gap: 0.4rem; }
-      .legend i { width: 1.2rem; height: 1.2rem; }
-    }
-  </style>
+  <!-- The look shared by Blip's pages. -->
+  <link rel="stylesheet" href="/src/blip.css">
 </head>
 <body>
-  <main>
-    <img class="icon" src="/images/blip.gif" width="384" height="384" alt="Blip, a pixel-art french bulldog, with a blinking green dot">
-    <h1>Blip</h1>
-    <a class="byline" href="/">
-      <span>by</span>
-      <span class="avatar"><img src="/images/me.webp" alt="" width="127" height="160"></span>
-      <strong>Ryan Burke</strong>
-      <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17" /></svg>
-    </a>
-    <p class="description">
-      A watchdog for your <img class="claude" src="/images/claude-logo.webp" alt="Claude Code" width="544" height="148"> sessions.
-      See what every agent is doing, right from your Windows taskbar.
-    </p>
-    <div class="downloads">
-      <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
-      <div>
-        <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 <small>(most common)</small></a>
+  <header>
+    <nav class="top" aria-label="Blip">
+      <a class="logo" href="/blip" aria-label="Blip home"><img src="/images/blip-logo.webp" alt="" width="192" height="192"></a>
+      <div class="links drop" id="links" popover>
+        <a href="/blip" aria-current="page">Blip</a>
+        <a href="/blip/docs">Docs</a>
+        <a href="https://github.com/RyanDBurke/blip">GitHub</a>
+        <a href="/">Author</a>
+      </div>
+      <button class="button" type="button" popovertarget="download">Download <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 7L10 13L16 7" /></svg></button>
+      <div class="drop" id="download" popover>
+        <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 <span>(most common)</span></a>
         <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">ARM64</a>
       </div>
+      <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" /></svg></button>
+    </nav>
+  </header>
+  <main class="home">
+    <div class="screen">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/videos/blip-showcase-mobile.webp?v=2">
+        <img src="/videos/blip-showcase-desktop.webp?v=2" alt="Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude needs your input and green when it's done. Clicking the red dot opens that session's tab in Windows Terminal." fetchpriority="high" width="1280" height="720">
+      </picture>
+      <video data-src="/videos/blip-showcase-desktop.mp4?v=4" data-mobile-src="/videos/blip-showcase-mobile.mp4?v=4" aria-label="Blip in the taskbar" controls muted loop playsinline></video>
     </div>
-    <!-- Filled in by projectPage.ts. -->
-    <p class="count" data-repo="RyanDBurke/blip">
-      <img src="/images/star.webp" alt="" width="151" height="120">
-      <span></span>
-      <img src="/images/star.webp" alt="" width="151" height="120">
-    </p>
-    <a class="github" href="https://github.com/RyanDBurke/blip" target="_blank" rel="noopener" aria-label="Blip on GitHub" title="GitHub">
-      <img src="/icons/github.svg" alt="" width="42" height="42">
-    </a>
-    <div class="clips">
-      <figure>
-        <div class="screen">
-          <picture>
-            <source media="(max-width: 767px)" srcset="/videos/blip-showcase-mobile.webp?v=2">
-            <img src="/videos/blip-showcase-desktop.webp?v=2" alt="Each Claude Code session gets its own dot in the taskbar. A dot is yellow while Claude thinks, turns red when Claude needs your input and green when it's done. Clicking the red dot opens that session's tab in Windows Terminal." loading="lazy" decoding="async" width="1280" height="720">
-          </picture>
-          <video data-src="/videos/blip-showcase-desktop.mp4?v=4" data-mobile-src="/videos/blip-showcase-mobile.mp4?v=4" aria-label="Blip in the taskbar" controls muted loop playsinline></video>
-        </div>
-      </figure>
-    </div>
-    <div class="pitch">
-      <h2>Know when <img class="claude" src="/images/claude-logo.webp" alt="Claude" width="544" height="148" loading="lazy" decoding="async"> needs you</h2>
-      <p class="legend">
-        <span><i style="--dot: #f23f3f"></i>Needs your input</span>
-        <span><i style="--dot: #fdc41b"></i>Thinking</span>
-        <span><i style="--dot: #44c15a"></i>Done</span>
-      </p>
-      <hr>
-      <div class="features">
-        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Glance</strong> at your taskbar to see what every session is doing</span></p>
-        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Click</strong> a dot to open its exact Claude session window</span></p>
-      </div>
-      <div class="downloads">
-        <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
+    <section class="intro">
+      <h1>Blip</h1>
+      <div class="pitch">
+        <p>A <img src="/images/blip-logo.webp" alt="" width="192" height="192"> watchdog for your Claude Code sessions. See what every agent is doing, right from your Windows taskbar.</p>
         <div>
-          <a data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">x64 <small>(most common)</small></a>
-          <a data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">ARM64</a>
+          <a class="button" data-arch="x64" href="https://github.com/RyanDBurke/blip/releases">Download for Windows</a>
+          <a class="arm" data-arch="arm64" href="https://github.com/RyanDBurke/blip/releases">Download for an ARM64 PC</a>
         </div>
       </div>
-    </div>
-    <!-- The full explanation, closed until it's clicked. It's in the page either way, for search engines and AI crawlers. -->
-    <details class="details more">
-      <summary>More about Blip</summary>
-      <div>
-        <h2>What is Blip?</h2>
-        <p>Blip is a free Windows 11 app that shows what every Claude Code session is doing, right from your taskbar. Each Claude Code session gets its own dot in the Windows taskbar, so you can work on something else and still see when one is waiting.</p>
-        <ul>
-          <li><strong>Red:</strong> Claude needs your input, such as a permission prompt or a question, or an API error stopped it.</li>
-          <li><strong>Yellow:</strong> Claude is thinking, or its subagents are still working.</li>
-          <li><strong>Green:</strong> Claude is done and ready for your next prompt.</li>
-          <li><strong>Gray:</strong> a new session is waiting for its first prompt, or no sessions are open.</li>
-        </ul>
-        <p>Hover over a dot to see which session it is. Click it to open that session's window, or its tab in Windows Terminal.</p>
-        <h2>Where it works</h2>
-        <p>Blip follows Claude Code sessions in PowerShell, Command Prompt, Git Bash, WSL 2, VS Code's terminal and the Claude desktop app's Code tab. It needs Windows 11 and doesn't run on macOS or Linux.</p>
-        <h2>Does it use Claude tokens or send data anywhere?</h2>
-        <p>No. Blip uses Claude Code's hooks, which run on your PC. It makes no network calls and uses no tokens.</p>
-        <h2>How do I install it?</h2>
-        <p>Download the zip for your PC, unzip it and open <code>blip.exe</code>. It shows what it will change and asks first. Blip isn't code-signed, so Windows may warn you the first time. The <a href="https://github.com/RyanDBurke/blip#install">install guide</a> covers that, and how to uninstall it.</p>
-      </div>
-    </details>
+    </section>
+    <section class="facts">
+      <ul aria-label="What the dots mean">
+        <li><i class="dot red"></i>Needs your input</li>
+        <li><i class="dot yellow"></i>Thinking</li>
+        <li><i class="dot green"></i>Done</li>
+      </ul>
+      <dl>
+        <dt>Price</dt><dd>Free</dd>
+        <dt>Code</dt><dd><a href="https://github.com/RyanDBurke/blip">Open source</a></dd>
+        <dt>Network/API calls</dt><dd>None</dd>
+        <dt>Claude tokens</dt><dd>None</dd>
+      </dl>
+    </section>
   </main>
-  <script type="module" src="/src/projectPage.ts"></script>
+  <script type="module" src="/src/blip.ts"></script>
 </body>
 </html>
