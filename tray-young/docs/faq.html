@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tray Young help and FAQ</title>
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="Fixes for common problems with Tray Young, and answers about its scores, your data and Windows warnings.">
+  <meta property="og:title" content="Tray Young help and FAQ">
+  <meta property="og:description" content="Fixes for common problems with Tray Young, and answers about its scores, your data and Windows warnings.">
+  <meta property="og:url" content="https://rburke.dev/tray-young/docs/faq">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://rburke.dev/images/tray-young.png">
+  <meta property="og:image:width" content="598">
+  <meta property="og:image:height" content="598">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://rburke.dev/tray-young/docs/faq">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- The look shared by the project pages. -->
+  <link rel="stylesheet" href="/src/projectPage.css">
+</head>
+<body>
+  <header>
+    <nav class="top" aria-label="Tray Young">
+      <a class="logo" href="/tray-young" aria-label="Tray Young home"><img src="/images/tray-young.webp" alt="" width="384" height="384"></a>
+      <div class="links drop" id="links" popover>
+        <a href="/tray-young">Tray Young</a>
+        <a href="/tray-young/docs" aria-current="true">Docs</a>
+        <a href="https://github.com/RyanDBurke/tray-young">GitHub</a>
+        <a href="/">Author</a>
+      </div>
+      <button class="button" type="button" popovertarget="download">Download <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 7L10 13L16 7" /></svg></button>
+      <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
+      <div class="drop" id="download" popover>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <span>(most common)</span></a>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
+      </div>
+      <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" /></svg></button>
+    </nav>
+  </header>
+  <div class="docs">
+    <nav class="pages" aria-label="Docs">
+      <a href="/tray-young/docs">What it does</a>
+      <a href="/tray-young/docs/install">Install</a>
+      <div>
+        <a href="/tray-young/docs/faq" aria-current="page">Help and FAQ</a>
+        <ul>
+          <li><a href="#help">Help</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main>
+      <div>
+        <h1>Help and FAQ</h1>
+        <p>Fixes for common problems, and answers to common questions.</p>
+      </div>
+      <section id="help">
+        <h2>Help</h2>
+        <dl class="rows">
+          <div><dt>I can’t see the basketball</dt><dd>Click the <strong>^</strong> arrow by the clock, then drag the basketball onto the taskbar, to the right of the arrow.</dd></div>
+          <div><dt>I quit it and want it back</dt><dd>Search for Tray Young in the Start menu.</dd></div>
+          <div><dt>Scores aren’t updating</dt><dd>API connection issue. Tray Young couldn’t get new scores, so these are the ones from 9:24 PM. Check your connection. It keeps trying by itself, and it will display the time of the last successful fetch.<img class="shot" src="/images/tray-young-old-scores.webp" alt="“Scores from 9:24 PM” in small text above the list of games." width="760" height="268" loading="lazy" decoding="async"></dd></div>
+          <div><dt>Something else is wrong</dt><dd><a href="https://github.com/RyanDBurke/tray-young/issues">Report the problem on GitHub</a>.</dd></div>
+        </dl>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <dl class="rows">
+          <div><dt>Where do the scores come from?</dt><dd>ESPN’s feed.</dd></div>
+          <div><dt>Does it send my data anywhere?</dt><dd>No. It gets scores from ESPN and checks GitHub for updates, and neither is told your teams.</dd></div>
+          <div><dt>Is it free?</dt><dd>Yes, and it’s <a href="https://github.com/RyanDBurke/tray-young">open source</a> under the MIT license.</dd></div>
+          <div><dt>Why does Windows warn me about it?</dt><dd>Tray Young isn’t signed yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</dd></div>
+          <div><dt>Does it work on Mac or Linux?</dt><dd>No, Tray Young needs Windows 11.</dd></div>
+          <div><dt>Is it an official NBA app?</dt><dd>No. It’s an unofficial fan project, not affiliated with the NBA or ESPN.</dd></div>
+        </dl>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src/projectPage.ts"></script>
+</body>
+</html>

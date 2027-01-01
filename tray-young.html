@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tray Young: Live NBA scores in your Windows tray</title>
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#17191b">
   <meta name="description" content="Tray Young is a free Windows 11 app that shows live NBA scores and tip-off times in the system tray. Hover to see the games and put your teams first.">
   <meta property="og:title" content="Tray Young: Live NBA scores in your Windows tray">
   <meta property="og:description" content="Tray Young is a free Windows 11 app that shows live NBA scores and tip-off times in the system tray. Hover to see the games and put your teams first.">
@@ -53,88 +53,58 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <!-- The site's colors and page basics, shared with the main page. -->
   <link rel="stylesheet" href="/src/style.css">
-  <!-- This page's look. -->
+  <!-- The look shared by the project pages. -->
   <link rel="stylesheet" href="/src/projectPage.css">
-  <style>
-    :root { --tile: #2f5be0; --tile-text: #ffffff; }
-  </style>
 </head>
 <body>
-  <main>
-    <img class="icon" src="/images/tray-young.webp" width="384" height="384" alt="Tray Young's icon, a hand-drawn orange basketball">
-    <h1>Tray Young</h1>
-    <a class="byline" href="/">
-      <span>by</span>
-      <span class="avatar"><img src="/images/me.webp" alt="" width="127" height="160"></span>
-      <strong>Ryan Burke</strong>
-      <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17" /></svg>
-    </a>
-    <p class="description">Live NBA scores and tip-off times, right from your Windows tray.</p>
-    <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
-    <div class="downloads">
-      <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
-      <div>
-        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <small>(most common)</small></a>
+  <header>
+    <nav class="top" aria-label="Tray Young">
+      <a class="logo" href="/tray-young" aria-label="Tray Young home"><img src="/images/tray-young.webp" alt="" width="384" height="384"></a>
+      <div class="links drop" id="links" popover>
+        <a href="/tray-young" aria-current="page">Tray Young</a>
+        <a href="/tray-young/docs">Docs</a>
+        <a href="https://github.com/RyanDBurke/tray-young">GitHub</a>
+        <a href="/">Author</a>
+      </div>
+      <button class="button" type="button" popovertarget="download">Download <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 7L10 13L16 7" /></svg></button>
+      <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
+      <div class="drop" id="download" popover>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <span>(most common)</span></a>
         <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
       </div>
+      <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" /></svg></button>
+    </nav>
+  </header>
+  <main class="home tray-young">
+    <div class="screen">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/videos/tray-young-showcase-mobile.webp?v=3">
+        <img src="/videos/tray-young-showcase-desktop.webp?v=3" alt="A right-click on the basketball in the Windows tray opens a grid of all 30 NBA teams. Dallas and Denver are picked, so their live games are at the top of the day's scores, with a star. A click on Yesterday shows the final scores, and a click on Tomorrow shows the next day's tip-off times." fetchpriority="high" width="1280" height="720">
+      </picture>
+      <video data-src="/videos/tray-young-showcase-desktop.mp4?v=3" data-mobile-src="/videos/tray-young-showcase-mobile.mp4?v=3" aria-label="Tray Young in the Windows tray" controls muted loop playsinline></video>
     </div>
-    <!-- Filled in by projectPage.ts. -->
-    <p class="count" data-repo="RyanDBurke/tray-young">
-      <img src="/images/star.webp" alt="" width="151" height="120">
-      <span></span>
-      <img src="/images/star.webp" alt="" width="151" height="120">
-    </p>
-    <a class="github" href="https://github.com/RyanDBurke/tray-young" target="_blank" rel="noopener" aria-label="Tray Young on GitHub" title="GitHub">
-      <img src="/icons/github.svg" alt="" width="42" height="42">
-    </a>
-    <div class="clips">
-      <figure>
-        <div class="screen">
-          <picture>
-            <source media="(max-width: 767px)" srcset="/videos/tray-young-showcase-mobile.webp?v=3">
-            <img src="/videos/tray-young-showcase-desktop.webp?v=3" alt="A right-click on the basketball in the Windows tray opens a grid of all 30 NBA teams. Dallas and Denver are picked, so their live games are at the top of the day's scores, with a star. A click on Yesterday shows the final scores, and a click on Tomorrow shows the next day's tip-off times." loading="lazy" decoding="async" width="1280" height="720">
-          </picture>
-          <video data-src="/videos/tray-young-showcase-desktop.mp4?v=3" data-mobile-src="/videos/tray-young-showcase-mobile.mp4?v=3" aria-label="Tray Young in the Windows tray" controls muted loop playsinline></video>
-        </div>
-      </figure>
-    </div>
-    <div class="pitch">
-      <h2>Live NBA <img class="nba" src="/images/nba.webp" alt="" width="160" height="160" loading="lazy" decoding="async"> scores without opening a browser</h2>
-      <hr>
-      <div class="features">
-        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Hover</strong> over it to see live scores and tip-off times</span></p>
-        <p class="feature"><img src="/images/star.webp" alt="" width="151" height="120" loading="lazy" decoding="async"><span><strong>Favorite</strong> your top teams</span></p>
-      </div>
-      <div class="downloads">
-        <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.4v9.4H0zM10.6 0H20v9.4h-9.4zM0 10.6h9.4V20H0zM10.6 10.6H20V20h-9.4z" /></svg> Download for Windows 11</p>
+    <section class="intro">
+      <h1>Tray <span>Young</span></h1>
+      <div class="pitch">
+        <p>Live <img src="/images/nba.webp" alt="NBA" width="160" height="160"> scores and tip-off times, right from your Windows tray.</p>
         <div>
-          <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <small>(most common)</small></a>
-          <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
+          <a class="button" href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">Download for Windows</a>
+          <a class="arm" href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">Download for an ARM64 PC</a>
         </div>
       </div>
-    </div>
-    <!-- The full explanation, closed until it's clicked. It's in the page either way, for search engines and AI crawlers. -->
-    <details class="details more">
-      <summary>More about Tray Young</summary>
-      <div>
-        <h2>What is Tray Young?</h2>
-        <p>Tray Young is a free Windows 11 app that shows live NBA scores in the system tray. It's a small basketball that sits next to the clock in your Windows taskbar, so you can check a game without opening a browser.</p>
-        <h2>What does it do?</h2>
-        <ul>
-          <li><strong>Hover</strong> over the basketball to see today's NBA games, with live scores or tip-off times in your time zone.</li>
-          <li><strong>Click Yesterday or Tomorrow</strong> for final scores and upcoming games.</li>
-          <li><strong>Pick up to three favorite teams</strong> and their games come first, with a star.</li>
-          <li><strong>Change its size</strong>, or whether it starts with Windows, from the gear.</li>
-        </ul>
-        <h2>Where do the scores come from?</h2>
-        <p>An unofficial ESPN feed. Scores can be about a minute old.</p>
-        <h2>Is it free?</h2>
-        <p>Yes. Tray Young is free and <a href="https://github.com/RyanDBurke/tray-young">open source</a>, under the MIT license.</p>
-        <h2>How do I install it?</h2>
-        <p>Download the zip for your PC, extract it to a folder where it can stay and open <code>tray-young.exe</code>. It needs Windows 11, on x64 or ARM64. The app isn't signed, so Windows may warn you the first time. The <a href="https://github.com/RyanDBurke/tray-young#download">download guide</a> covers that, and how to uninstall it.</p>
-      </div>
-    </details>
-    <p class="note">An unofficial fan project, not affiliated with the NBA or ESPN.</p>
+    </section>
+    <section class="facts">
+      <ul>
+        <li><img src="/images/tray-young.webp" alt="" width="384" height="384">Hover for live scores</li>
+        <li><img src="/images/star.webp" alt="" width="151" height="120">Favorite your top teams</li>
+      </ul>
+      <dl>
+        <dt>Price</dt><dd>Free</dd>
+        <dt>Code</dt><dd><a href="https://github.com/RyanDBurke/tray-young">Open source</a></dd>
+        <dt>Scores</dt><dd>From ESPN</dd>
+      </dl>
+    </section>
+    <p class="fine">An unofficial fan project, not affiliated with the NBA or ESPN.</p>
   </main>
   <script type="module" src="/src/projectPage.ts"></script>
 </body>

@@ -17,7 +17,7 @@ onMounted(() => {
   let onScreen = false
   let loading: Promise<void> | undefined
 
-  // Fetched whole and played from memory, because of Safari (see projectPage.ts).
+  // Fetched whole and played from memory, because of Safari (see video.ts).
   const load = async () => {
     const response = await fetch(src)
     if (!response.ok) throw new Error(`${src}: ${response.status}`)

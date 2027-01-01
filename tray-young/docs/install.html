@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install, update or uninstall Tray Young on Windows 11</title>
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="How to install Tray Young on Windows 11, update it when there’s a new version, and uninstall it.">
+  <meta property="og:title" content="Install, update or uninstall Tray Young on Windows 11">
+  <meta property="og:description" content="How to install Tray Young on Windows 11, update it when there’s a new version, and uninstall it.">
+  <meta property="og:url" content="https://rburke.dev/tray-young/docs/install">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://rburke.dev/images/tray-young.png">
+  <meta property="og:image:width" content="598">
+  <meta property="og:image:height" content="598">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://rburke.dev/tray-young/docs/install">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- The look shared by the project pages. -->
+  <link rel="stylesheet" href="/src/projectPage.css">
+</head>
+<body>
+  <header>
+    <nav class="top" aria-label="Tray Young">
+      <a class="logo" href="/tray-young" aria-label="Tray Young home"><img src="/images/tray-young.webp" alt="" width="384" height="384"></a>
+      <div class="links drop" id="links" popover>
+        <a href="/tray-young">Tray Young</a>
+        <a href="/tray-young/docs" aria-current="true">Docs</a>
+        <a href="https://github.com/RyanDBurke/tray-young">GitHub</a>
+        <a href="/">Author</a>
+      </div>
+      <button class="button" type="button" popovertarget="download">Download <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 7L10 13L16 7" /></svg></button>
+      <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
+      <div class="drop" id="download" popover>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <span>(most common)</span></a>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
+      </div>
+      <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" /></svg></button>
+    </nav>
+  </header>
+  <div class="docs">
+    <nav class="pages" aria-label="Docs">
+      <a href="/tray-young/docs">What it does</a>
+      <div>
+        <a href="/tray-young/docs/install" aria-current="page">Install</a>
+        <ul>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#steps">Install Tray Young</a></li>
+          <li><a href="#changes">What it changes</a></li>
+          <li><a href="#update">Update</a></li>
+          <li><a href="#uninstall">Uninstall</a></li>
+        </ul>
+      </div>
+      <a href="/tray-young/docs/faq">Help and FAQ</a>
+    </nav>
+    <main>
+      <div>
+        <h1>Install</h1>
+        <p>Tray Young takes three steps to install.</p>
+      </div>
+      <section id="need">
+        <h2>What you need</h2>
+        <dl class="rows">
+          <div><dt>PC</dt><dd>Windows 11</dd></div>
+        </dl>
+      </section>
+      <section id="steps">
+        <h2>Install Tray Young</h2>
+        <dl class="rows">
+          <div><dt><span class="number">1</span>Download</dt><dd>Get the <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 zip</a>, which is right for most PCs. If yours has an ARM processor, get the <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64 zip</a>.</dd></div>
+          <div><dt><span class="number">2</span>Extract</dt><dd>Right-click the zip and choose Extract All.</dd></div>
+          <div><dt><span class="number">3</span>Open tray-young.exe</dt><dd>Double-click it, choose <strong>Install</strong>, then pick your favorite teams.</dd></div>
+        </dl>
+        <div class="callout warning">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M12 3L22.5 21H1.5Z" /><path d="M12 10V14.5M12 17.5V17.6" /></svg>
+          <div>
+            <p><strong>If Windows warns you, click More info, then Run anyway.</strong></p>
+            <p>The warning appears because Tray Young isn’t signed yet.</p>
+          </div>
+        </div>
+      </section>
+      <section id="changes">
+        <h2>What it changes</h2>
+        <dl class="rows">
+          <div><dt>Your PC</dt><dd>Tray Young copies itself to <code>%LOCALAPPDATA%\Programs\TrayYoung</code>, so you can delete the download.</dd></div>
+          <div><dt>Start menu</dt><dd>It adds a shortcut, so you can open it again after you quit.</dd></div>
+          <div><dt>Startup</dt><dd>It starts with Windows. You can turn that off in <a href="/tray-young/docs#settings">its settings</a>.</dd></div>
+        </dl>
+      </section>
+      <section id="update">
+        <h2>Update</h2>
+        <ol class="steps" role="list">
+          <li>When the gear has an orange dot, click it.<img class="gear" src="/images/tray-young-gear.webp" alt="The gear with an orange dot on its corner." width="160" height="160" loading="lazy" decoding="async"></li>
+          <li>Choose <strong>Update available</strong>.</li>
+          <li>When the download opens, choose <strong>Update</strong>.</li>
+        </ol>
+        <div class="callout note">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 11.5V16.5M12 7.5V7.6" /></svg>
+          <div>
+            <p><strong>Version 0.1.0 can’t tell you about updates.</strong></p>
+            <p>Download the new zip and open <code>tray-young.exe</code>. It keeps your teams.</p>
+          </div>
+        </div>
+      </section>
+      <section id="uninstall">
+        <h2>Uninstall</h2>
+        <ol class="steps" role="list">
+          <li>Open Windows Settings.</li>
+          <li>Choose <strong>Apps</strong>, then <strong>Installed apps</strong>.</li>
+          <li>Find Tray Young and choose <strong>Uninstall</strong>.</li>
+        </ol>
+        <div class="callout note">
+          <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 11.5V16.5M12 7.5V7.6" /></svg>
+          <div>
+            <p><strong>This removes the app and its settings.</strong></p>
+            <p>That includes your favorite teams.</p>
+          </div>
+        </div>
+      </section>
+      <p class="next">Next: <a href="/tray-young/docs/faq">Help and FAQ</a></p>
+    </main>
+  </div>
+  <script type="module" src="/src/projectPage.ts"></script>
+</body>
+</html>

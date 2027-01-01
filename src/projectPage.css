@@ -1,194 +1,206 @@
-/* The look of the Tray Young page, /tray-young (tray-young.html). Blip's pages have their own, blip.css. */
+/* The look of the project pages: /blip, /tray-young and their docs (blip.html, tray-young.html and
+   the folders named after them). */
+@import '@fontsource-variable/host-grotesk';
 
-/* The intro and downloads come first, with the video below them. */
-main {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 3rem 1rem 4rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.8rem, 2.6vh, 1.6rem);
-  text-align: center;
+:root {
+  --page-background: #17191b;
+  --text: #f3f4f5;
+  --muted: #b3b8bd;
+  --panel: #26292c;
+  --line: #3a3f44;
 }
 
-.icon {
-  width: clamp(7rem, 24vh, 12rem);
-  height: auto;
-}
+html { scrollbar-color: var(--muted) var(--page-background); }
 
-h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 8vh, 4.5rem);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-/* Who made it, linking to the main page. The avatar is the one on the about card there. The outline
-   and arrow show it's a link, in the colors of the download box. */
-.byline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px 0 16px;
-  border: 1px solid #3a3a3a;
-  border-radius: 22px;
-  background: #1a1a1a;
-  color: #a8a8a8;
-  font-size: 1.05rem;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.byline strong { color: var(--text); font-weight: 600; }
-.byline svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
-.byline:hover { border-color: #6b6b6b; background: #262626; }
-.byline:hover svg { transform: translateX(3px); }
-
-.avatar {
-  flex: none;
-  display: flex;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #f0c14b;
-  overflow: hidden;
-}
-
-.avatar img { width: 75%; height: 96%; margin-top: 5%; object-fit: contain; }
-
-p { margin: 0; }
-
-.description {
-  max-width: 34rem;
-  font-size: clamp(1.05rem, 2.4vh, 1.3rem);
+body {
+  font-family: 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.25rem;
   line-height: 1.5;
-  text-wrap: balance;
 }
 
-.note { font-size: 0.9rem; color: #a8a8a8; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
 
-a { color: inherit; text-decoration: none; }
+h1 { margin: 0; line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; }
+h2 { margin: 0; font-size: 2rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
 
-/* A box around the two downloads, with what they're for across the top. */
-.downloads {
-  width: 100%;
-  max-width: 25rem;
-  margin-top: 0.6rem;
-  border: 1px solid #3a3a3a;
-  border-radius: 4px;
-  overflow: hidden;
-}
+/* Everything on every page is this wide. */
+.top, .home, .docs { width: 100%; max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
 
-.downloads p { padding: 0.7rem; border-bottom: 1px solid #3a3a3a; background: #1a1a1a; font-size: 1.05rem; font-weight: 600; }
-.downloads svg { width: 0.95em; height: 0.95em; margin-right: 0.3em; vertical-align: -0.08em; fill: currentColor; }
-.downloads div { display: flex; gap: 0.6rem; padding: 0.6rem; }
+/* The bar at the top of every page. */
+.top { display: flex; align-items: center; gap: 32px; padding-block: 14px; font-size: 1rem; font-weight: 600; }
+.top a { text-decoration: none; }
+.top .logo { margin-right: auto; }
+.logo img { display: block; width: 48px; height: 48px; }
 
-/* In the color of the project's tile on the main page, set in tray-young.html. */
-.downloads a {
-  flex: 1 1 auto;
-  padding: 0.8rem 0.7rem;
-  border-radius: 4px;
-  background: var(--tile);
-  color: var(--tile-text);
-  font-size: 1rem;
-  font-weight: 600;
+.links { display: flex; gap: 32px; position: static; margin: 0; padding: 0; border: 0; background: none; color: var(--muted); overflow: visible; }
+.links a { display: flex; align-items: center; min-height: 48px; }
+.links a:hover, .links [aria-current] { color: var(--text); }
+
+.menu { display: none; }
+
+.button {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 60px;
+  padding: 0 28px;
+  background: var(--text);
+  color: #0e0f10;
+  font-weight: 700;
+  text-decoration: none;
   white-space: nowrap;
 }
+.button:hover { background: #ffffff; }
+.top .button { gap: 10px; min-height: 48px; padding: 0 20px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.top svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-.downloads a:hover { filter: brightness(1.1); }
-.downloads small { margin-left: 0.15em; font-size: 0.85rem; font-weight: 500; }
-
-/* Keeps its place while the number loads. */
-.count { display: flex; align-items: center; gap: 0.55em; font-size: 1.25rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
-.count:has(span:empty) { visibility: hidden; }
-.count img { width: auto; height: 0.9em; }
-
-.github img { display: block; width: 2.6rem; height: 2.6rem; }
-
-.clips {
-  display: grid;
-  gap: 2rem;
-  width: 100%;
-  max-width: 58rem;
-  margin-top: clamp(0.5rem, 2vh, 1.5rem);
-}
-
-figure { margin: 0; }
-
-/* As wide as there's room for, but never too tall to fit on screen whole. */
-.screen {
-  --ratio: 16 / 9;
-  position: relative;
-  max-width: calc(80svh * var(--ratio));
-  margin: 0 auto;
-  aspect-ratio: var(--ratio);
-  overflow: hidden;
-  border-radius: 4px;
-  /* Drawn outside the video, so it covers none of it. */
-  outline: 3px solid var(--text);
-}
-
-.screen img, .screen video {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* The full explanation, in words. */
-.details {
-  width: 100%;
-  max-width: 40rem;
-  margin-top: clamp(1rem, 4vh, 2.5rem);
-  text-align: left;
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.details h2 { margin: 2.2rem 0 0.5rem; font-size: 1.35rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
-.details h2:first-child { margin-top: 0; }
-.details ul { margin: 0.8rem 0; padding-left: 1.2rem; }
-.details li + li { margin-top: 0.35rem; }
-.details a { text-decoration: underline; text-underline-offset: 0.15em; }
-
-/* What the app does, centered below the video, with the downloads again. */
-.pitch {
+/* A list that opens from a button in the bar: the two downloads, and the links on phones. */
+.drop:popover-open {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-  max-width: 58rem;
-  margin: clamp(1.5rem, 5vh, 3rem) 0;
+  gap: 0;
+  position: absolute;
+  /* In line with the right edge of the page's content. */
+  inset: 66px max(24px, (100% - 1200px) / 2 + 24px) auto auto;
+  width: 200px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
 }
-.pitch h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-/* Above what the app does, as wide as the download box below and in the color of its lines. */
-.pitch hr { width: 100%; max-width: 25rem; margin: 0; border: 0; border-top: 1px solid #3a3a3a; }
-/* The logo has clear space on both sides, so pull the words in. */
-.nba { width: auto; height: 1.3em; margin: 0 -0.25em; vertical-align: -0.32em; }
-/* Centered as a block, with the stars and words lined up on the left. */
-.features { display: grid; gap: 1rem; text-align: left; }
-.feature { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; }
-.feature img { flex: none; width: auto; height: var(--star, 1.9rem); }
-.feature strong { margin-right: 0.15em; font-size: 1.6rem; line-height: 1.2; font-weight: 700; text-transform: uppercase; }
-.pitch .downloads { margin-top: 0.8rem; }
+.drop:popover-open a { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; }
+.drop:popover-open a:hover { background: rgb(128 128 128 / 0.22); }
+.drop span { color: var(--muted); font-weight: 400; }
 
-.more { margin-top: 0; }
-.more summary { width: fit-content; margin: 0 auto; padding: 0.6rem 0.8rem; color: #a8a8a8; font-size: 1rem; cursor: pointer; }
-.more summary:hover, .more[open] summary { color: inherit; }
-.more > div { padding: 1.5rem 0; }
+/* On phones the links open from a button. */
+@media (max-width: 760px) {
+  .top { gap: 12px; }
+  .menu { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .links:not(:popover-open) { display: none; }
+  /* Under its own button, which the menu button is to the right of. */
+  #download:popover-open { right: 84px; }
+}
 
-/* The heading fits on one line on anything wider than a phone. */
-@media (min-width: 768px) {
-  .pitch h2 { font-size: min(2.5rem, 4vw); white-space: nowrap; }
+/* Blip's own dots, in the colors of the app's icons. */
+.dot { display: block; flex: none; width: 30px; height: 30px; border: 2.5px solid #f5f5f5; border-radius: 50%; background: var(--dot); }
+.red { --dot: #f23f3f; }
+.yellow { --dot: #ffc41a; }
+.green { --dot: #43c05a; }
+.gray { --dot: #9e9e9e; }
+
+/* The home page. */
+.home { display: flex; flex-direction: column; gap: 32px; padding-block: 4px 96px; }
+
+/* The picture shows until the video is ready to play over it. */
+.screen { --ratio: 16 / 9; position: relative; aspect-ratio: var(--ratio); overflow: hidden; background: #0c0c0c; }
+.screen img, .screen video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.home > section { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.intro { align-items: flex-end; gap: 32px 48px; }
+.intro h1 { margin-left: -0.05em; font-size: clamp(150px, 27vw, 340px); }
+.pitch { flex: 0 1 320px; display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px; line-height: 1.45; }
+/* The logo has empty space around it, so the words are pulled in. */
+.pitch p img { width: 36px; height: 36px; margin: -10px -4px; vertical-align: -1px; }
+/* Tray Young's name takes two lines, which together are as tall as Blip's one. */
+.tray-young { --title: clamp(110px, 17vw, 196px); }
+.tray-young h1 { margin-left: -0.014em; font-size: var(--title); line-height: 0.82; letter-spacing: -0.03em; }
+.tray-young h1 span { display: block; }
+/* The top of the tagline lines up with the top of the title's small letters, the "ray" in Tray. */
+.tray-young .intro { align-items: flex-start; }
+.tray-young .pitch { padding-top: calc(var(--title) * 0.26 - 7.5px); }
+.tray-young .pitch p img { margin-inline: -8px; }
+.arm { display: block; width: fit-content; margin-top: 14px; padding: 4px 0; color: var(--muted); font-size: 1rem; }
+.arm:hover { color: var(--text); }
+
+.facts { align-items: flex-start; gap: 48px 40px; padding-top: 56px; }
+.facts ul { flex: 0 1 300px; display: flex; flex-direction: column; gap: 14px; line-height: 1.3; }
+.facts li { display: flex; align-items: center; gap: 14px; }
+.facts li img { flex: none; width: 30px; height: 30px; object-fit: contain; }
+/* Four lines, as tall as the three dots beside them. */
+.facts dl { flex: 0 1 320px; display: grid; grid-template-columns: max-content 1fr; gap: 0 28px; line-height: 29.5px; }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 600; }
+.fine { padding-top: 24px; color: var(--muted); font-size: 1rem; }
+
+/* Below the title there's nothing to line up with. */
+@media (max-width: 760px) {
+  .tray-young .pitch { padding-top: 0; }
 }
 
 @media (max-width: 767px) {
   .screen { --ratio: 1 / 1; }
+}
+
+/* The docs: the list of pages on the left, the page on the right. */
+.docs { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 80px; align-items: start; padding-block: 44px 96px; }
+
+/* A line between one page's title and the next. */
+.pages { position: sticky; top: 24px; display: flex; flex-direction: column; padding-top: 4px; color: var(--muted); font-size: 1rem; line-height: 24px; }
+.pages > * + * { border-top: 1px solid var(--line); }
+.pages a { display: block; text-decoration: none; }
+.pages > a, .pages > div > a { padding: 16px 0; font-size: 1.25rem; font-weight: 600; }
+.pages a:hover, .pages [aria-current] { color: var(--text); }
+.pages ul { padding: 0 0 16px 16px; }
+.pages ul a { padding: 6px 0; }
+
+/* The text is half the size of the section titles, so the titles stand out. */
+.docs main { display: flex; flex-direction: column; gap: 80px; font-size: 1rem; line-height: 26px; }
+.docs h1 { margin: 0 0 28px -0.04em; font-size: clamp(60px, 8vw, 100px); }
+.docs h1 + p { font-size: 1.25rem; line-height: 30px; }
+.docs h2 { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.docs section { display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 24px; }
+.docs main p { max-width: 680px; text-wrap: pretty; }
+.docs strong { color: var(--text); font-weight: 600; }
+.docs dd a, .docs code { color: var(--text); }
+.docs code { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+.shot { display: block; width: 100%; height: auto; }
+.gear { display: block; width: 64px; height: 64px; margin: 12px 0 4px; }
+.rows dd .shot { max-width: 380px; margin-top: 12px; }
+.inline { width: 24px; height: 24px; vertical-align: -5px; }
+.docs main .next { font-size: 1.25rem; font-weight: 600; }
+
+/* A bold label, with what it means beside it. */
+.rows { display: flex; flex-direction: column; gap: 20px; }
+.rows > div { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 4px 32px; }
+.rows dt { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; }
+.rows dd { max-width: 552px; color: var(--muted); text-wrap: pretty; }
+.rows .dot, .rows dt img { display: block; flex: none; width: 26px; height: 26px; }
+.number, .steps li::before { flex: none; width: 26px; font-size: 1.25rem; font-weight: 800; }
+
+/* Numbered like the install steps, for steps short enough to need no label. */
+.steps { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 38px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; }
+
+/* Something to know, in a box: a warning has a yellow triangle, and a note a white "i". */
+.callout { display: flex; align-items: center; gap: 20px; padding: 20px 24px; background: var(--panel); }
+.callout p + p { color: var(--muted); }
+.callout svg { flex: none; fill: var(--icon); stroke: var(--icon); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.callout svg path:last-child { stroke: #17191b; stroke-width: 2.4; }
+.warning { --icon: #ffc41a; }
+.note { --icon: var(--text); }
+
+/* A picture, with its rows next to it instead of below. */
+.beside { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 32px 40px; align-items: start; }
+.beside .rows > div { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 1000px) {
+  .beside { grid-template-columns: minmax(0, 1fr); }
+  .beside .shot { max-width: 380px; }
+  .docs { grid-template-columns: 200px minmax(0, 1fr); gap: 0 48px; }
+  .rows > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .docs { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 12px; }
+  /* A row of tabs, with the page you're on underlined. */
+  .pages { position: static; flex-direction: row; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--line); }
+  .pages > * + * { border-top: 0; }
+  .pages > a, .pages > div > a { padding: 12px 0; font-size: 1rem; }
+  .pages [aria-current] { margin-bottom: -1px; border-bottom: 2px solid var(--text); }
+  .pages ul { display: none; }
 }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Tray Young does: scores, favorite teams and settings</title>
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="How to see live NBA scores and tip-off times in your Windows tray, pick your favorite teams and change Tray Young’s settings.">
+  <meta property="og:title" content="What Tray Young does: scores, favorite teams and settings">
+  <meta property="og:description" content="How to see live NBA scores and tip-off times in your Windows tray, pick your favorite teams and change Tray Young’s settings.">
+  <meta property="og:url" content="https://rburke.dev/tray-young/docs">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://rburke.dev/images/tray-young.png">
+  <meta property="og:image:width" content="598">
+  <meta property="og:image:height" content="598">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://rburke.dev/tray-young/docs">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon48.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <!-- The site's colors and page basics, shared with the main page. -->
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- The look shared by the project pages. -->
+  <link rel="stylesheet" href="/src/projectPage.css">
+</head>
+<body>
+  <header>
+    <nav class="top" aria-label="Tray Young">
+      <a class="logo" href="/tray-young" aria-label="Tray Young home"><img src="/images/tray-young.webp" alt="" width="384" height="384"></a>
+      <div class="links drop" id="links" popover>
+        <a href="/tray-young">Tray Young</a>
+        <a href="/tray-young/docs" aria-current="true">Docs</a>
+        <a href="https://github.com/RyanDBurke/tray-young">GitHub</a>
+        <a href="/">Author</a>
+      </div>
+      <button class="button" type="button" popovertarget="download">Download <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 7L10 13L16 7" /></svg></button>
+      <!-- GitHub sends these to the newest full release. Its zips have the same names every time. -->
+      <div class="drop" id="download" popover>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-x64.zip">x64 <span>(most common)</span></a>
+        <a href="https://github.com/RyanDBurke/tray-young/releases/latest/download/tray-young-arm64.zip">ARM64</a>
+      </div>
+      <button class="menu" type="button" popovertarget="links" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" /></svg></button>
+    </nav>
+  </header>
+  <div class="docs">
+    <nav class="pages" aria-label="Docs">
+      <div>
+        <a href="/tray-young/docs" aria-current="page">What it does</a>
+        <ul>
+          <li><a href="#scores">See the scores</a></li>
+          <li><a href="#favorites">Favorite your teams</a></li>
+          <li><a href="#settings">Settings</a></li>
+        </ul>
+      </div>
+      <a href="/tray-young/docs/install">Install</a>
+      <a href="/tray-young/docs/faq">Help and FAQ</a>
+    </nav>
+    <main>
+      <div>
+        <h1>What it does</h1>
+        <p>Tray Young puts a <img class="inline" src="/images/tray-young.webp" alt="" width="384" height="384"> basketball in your Windows tray, so you can check NBA scores without opening a browser.</p>
+      </div>
+      <section id="scores">
+        <h2>See the scores</h2>
+        <div class="beside">
+          <img class="shot" src="/images/tray-young-scores.webp" alt="The list of today’s games, with a Dallas game on top next to a star. Below the games are buttons for Yesterday, Today and Tomorrow, and a gear." width="760" height="821" loading="lazy" decoding="async">
+          <dl class="rows">
+            <div><dt>Hover over the basketball</dt><dd>See today’s games, with live scores or tip-off times in your time zone.</dd></div>
+            <div><dt>Click Yesterday or Tomorrow</dt><dd>See final scores, or the next day’s games.</dd></div>
+            <div><dt>Look for the bright boxes</dt><dd>Those games are live. The arrow points to the team that’s ahead.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="favorites">
+        <h2>Favorite your teams</h2>
+        <div class="beside">
+          <img class="shot" src="/images/tray-young-menu.webp" alt="The menu, with all 30 teams in a grid. Dallas is picked and has a star. Below the teams are Start with Windows, Size, Quit app, Clear teams and See games." width="760" height="797" loading="lazy" decoding="async">
+          <dl class="rows">
+            <div><dt>Open the menu</dt><dd>Click the gear, or right-click the basketball.</dd></div>
+            <div><dt>Pick up to three teams</dt><dd>Click a team to add it, and click it again to remove it.</dd></div>
+            <div><dt>See their games first</dt><dd>They’re at the top of every day, with a star.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="settings">
+        <h2>Settings</h2>
+        <dl class="rows">
+          <div><dt>Start with Windows</dt><dd>Tray Young opens when you sign in. It’s on unless you turn it off.</dd></div>
+          <div><dt>Size</dt><dd>Make the games and the menu smaller or bigger, from 80% to 200%. You only see the sizes that fit your screen.</dd></div>
+          <div><dt>Quit app</dt><dd>Closes Tray Young. To open it again, search for it in the Start menu.</dd></div>
+        </dl>
+      </section>
+      <p class="next">Next: <a href="/tray-young/docs/install">Install</a></p>
+    </main>
+  </div>
+  <script type="module" src="/src/projectPage.ts"></script>
+</body>
+</html>

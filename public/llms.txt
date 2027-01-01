@@ -37,6 +37,9 @@ Tech: Go, Windows API, GitHub Actions, PowerShell
 Live NBA scores and tip-off times, right from your Windows tray. Hover over the basketball in the tray to see yesterday's, today's or tomorrow's games, and pick up to three teams to see first. The site and Tray Young's own page show a short video of it in use.
 
 - [Tray Young](https://rburke.dev/tray-young)
+- [Docs](https://rburke.dev/tray-young/docs)
+- [Install, update and uninstall](https://rburke.dev/tray-young/docs/install)
+- [Help and FAQ](https://rburke.dev/tray-young/docs/faq)
 - [Repository](https://github.com/RyanDBurke/tray-young)
 
 ### SARS-CoV-2 Genome Variant (project on GitHub)
@@ -113,15 +116,15 @@ Blip is a free Windows 11 app, a watchdog for your Claude Code sessions, that sh
 
 ## Tray Young
 
-Tray Young is a free Windows 11 app that shows live NBA scores in the system tray. It's a small basketball that sits next to the clock in the Windows taskbar, for checking a game without opening a browser. The page has download links for the newest release and a short video of Tray Young in use.
+Tray Young is a free Windows 11 app that shows live NBA scores in the system tray. It's a small basketball that sits next to the clock in the Windows taskbar, for checking a game without opening a browser. The page has download links for the newest release and a short video of Tray Young in use, and the docs cover the scores, favorite teams, settings, installing and common problems.
 
 - Hover over the basketball to see today's NBA games, with live scores or tip-off times in your time zone.
 - Click Yesterday or Tomorrow for final scores and upcoming games.
 - Pick up to three favorite teams and their games come first, with a star.
 - Change its size, or whether it starts with Windows, from the gear.
-- Scores come from an unofficial ESPN feed and can be about a minute old.
+- Scores come from ESPN's feed.
 - Free and open source, under the MIT license.
-- To install it, download the zip for x64 (most PCs) or ARM64, extract it to a folder where it can stay and open tray-young.exe. It needs Windows 11. The app isn't signed, so Windows may warn you the first time.
+- To install it, download the zip for x64 (most PCs) or ARM64, extract it, open tray-young.exe and choose Install. It tells you when there's an update. It needs Windows 11. The app isn't signed, so Windows may warn you the first time.
 
 An unofficial fan project, not affiliated with the NBA or ESPN.
 
