@@ -17,7 +17,7 @@ import FlipTile from './FlipTile.vue'
     </template>
     <template #back>
       <span class="tile back">
-        <FitText><span class="title">Senior Software Engineer</span> architecting and building complex cloud-native software systems</FitText>
+        <FitText><span class="title">Senior Software Engineer</span> Architecting and building complex cloud-native software systems</FitText>
       </span>
     </template>
   </FlipTile>
